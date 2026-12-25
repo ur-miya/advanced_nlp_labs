@@ -1,0 +1,30 @@
+# secrets
+.env
+*.pem
+*.key
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# heavy / local artifacts
+models/
+*.sqlite
+*.sqlite3
+*.db
+.cache/
+
+# runtime data
+lab*/workspace/data/
+lab*/workspace/catalog.json
+infra/searxng/cache/
+infra/es-data/
+
+# ide
+.idea/
+.vscode/
+.DS_Store
