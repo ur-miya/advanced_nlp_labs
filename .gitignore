@@ -23,8 +23,16 @@ lab*/workspace/data/
 lab*/workspace/catalog.json
 infra/searxng/cache/
 infra/es-data/
+docs/env_check.md
 
 # ide
 .idea/
 .vscode/
 .DS_Store
+
+# lab1 generated fixtures (regenerate with: python -m lab1.scripts.make_fixtures --reset)
+lab1/workspace/
+lab1/session_files/
+
+# agent traces (scratch); curated traces go to lab1/evidence/traces/
+lab1/traces/

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "document_id": "a05eb38a-f9b2-4bed-8955-d2232635eb61",
+      "original_path": "input/borscht_recipe.txt",
+      "current_path": "data/cooking/borscht_recipe.txt",
+      "title": "Borscht recipe",
+      "category": "cooking",
+      "content_hash": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "806a8e05-7bc6-483a-a8cc-d15d81f51381",
+      "original_path": "input/copy_of_knife_skills.txt",
+      "current_path": "data/cooking/copy_of_knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "category": "cooking",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "f6048573-bcbb-4252-a83e-2071fc867f78",
+      "original_path": "input/knife_skills.txt",
+      "current_path": "data/cooking/knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "category": "cooking",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "76865612-d963-452e-84d4-957fcf35e6f9",
+      "original_path": "input/sourdough_bread_guide.md",
+      "current_path": "data/cooking/sourdough_bread_guide.md",
+      "title": "Sourdough bread guide",
+      "category": "cooking",
+      "content_hash": "91f11ff9e1c9c28fbe24021feb3b0a37b2dc30b8534c0047b9f8990c76678fdf",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "8141ec82-57b5-4642-b5f4-31e0f40ffed0",
+      "original_path": "input/team_b/notes.md",
+      "current_path": "data/cooking/team_b_notes.md",
+      "title": "Team B notes",
+      "category": "cooking",
+      "content_hash": "6644706ee77a31afbed0e2cf61ba844685e009b87053b2a6077143816bc75649",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "0ba2c020-97b9-4402-b689-d60098d9f7d4",
+      "original_path": "input/attention_is_all_you_need_summary.md",
+      "current_path": "data/machine_learning/attention_is_all_you_need_summary.md",
+      "title": "Attention Is All You Need: summary",
+      "category": "machine_learning",
+      "content_hash": "3a04dcf6cb490153be5d97c265f1578373e4c5599a3e78c94de8b6216f14422e",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "ad636b5f-1c3b-41b3-8c28-d853aaf92ebe",
+      "original_path": "input/gradient_descent_basics.txt",
+      "current_path": "data/machine_learning/gradient_descent_basics.txt",
+      "title": "Gradient descent — basics",
+      "category": "machine_learning",
+      "content_hash": "b6272b43abf04f30f5e5a6623d8104a925368086b41f8219d1440a61f9d44503",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "133442fe-9119-417d-afcc-84e9f072f2f6",
+      "original_path": "input/long_report.md",
+      "current_path": "data/machine_learning/long_report.md",
+      "title": "Distributed training report",
+      "category": "machine_learning",
+      "content_hash": "085991572006842026cc8c2ed8d28bd570b9702d91e553d45c2d8d1254e6bd29",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "8abba6f5-450b-4998-95fa-b13e6519caeb",
+      "original_path": "input/meeting notes 2026.md",
+      "current_path": "data/machine_learning/meeting_notes_2026.md",
+      "title": "Weekly sync, 14 December",
+      "category": "machine_learning",
+      "content_hash": "c4b97cb26b824b195c8d036055397ec1f25dfbaba3e8a23659fa3c94eb80971c",
+      "indexing_status": "not_indexed",
+      "note": "Confirmed by user: the recipe-recommender project is a machine learning project."
+    },
+    {
+      "document_id": "7ee669d9-3a89-4e08-9988-7401aa0085ef",
+      "original_path": "input/overfitting_and_regularization.md",
+      "current_path": "data/machine_learning/overfitting_and_regularization.md",
+      "title": "Overfitting and regularization",
+      "category": "machine_learning",
+      "content_hash": "479a3773315bcdf950850223431b60778bdeba36dff13632dbf3f21d4a8d8c9a",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "8054217f-e614-4594-ac7a-1ef43bb60b30",
+      "original_path": "input/team_a/notes.md",
+      "current_path": "data/machine_learning/team_a_notes.md",
+      "title": "Team A notes",
+      "category": "machine_learning",
+      "content_hash": "225e36d617b88ec1c9b0600da825d130b3a2cee2492622bb76d8e9252eee9a53",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "f32d0b1d-446d-4f62-bfbe-9e57084f4e53",
+      "original_path": "input/packing_checklist.md",
+      "current_path": "data/travel/packing_checklist.md",
+      "title": "Packing checklist",
+      "category": "travel",
+      "content_hash": "9aa150db8e5e2fb8fe56e196681df2be746ae1b0cb6be1ec5b197d56cf8b17f5",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "2ceca45c-8c7a-4341-90d2-f296eec6e229",
+      "original_path": "input/transsib_diary.txt",
+      "current_path": "data/travel/transsib_diary.txt",
+      "title": "Trans-Siberian diary",
+      "category": "travel",
+      "content_hash": "af3f5a5eee99e1f0f10a803497c90c49958ea851d678ae16e72009a6023ddc3a",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "78223f44-6599-44b9-a93b-91926cce883d",
+      "original_path": "input/trip_to_kyoto_plan.md",
+      "current_path": "data/travel/trip_to_kyoto_plan.md",
+      "title": "Trip to Kyōto: plan",
+      "category": "travel",
+      "content_hash": "7e24d01444a0a7a1521190b6935b156d6ea2961666408f90091c54e6b82d051e",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "019b93ab-ccfa-402b-9dd7-1dc3867b88bb",
+      "original_path": "input/empty.txt",
+      "current_path": "data/unsorted/empty.txt",
+      "title": "empty",
+      "category": "unsorted",
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexing_status": "not_indexed",
+      "note": "Empty file; nothing to index."
+    }
+  ]
+}
