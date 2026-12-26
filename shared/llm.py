@@ -14,6 +14,6 @@ def build_chat_model(settings: Settings) -> ChatOpenAI:
         temperature=0,
         max_tokens=settings.llm_max_tokens,
         timeout=settings.llm_timeout,
-        max_retries=2,
+        max_retries=settings.llm_max_retries,
         extra_body=extra_body,
     )

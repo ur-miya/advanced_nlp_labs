@@ -79,6 +79,7 @@ class ArtifactRef(BaseModel):
 
 
 class Usage(BaseModel):
+    wall_seconds: float = 0.0
     input_tokens: int = 0
     output_tokens: int = 0
     model_calls: int = 0

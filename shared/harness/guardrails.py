@@ -36,6 +36,7 @@ class GuardrailConfig:
     tool_timeout_s: float = 60.0
     retry_attempts: int = 3
     retry_backoff_s: float = 1.0
+    max_wall_seconds: float = 3600.0
     retry_codes: frozenset = frozenset({"timeout", "connection_error", "http_5xx", "rate_limited", "tool_timeout"})
     idempotent_tools: frozenset = frozenset({"ls", "read_range", "search_fulltext", "read_artifact", "web_search", "web_fetch"})
     write_tools: frozenset = frozenset({"write", "move"})
@@ -129,6 +130,8 @@ class GuardrailMiddleware(AgentMiddleware):
             return self._stop("budget_model_calls_exhausted")
         if usage.tool_calls >= cfg.max_tool_calls:
             return self._stop("budget_tool_calls_exhausted")
+        if cfg.max_wall_seconds and getattr(usage, "wall_seconds", 0.0) >= cfg.max_wall_seconds:
+            return self._stop("deadline_reached")
         estimate = self.estimate_prompt(list(state["messages"])) if self.estimate_prompt else 0
         remaining = cfg.max_total_tokens - (usage.input_tokens + usage.output_tokens)
         if estimate + cfg.reserve_output_tokens > remaining:

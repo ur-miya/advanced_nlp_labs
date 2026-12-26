@@ -33,6 +33,7 @@ class Settings:
     embedding_model_path: Path
     es_url: str
     searxng_url: str
+    llm_max_retries: int = 0
 
 
 def get_settings() -> Settings:
@@ -49,4 +50,5 @@ def get_settings() -> Settings:
         embedding_model_path=ROOT / _get("EMBEDDING_MODEL_PATH", "models/e5-small"),
         es_url=_get("ES_URL", "http://localhost:9200"),
         searxng_url=_get("SEARXNG_URL", "http://localhost:8888"),
+        llm_max_retries=int(_get("LLM_MAX_RETRIES", "0")),
     )

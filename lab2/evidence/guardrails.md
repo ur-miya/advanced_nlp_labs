@@ -15,6 +15,8 @@ Every row is produced by `python -m lab2.scripts.demo_guardrails`: a scripted mo
 | Web budget: searches separate from HTTP requests | separate counters and limits | searches 2/2, HTTP requests 6/6; the third search and the fetch over the limit were blocked | PASS |
 | Web: retries, redirects, cache hit | every attempt counts, reported redirects count, a cache hit does not | 2 retries with backoff [0.01, 0.02]; cache hits 1 | PASS |
 | Timeout of a tool | the call runs in a worker with a deadline | a 0.5 s tool with a 0.05 s deadline returned `tool_timeout`; no retry for a tool with side effects | PASS |
+| Task deadline | active time is added after every step and checked before every model call | a 0.3 s limit stopped the task after 0.54 s with `deadline_reached`; the second tool call was never made | PASS |
+| Model unavailable | a transient model error pauses the task (it can be resumed); the failed attempt is counted | paused: model_unavailable: APIConnectionError: Connection error.; model calls 2 | PASS |
 | Cancel from outside | task status is read before every model and tool call | status set during the run stays `cancelled`; the call in flight was blocked; the model was not called again | PASS |
 | Repeated action after resume | durable log of executed calls keyed by the call id | the same call id after a restart returned the recorded result; the appended line exists once | PASS |
 | Incomplete work | completion check before `completed` | final answer without the deliverable gives `paused`: incomplete: missing out/briefing.md | PASS |
@@ -31,6 +33,8 @@ Every row is produced by `python -m lab2.scripts.demo_guardrails`: a scripted mo
 | tokens | paused | budget_tokens_exhausted |
 | web | completed | final_answer |
 | timeout | completed | final_answer |
+| deadline | paused | deadline_reached |
+| model_down | paused | model_unavailable: APIConnectionError: Connection error. |
 | cancel | cancelled | user_request |
 | replay_first | completed | final_answer |
 | replay_second | completed | final_answer |

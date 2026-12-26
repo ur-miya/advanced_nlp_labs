@@ -1,4 +1,3 @@
-"""Hard-kill scenario A at three points, resume it in a new process and check what was kept and what was repeated."""
 from __future__ import annotations
 
 import argparse

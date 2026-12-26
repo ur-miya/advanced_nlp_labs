@@ -14,6 +14,7 @@ Schema version: 1
 | `status_reason` | `<class 'str'>` |
 | `plan` | `list[str]` |
 | `url_queue` | `list[shared.harness.state.UrlItem]` |
+| `queries` | `list[str]` |
 | `processed_ranges` | `list[shared.harness.state.ProcessedRange]` |
 | `evidence` | `list[shared.harness.state.EvidenceItem]` |
 | `summary` | `<class 'str'>` |

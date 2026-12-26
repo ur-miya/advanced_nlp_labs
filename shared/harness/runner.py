@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import openai
+
 import json
 import time
 import traceback
@@ -76,6 +78,25 @@ def _apply(state: TaskState, msgs: list[BaseMessage]) -> TaskState:
     return state
 
 
+TRANSIENT_MODEL_ERRORS = (openai.APIConnectionError, openai.RateLimitError, openai.InternalServerError)
+
+
+def is_transient_model_error(exc: BaseException) -> bool:
+    return isinstance(exc, TRANSIENT_MODEL_ERRORS)
+
+
+def _add_wall(state: TaskState, seconds: float) -> TaskState:
+    usage = state.usage.model_copy(update={"wall_seconds": state.usage.wall_seconds + max(0.0, seconds)})
+    return state.model_copy(update={"usage": usage})
+
+
+def _failure_transition(state: TaskState, transient: bool, reason: str) -> TaskState:
+    if transient:
+        usage = state.usage.model_copy(update={"model_calls": state.usage.model_calls + 1})
+        return state.model_copy(update={"usage": usage}).transition(TaskStatus.PAUSED, reason)
+    return state.transition(TaskStatus.FAILED, reason)
+
+
 def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str | None, *, tracer: TraceWriter,
              middleware: Any = None, run_id: str | None = None, recursion_limit: int = 120,
              completion_check: Callable[[], str | None] | None = None) -> TaskState:
@@ -90,6 +111,7 @@ def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str | None, 
             mw.run_id = run_id
     config = {"configurable": {"thread_id": state.thread_id}, "recursion_limit": recursion_limit}
     started = time.monotonic()
+    mark = started
     answer, step = "", 0
     if user_text is None:
         snapshot = agent.get_state(config)
@@ -115,7 +137,9 @@ def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str | None, 
                              messages=[summarize_message(m) for m in msgs])
                 # a before_model node re-emits the kept tail after a compaction; it is not new work
                 counted = [] if node.endswith("before_model") else msgs
-                store.update(task_id, lambda s, counted=counted: _apply(s, counted))
+                now = time.monotonic()
+                delta, mark = now - mark, now
+                store.update(task_id, lambda s, counted=counted, delta=delta: _add_wall(_apply(s, counted), delta))
                 for m in counted:
                     if (isinstance(m, AIMessage) and not m.tool_calls
                             and not (m.additional_kwargs or {}).get(PAUSE_FLAG)):
@@ -125,8 +149,11 @@ def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str | None, 
                      if s.status == TaskStatus.RUNNING else s)
     except Exception as exc:  # noqa: BLE001 - any model or tool failure ends the run as failed
         reason = f"{type(exc).__name__}: {exc}"[:300]
+        transient = is_transient_model_error(exc)
+        if transient:
+            reason = f"model_unavailable: {reason}"[:300]
         tracer.event(run_id, "error", message=reason, traceback=traceback.format_exc()[-1500:])
-        store.update(task_id, lambda s: s.transition(TaskStatus.FAILED, reason)
+        store.update(task_id, lambda s: _failure_transition(s, transient, reason)
                      if s.status == TaskStatus.RUNNING else s)
     final = store.get(task_id)
     if final.status == TaskStatus.RUNNING:

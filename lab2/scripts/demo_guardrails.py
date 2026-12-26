@@ -208,6 +208,32 @@ def main() -> int:
                  "a 0.5 s tool with a 0.05 s deadline returned `tool_timeout`; no retry for a tool with side effects",
                  timed_out and not events(rec, "tool_retry")))
 
+    # 4b. task deadline
+    final, rec, model = run_scenario("deadline", [call("slow_lookup", {"query": "x"}, "dl1"),
+                                                  call("slow_lookup", {"query": "y"}, "dl2"), done()],
+                                     extra_tools=(slow,), cfg=GuardrailConfig(max_wall_seconds=0.3))
+    record("deadline", final)
+    rows.append(("Task deadline", "active time is added after every step and checked before every model call",
+                 f"a 0.3 s limit stopped the task after {final.usage.wall_seconds:.2f} s with `{final.status_reason}`; "
+                 f"the second tool call was never made",
+                 final.status == TaskStatus.PAUSED and final.status_reason == "deadline_reached"
+                 and final.usage.wall_seconds >= 0.5 and model.cursor == 1))
+
+    # 4c. model unavailable
+    import httpx
+    import openai
+
+    def model_down(messages):
+        raise openai.APIConnectionError(request=httpx.Request("POST", "http://model.invalid/v1"))
+
+    usage_ok = {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120}
+    final, rec, model = run_scenario("model_down", [call("ls", {"path": "docs"}, usage=usage_ok), model_down, done()])
+    record("model_down", final)
+    rows.append(("Model unavailable", "a transient model error pauses the task (it can be resumed); the failed attempt is counted",
+                 f"{final.status.value}: {final.status_reason[:70]}; model calls {final.usage.model_calls}",
+                 final.status == TaskStatus.PAUSED and final.status_reason.startswith("model_unavailable")
+                 and final.usage.model_calls == 2))
+
     # 5. external cancel
     ctx: dict = {}
 

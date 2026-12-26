@@ -1,134 +1,146 @@
 $ python -m lab2.cli --state-dir lab2/state/demo new --goal Demo task for the control CLI
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "queued",
   "status_reason": "",
   "version": 0,
-  "updated_at": "2026-12-26T13:36:31.115+00:00",
+  "updated_at": "2026-12-26T22:44:07.078+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo status bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo status 65e6e48f31634469bb4e2ffb497dd511
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "queued",
   "status_reason": "",
   "version": 0,
-  "updated_at": "2026-12-26T13:36:31.115+00:00",
+  "updated_at": "2026-12-26T22:44:07.078+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo pause bbbd89f7b88d42089c6568566944b93a --reason operator_pause
+$ python -m lab2.cli --state-dir lab2/state/demo pause 65e6e48f31634469bb4e2ffb497dd511 --reason operator_pause
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "paused",
   "status_reason": "operator_pause",
   "version": 1,
-  "updated_at": "2026-12-26T13:36:31.924+00:00",
+  "updated_at": "2026-12-26T22:44:07.892+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo status bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo status 65e6e48f31634469bb4e2ffb497dd511
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "paused",
   "status_reason": "operator_pause",
   "version": 1,
-  "updated_at": "2026-12-26T13:36:31.924+00:00",
+  "updated_at": "2026-12-26T22:44:07.892+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo resume bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo resume 65e6e48f31634469bb4e2ffb497dd511
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "queued",
   "status_reason": "resumed_by_user",
   "version": 2,
-  "updated_at": "2026-12-26T13:36:32.771+00:00",
+  "updated_at": "2026-12-26T22:44:08.404+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo resume bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo resume 65e6e48f31634469bb4e2ffb497dd511
 error: cannot change status from queued to queued
 [exit code 1]
 
-$ python -m lab2.cli --state-dir lab2/state/demo cancel bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo cancel 65e6e48f31634469bb4e2ffb497dd511
 {
-  "task_id": "bbbd89f7b88d42089c6568566944b93a",
-  "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+  "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+  "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
   "goal": "Demo task for the control CLI",
   "status": "cancelled",
   "status_reason": "user_request",
   "version": 3,
-  "updated_at": "2026-12-26T13:36:33.463+00:00",
+  "updated_at": "2026-12-26T22:44:09.069+00:00",
   "usage": {
+    "wall_seconds": 0.0,
     "input_tokens": 0,
     "output_tokens": 0,
     "model_calls": 0,
     "tool_calls": 0,
     "steps": 0,
     "web_searches": 0,
-    "http_requests": 0
+    "http_requests": 0,
+    "cache_hits": 0
   }
 }
 [exit code 0]
 
-$ python -m lab2.cli --state-dir lab2/state/demo resume bbbd89f7b88d42089c6568566944b93a
+$ python -m lab2.cli --state-dir lab2/state/demo resume 65e6e48f31634469bb4e2ffb497dd511
 error: cannot change status from cancelled to queued
 [exit code 1]
 
@@ -139,21 +151,23 @@ error: task not found: does-not-exist
 $ python -m lab2.cli --state-dir lab2/state/demo list
 [
   {
-    "task_id": "bbbd89f7b88d42089c6568566944b93a",
-    "thread_id": "bbbd89f7b88d42089c6568566944b93a",
+    "task_id": "65e6e48f31634469bb4e2ffb497dd511",
+    "thread_id": "65e6e48f31634469bb4e2ffb497dd511",
     "goal": "Demo task for the control CLI",
     "status": "cancelled",
     "status_reason": "user_request",
     "version": 3,
-    "updated_at": "2026-12-26T13:36:33.463+00:00",
+    "updated_at": "2026-12-26T22:44:09.069+00:00",
     "usage": {
+      "wall_seconds": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
       "model_calls": 0,
       "tool_calls": 0,
       "steps": 0,
       "web_searches": 0,
-      "http_requests": 0
+      "http_requests": 0,
+      "cache_hits": 0
     }
   }
 ]
