@@ -78,6 +78,11 @@ class TraceWriter:
         self._lock = threading.Lock()
         self._seq = 0
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        if self.path.exists() and self.path.stat().st_size:
+            with open(self.path, "rb+") as fh:
+                fh.seek(-1, 2)
+                if fh.read(1) != b"\n":
+                    fh.write(b"\n")
 
     def event(self, run_id: str | None, type_: str, **fields: Any) -> None:
         with self._lock:
@@ -93,3 +98,14 @@ class TraceWriter:
             line = json.dumps(redact(record, self._secrets), ensure_ascii=False)
             with open(self.path, "a", encoding="utf-8", newline="\n") as fh:
                 fh.write(line + "\n")
+
+
+def read_trace(path: Path | str) -> list[dict]:
+    """Trace records; a line cut by a killed process is skipped."""
+    records = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        try:
+            records.append(json.loads(line))
+        except ValueError:
+            continue
+    return records

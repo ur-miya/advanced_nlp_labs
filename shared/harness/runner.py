@@ -18,6 +18,17 @@ from shared.harness.store import TaskStore
 from shared.tracing import TraceWriter, message_text, summarize_message
 
 
+RESUME_PROMPT = ("The task was interrupted and is now resumed. Continue from your saved progress and the summary "
+                 "above; do not repeat finished work.")
+
+
+def _last_answer(messages: list[BaseMessage]) -> str:
+    last = messages[-1] if messages else None
+    if isinstance(last, AIMessage) and not last.tool_calls and not (last.additional_kwargs or {}).get(PAUSE_FLAG):
+        return message_text(last).strip()
+    return ""
+
+
 def make_pause_callback(store: TaskStore, task_id: str) -> Callable[[str], None]:
     def pause(reason: str) -> None:
         def mutate(s: TaskState) -> TaskState:
@@ -65,13 +76,13 @@ def _apply(state: TaskState, msgs: list[BaseMessage]) -> TaskState:
     return state
 
 
-def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str, *, tracer: TraceWriter,
+def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str | None, *, tracer: TraceWriter,
              middleware: Any = None, run_id: str | None = None, recursion_limit: int = 120,
              completion_check: Callable[[], str | None] | None = None) -> TaskState:
     run_id = run_id or uuid.uuid4().hex[:12]
     state = store.get(task_id)
     if state.status == TaskStatus.QUEUED:
-        state = store.update(task_id, lambda s: s.transition(TaskStatus.RUNNING, "started"))
+        state = store.update(task_id, lambda s: s.transition(TaskStatus.RUNNING, "resumed" if user_text is None else "started"))
     elif state.status != TaskStatus.RUNNING:
         raise ValueError(f"task {task_id} cannot run from status {state.status.value}")
     for mw in (middleware if isinstance(middleware, (list, tuple)) else [middleware]):
@@ -79,10 +90,24 @@ def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str, *, trac
             mw.run_id = run_id
     config = {"configurable": {"thread_id": state.thread_id}, "recursion_limit": recursion_limit}
     started = time.monotonic()
-    tracer.event(run_id, "user_message", text=user_text)
     answer, step = "", 0
+    if user_text is None:
+        snapshot = agent.get_state(config)
+        history = snapshot.values.get("messages", [])
+        answer = _last_answer(history)
+        if snapshot.next:
+            stream_input, pending, mode = None, True, "checkpoint"
+        elif answer:
+            stream_input, pending, mode = None, False, "answer_already_final"
+        else:
+            stream_input, pending, mode = {"messages": [HumanMessage(content=RESUME_PROMPT)]}, True, "resume_message"
+        tracer.event(run_id, "resume", mode=mode, pending_nodes=list(snapshot.next), checkpoint_messages=len(history),
+                     usage_before=state.usage.model_dump())
+    else:
+        tracer.event(run_id, "user_message", text=user_text)
+        stream_input, pending = {"messages": [HumanMessage(content=user_text)]}, True
     try:
-        for chunk in agent.stream({"messages": [HumanMessage(content=user_text)]}, config, stream_mode="updates"):
+        for chunk in (agent.stream(stream_input, config, stream_mode="updates") if pending else ()):
             for node, update in chunk.items():
                 msgs = [m for m in _messages_of(update) if not isinstance(m, RemoveMessage)]
                 step += 1
