@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import json
+import time
+import traceback
+import uuid
+from typing import Any, Callable
+
+from langchain.messages import RemoveMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langgraph.errors import GraphRecursionError
+
+from shared.harness.budget import record_usage
+from shared.harness.compaction import PAUSE_FLAG
+from shared.harness.ledger import record_read
+from shared.harness.state import TaskState, TaskStatus
+from shared.harness.store import TaskStore
+from shared.tracing import TraceWriter, message_text, summarize_message
+
+
+def make_pause_callback(store: TaskStore, task_id: str) -> Callable[[str], None]:
+    def pause(reason: str) -> None:
+        def mutate(s: TaskState) -> TaskState:
+            return s.transition(TaskStatus.PAUSED, reason) if s.status == TaskStatus.RUNNING else s
+        store.update(task_id, mutate)
+    return pause
+
+
+def make_compaction_callback(store: TaskStore, task_id: str) -> Callable[[dict], None]:
+    def done(info: dict) -> None:
+        store.update(task_id, lambda s: s.model_copy(
+            update={"summary": info["summary"], "artifacts": [*s.artifacts, info["artifact"]]}))
+    return done
+
+
+def make_usage_hook(store: TaskStore, task_id: str) -> Callable[[BaseMessage], None]:
+    def hook(message: BaseMessage) -> None:
+        store.update(task_id, lambda s: record_usage(s, message))
+    return hook
+
+
+def _messages_of(update: Any) -> list[BaseMessage]:
+    if not isinstance(update, dict):
+        return []
+    msgs = update.get("messages", [])
+    if isinstance(msgs, BaseMessage):
+        return [msgs]
+    return [m for m in msgs if isinstance(m, BaseMessage)] if isinstance(msgs, (list, tuple)) else []
+
+
+def _apply(state: TaskState, msgs: list[BaseMessage]) -> TaskState:
+    state = state.model_copy(update={"usage": state.usage.model_copy(update={"steps": state.usage.steps + 1})})
+    for m in msgs:
+        if isinstance(m, AIMessage) and not (m.additional_kwargs or {}).get(PAUSE_FLAG):
+            state = record_usage(state, m)
+            usage = state.usage.model_copy(update={"tool_calls": state.usage.tool_calls + len(m.tool_calls)})
+            state = state.model_copy(update={"usage": usage})
+        elif isinstance(m, ToolMessage) and m.name == "read_range":
+            try:
+                env = json.loads(message_text(m))
+            except ValueError:
+                continue
+            if isinstance(env, dict) and env.get("ok") and isinstance(env.get("data"), dict):
+                state = record_read(state, env["data"])
+    return state
+
+
+def run_task(agent: Any, store: TaskStore, task_id: str, user_text: str, *, tracer: TraceWriter,
+             middleware: Any = None, run_id: str | None = None, recursion_limit: int = 120,
+             completion_check: Callable[[], str | None] | None = None) -> TaskState:
+    run_id = run_id or uuid.uuid4().hex[:12]
+    state = store.get(task_id)
+    if state.status == TaskStatus.QUEUED:
+        state = store.update(task_id, lambda s: s.transition(TaskStatus.RUNNING, "started"))
+    elif state.status != TaskStatus.RUNNING:
+        raise ValueError(f"task {task_id} cannot run from status {state.status.value}")
+    for mw in (middleware if isinstance(middleware, (list, tuple)) else [middleware]):
+        if mw is not None:
+            mw.run_id = run_id
+    config = {"configurable": {"thread_id": state.thread_id}, "recursion_limit": recursion_limit}
+    started = time.monotonic()
+    tracer.event(run_id, "user_message", text=user_text)
+    answer, step = "", 0
+    try:
+        for chunk in agent.stream({"messages": [HumanMessage(content=user_text)]}, config, stream_mode="updates"):
+            for node, update in chunk.items():
+                msgs = [m for m in _messages_of(update) if not isinstance(m, RemoveMessage)]
+                step += 1
+                tracer.event(run_id, "graph_node", node=node, step=step,
+                             messages=[summarize_message(m) for m in msgs])
+                # a before_model node re-emits the kept tail after a compaction; it is not new work
+                counted = [] if node.endswith("before_model") else msgs
+                store.update(task_id, lambda s, counted=counted: _apply(s, counted))
+                for m in counted:
+                    if (isinstance(m, AIMessage) and not m.tool_calls
+                            and not (m.additional_kwargs or {}).get(PAUSE_FLAG)):
+                        answer = message_text(m).strip()
+    except GraphRecursionError:
+        store.update(task_id, lambda s: s.transition(TaskStatus.PAUSED, "step_limit_reached")
+                     if s.status == TaskStatus.RUNNING else s)
+    except Exception as exc:  # noqa: BLE001 - any model or tool failure ends the run as failed
+        reason = f"{type(exc).__name__}: {exc}"[:300]
+        tracer.event(run_id, "error", message=reason, traceback=traceback.format_exc()[-1500:])
+        store.update(task_id, lambda s: s.transition(TaskStatus.FAILED, reason)
+                     if s.status == TaskStatus.RUNNING else s)
+    final = store.get(task_id)
+    if final.status == TaskStatus.RUNNING:
+        missing = completion_check() if completion_check is not None else None
+        if not answer:
+            target, why = TaskStatus.FAILED, "empty_response"
+        elif missing:
+            target, why = TaskStatus.PAUSED, f"incomplete: {missing}"
+        else:
+            target, why = TaskStatus.COMPLETED, "final_answer"
+        final = store.update(task_id, lambda s: s.transition(target, why))
+    tracer.event(run_id, "turn_end", status=final.status.value, reason=final.status_reason, steps=step,
+                 usage=final.usage.model_dump(), duration_s=round(time.monotonic() - started, 3))
+    return final
+
+
+def make_artifact_callback(store: TaskStore, task_id: str) -> Callable[[Any], None]:
+    def add(ref: Any) -> None:
+        def mutate(s: TaskState) -> TaskState:
+            if any(a.artifact_id == ref.artifact_id for a in s.artifacts):
+                return s
+            return s.model_copy(update={"artifacts": [*s.artifacts, ref]})
+        store.update(task_id, mutate)
+    return add
+
+
+def make_state_getter(store: TaskStore, task_id: str) -> Callable[[], TaskState]:
+    return lambda: store.get(task_id)
+
+
+def make_usage_adder(store: TaskStore, task_id: str) -> Callable[[dict], None]:
+    def add(delta: dict) -> None:
+        def mutate(s: TaskState) -> TaskState:
+            usage = s.usage.model_copy(update={k: getattr(s.usage, k) + v for k, v in delta.items()})
+            return s.model_copy(update={"usage": usage})
+        store.update(task_id, mutate)
+    return add
+
+
+def make_state_updater(store: TaskStore, task_id: str) -> Callable[[Callable[[TaskState], TaskState]], TaskState]:
+    return lambda mutate: store.update(task_id, mutate)
