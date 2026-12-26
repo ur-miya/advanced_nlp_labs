@@ -14,12 +14,12 @@ A conversational assistant that turns an unsorted `workspace/input/` into an org
     git clone <repository-url> && cd itmo-agents
     python -m venv .venv
     source .venv/Scripts/activate        # Git Bash on Windows
-    pip install -e .                     # Lab 1 needs no embedding model; Lab 3 adds: pip install -e ".[embeddings]"
+    pip install -e ".[dev]"              # runtime dependencies plus the test tools
     cp .env.example .env                 # then edit .env; LLM_API_KEY is a personal token and is never committed
     docker compose -f infra/docker-compose.yml up -d elasticsearch
     curl -s http://127.0.0.1:9200 | grep '"number"'      # "9.6.0"
 
-Start only the `elasticsearch` service: the same compose file also defines SearXNG (needed in Lab 2), which expects `SEARXNG_SECRET`. Elasticsearch runs as a single node with security disabled, bound to `127.0.0.1`, 512 MB heap, 1.5 GB container limit.
+Start only the `elasticsearch` service: the same compose file also defines SearXNG, which this lab does not use and which expects `SEARXNG_SECRET`. Elasticsearch runs as a single node with security disabled, bound to `127.0.0.1`, 512 MB heap, 1.5 GB container limit.
 
 Configuration (environment variables, see `.env.example`; secrets are only read from `.env`):
 
@@ -209,7 +209,7 @@ The scripts compare the workspace and the index with the fixture manifest (sha25
 
 - The history is kept in memory only; the model is not deterministic, so wording differs between runs (the verification scripts check facts, not text).
 - The agent has no delete tool: the empty `team_a/` and `team_b/` folders remain in `input/`.
-- Lexical search only (embeddings and L0/L1/L2 navigation belong to Lab 3); the analyzer is English (set `ES_TEXT_ANALYZER` for another language).
-- Every model call re-sends the whole history (about 20-80k tokens in the long demonstration); context compaction is the subject of Lab 2.
+- Search is lexical only (BM25); the analyzer is English (set `ES_TEXT_ANALYZER` for another language).
+- Every model call re-sends the whole history (about 20-80k tokens in the long demonstration), so long sessions get expensive.
 - Elasticsearch security is disabled because it is bound to `127.0.0.1` for local teaching use; the compose file must not be exposed as it is.
 - `web_fetch` blocks private addresses after DNS resolution and on every redirect; DNS rebinding between the check and the connection is not fully excluded.
