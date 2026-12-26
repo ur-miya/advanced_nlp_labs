@@ -1,3 +1,2 @@
 # Smoke test: read-only, nothing is moved.
 What documents are in the input folder? List them with a one-line description each. Do not move anything.
-exit

@@ -1,0 +1,17 @@
+data/baking/sourdough_bread_guide.md
+data/cooking/copy_of_knife_skills.txt
+data/cooking/knife_skills.txt
+data/cooking/team_b_notes.md
+data/machine_learning/attention_is_all_you_need_summary.md
+data/machine_learning/gradient_descent_basics.txt
+data/machine_learning/long_report.md
+data/machine_learning/meeting notes 2026.md
+data/machine_learning/overfitting_and_regularization.md
+data/machine_learning/team_a_notes.md
+data/personal_finance/monthly_budget.md
+data/stews/borscht_recipe.txt
+data/travel/lisbon_weekend.md
+data/travel/packing_checklist.md
+data/travel/transsib_diary.txt
+data/travel/trip_to_kyoto_plan.md
+data/unsorted/empty.txt

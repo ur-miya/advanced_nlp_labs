@@ -1,0 +1,178 @@
+{
+  "files": [
+    {
+      "scope": "input",
+      "path": "attention_is_all_you_need_summary.md",
+      "topic": "machine_learning",
+      "kind": "normal",
+      "bytes": 627,
+      "lines": 11,
+      "sha256": "3a04dcf6cb490153be5d97c265f1578373e4c5599a3e78c94de8b6216f14422e"
+    },
+    {
+      "scope": "input",
+      "path": "borscht_recipe.txt",
+      "topic": "cooking",
+      "kind": "normal",
+      "bytes": 543,
+      "lines": 11,
+      "sha256": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d"
+    },
+    {
+      "scope": "input",
+      "path": "copy_of_knife_skills.txt",
+      "topic": "cooking",
+      "kind": "duplicate_content",
+      "bytes": 457,
+      "lines": 9,
+      "sha256": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24"
+    },
+    {
+      "scope": "input",
+      "path": "empty.txt",
+      "topic": null,
+      "kind": "empty",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "input",
+      "path": "gradient_descent_basics.txt",
+      "topic": "machine_learning",
+      "kind": "normal",
+      "bytes": 509,
+      "lines": 8,
+      "sha256": "b6272b43abf04f30f5e5a6623d8104a925368086b41f8219d1440a61f9d44503"
+    },
+    {
+      "scope": "input",
+      "path": "knife_skills.txt",
+      "topic": "cooking",
+      "kind": "normal",
+      "bytes": 457,
+      "lines": 9,
+      "sha256": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24"
+    },
+    {
+      "scope": "input",
+      "path": "long_report.md",
+      "topic": "machine_learning",
+      "kind": "long",
+      "bytes": 12908,
+      "lines": 245,
+      "sha256": "085991572006842026cc8c2ed8d28bd570b9702d91e553d45c2d8d1254e6bd29"
+    },
+    {
+      "scope": "input",
+      "path": "meeting notes 2026.md",
+      "topic": [
+        "machine_learning",
+        "cooking"
+      ],
+      "kind": "ambiguous",
+      "bytes": 299,
+      "lines": 5,
+      "sha256": "c4b97cb26b824b195c8d036055397ec1f25dfbaba3e8a23659fa3c94eb80971c"
+    },
+    {
+      "scope": "input",
+      "path": "overfitting_and_regularization.md",
+      "topic": "machine_learning",
+      "kind": "normal",
+      "bytes": 473,
+      "lines": 11,
+      "sha256": "479a3773315bcdf950850223431b60778bdeba36dff13632dbf3f21d4a8d8c9a"
+    },
+    {
+      "scope": "input",
+      "path": "packing_checklist.md",
+      "topic": "travel",
+      "kind": "normal",
+      "bytes": 326,
+      "lines": 11,
+      "sha256": "9aa150db8e5e2fb8fe56e196681df2be746ae1b0cb6be1ec5b197d56cf8b17f5"
+    },
+    {
+      "scope": "input",
+      "path": "sourdough_bread_guide.md",
+      "topic": "cooking",
+      "kind": "normal",
+      "bytes": 496,
+      "lines": 12,
+      "sha256": "91f11ff9e1c9c28fbe24021feb3b0a37b2dc30b8534c0047b9f8990c76678fdf"
+    },
+    {
+      "scope": "input",
+      "path": "team_a/notes.md",
+      "topic": "machine_learning",
+      "kind": "duplicate_name",
+      "bytes": 307,
+      "lines": 6,
+      "sha256": "225e36d617b88ec1c9b0600da825d130b3a2cee2492622bb76d8e9252eee9a53"
+    },
+    {
+      "scope": "input",
+      "path": "team_b/notes.md",
+      "topic": "cooking",
+      "kind": "duplicate_name",
+      "bytes": 280,
+      "lines": 7,
+      "sha256": "6644706ee77a31afbed0e2cf61ba844685e009b87053b2a6077143816bc75649"
+    },
+    {
+      "scope": "input",
+      "path": "transsib_diary.txt",
+      "topic": "travel",
+      "kind": "normal",
+      "bytes": 545,
+      "lines": 8,
+      "sha256": "af3f5a5eee99e1f0f10a803497c90c49958ea851d678ae16e72009a6023ddc3a"
+    },
+    {
+      "scope": "input",
+      "path": "trip_to_kyoto_plan.md",
+      "topic": "travel",
+      "kind": "normal",
+      "bytes": 455,
+      "lines": 12,
+      "sha256": "7e24d01444a0a7a1521190b6935b156d6ea2961666408f90091c54e6b82d051e"
+    },
+    {
+      "scope": "session",
+      "path": "lisbon_weekend.md",
+      "topic": "travel",
+      "kind": "session_existing_topic",
+      "bytes": 229,
+      "lines": 5,
+      "sha256": "619107bb229ad848d44e7296d933c191f88a3ff921bb20e18f1a12f1be5214e2"
+    },
+    {
+      "scope": "session",
+      "path": "monthly_budget.md",
+      "topic": "personal_finance",
+      "kind": "session_new_topic",
+      "bytes": 245,
+      "lines": 5,
+      "sha256": "3eea420b3a8317ae2d386dfcbc2e86125970d9b35ad036748e14a299c4aa62f4"
+    }
+  ],
+  "facts": [
+    {
+      "path": "team_a/notes.md",
+      "question": "What validation F1 did the best run reach?",
+      "answer": "0.87"
+    },
+    {
+      "path": "borscht_recipe.txt",
+      "question": "How many beets does the borscht recipe need?",
+      "answer": "2"
+    },
+    {
+      "path": "long_report.md",
+      "question": "How many steps did the learning-rate warmup last?",
+      "answer": "4000",
+      "line": 142
+    }
+  ]
+}

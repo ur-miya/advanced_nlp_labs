@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,7 +24,6 @@ class SafePath:
 
 
 def normalize_relative(user_path: object) -> str:
-    """Validate and normalize a user-supplied path. Returns '' for the workspace root."""
     if not isinstance(user_path, str):
         raise PathSecurityError("invalid_path", "path must be a string")
     if not user_path.strip():
@@ -53,16 +53,31 @@ def normalize_relative(user_path: object) -> str:
     return "/".join(parts)
 
 
-def _has_link(root_real: Path, rel: str) -> bool:
+def _is_link(path: Path) -> bool:
+    is_junction = getattr(path, "is_junction", lambda: False)
+    try:
+        return path.is_symlink() or bool(is_junction())
+    except OSError:
+        return False
+
+
+def _walk(root_real: Path, rel: str) -> Path:
+
     cur = root_real
-    for comp in rel.split("/"):
-        cur = cur / comp
-        is_junction = getattr(cur, "is_junction", lambda: False)
-        if cur.is_symlink() or is_junction():
-            return True
-        if not cur.exists():
-            break
-    return False
+    for comp in rel.split("/") if rel else []:
+        nxt = cur / comp
+        if _is_link(nxt):
+            try:
+                target = nxt.resolve(strict=True)
+            except FileNotFoundError:
+                raise PathSecurityError("symlink_escape", f"a link in the path points nowhere: {rel!r}") from None
+            except (OSError, RuntimeError):
+                raise PathSecurityError("invalid_path", f"path cannot be resolved: {rel!r}") from None
+            if not target.is_relative_to(root_real):
+                raise PathSecurityError("symlink_escape", f"path resolves outside the workspace: {rel!r}")
+            nxt = target
+        cur = nxt
+    return cur
 
 
 def resolve_safe(
@@ -72,20 +87,34 @@ def resolve_safe(
     must_exist: bool = False,
     allow_root: bool = False,
 ) -> SafePath:
-    """Resolve a user path inside `root` or raise PathSecurityError."""
     rel = normalize_relative(user_path)
     if rel == "" and not allow_root:
         raise PathSecurityError("invalid_path", "path must point inside the workspace, not to its root")
 
     root_real = Path(root).resolve(strict=True)
-    candidate = root_real.joinpath(*rel.split("/")) if rel else root_real
-    real = candidate.resolve(strict=False)
-
-    if not real.is_relative_to(root_real):
-        code = "symlink_escape" if rel and _has_link(root_real, rel) else "path_outside_workspace"
-        raise PathSecurityError(code, f"path resolves outside the workspace: {rel!r}")
+    real = _walk(root_real, rel)
+    if real.exists():
+        try:
+            canonical = real.resolve(strict=True)
+        except (OSError, RuntimeError):
+            canonical = real
+        if not canonical.is_relative_to(root_real):
+            raise PathSecurityError("path_outside_workspace", f"path resolves outside the workspace: {rel!r}")
+        real = canonical
     if must_exist and not real.exists():
         raise PathSecurityError("not_found", f"path does not exist: {rel!r}")
 
     out_rel = "" if real == root_real else real.relative_to(root_real).as_posix()
     return SafePath(rel=out_rel, absolute=real)
+
+
+def ensure_directory(path: Path) -> None:
+    for attempt in range(10):
+        try:
+            path.mkdir(parents=True, exist_ok=True)
+            return
+        except (PermissionError, FileExistsError):
+            if path.is_dir():
+                return
+            time.sleep(0.01 * (attempt + 1))
+    path.mkdir(parents=True, exist_ok=True)

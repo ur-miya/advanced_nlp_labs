@@ -133,11 +133,11 @@ class _FileLock:
                 os.write(fd, str(os.getpid()).encode())
                 os.close(fd)
                 return self
-            except FileExistsError:
+            except (FileExistsError, PermissionError):
                 try:
                     age = time.time() - self.path.stat().st_mtime
-                except FileNotFoundError:
-                    continue
+                except OSError:
+                    age = 0.0
                 if age > LOCK_STALE:
                     try:
                         self.path.unlink()
@@ -149,10 +149,14 @@ class _FileLock:
                 time.sleep(0.02)
 
     def __exit__(self, *exc_info) -> None:
-        try:
-            self.path.unlink()
-        except FileNotFoundError:
-            pass
+        for _ in range(50):
+            try:
+                self.path.unlink()
+                return
+            except FileNotFoundError:
+                return
+            except PermissionError:
+                time.sleep(0.02)
 
 
 def _lock(workspace: Path | str) -> _FileLock:
@@ -182,7 +186,14 @@ def save_catalog(workspace: Path | str, catalog: Catalog) -> None:
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
         tmp.write_bytes(text.encode("utf-8"))
-        os.replace(tmp, path)
+        for attempt in range(20):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.05)
     finally:
         if tmp.exists():
             tmp.unlink()

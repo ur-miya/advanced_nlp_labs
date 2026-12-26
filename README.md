@@ -1,4 +1,4 @@
-# ITMO agent labs
+# Agent labs
 
 Four labs in one repository:
 
@@ -43,3 +43,5 @@ The LLM server is reachable only from the ITMO network. Tests that need it are s
 ## Tools (Lab 1)
 
 Eight tools live in `shared/tools/`: `cat`, `head`, `tail`, `grep`, `ls`, `write`, `move`, `web_fetch`. Each is a plain function `tool(workspace, **args) -> ToolResult`; `shared/tools/langchain_tools.py::build_tools(workspace)` exposes them to LangChain/LangGraph with typed arguments. Tool failures are observations (`ok=false`, `error.code`), never exceptions. `web_fetch` blocks private addresses unless `WEB_FETCH_ALLOW_PRIVATE=1`.
+
+See [lab1/README.md](lab1/README.md) for Lab 1 (the file organizer agent).

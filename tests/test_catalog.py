@@ -281,3 +281,45 @@ def test_tool_accepts_note(ws):
     assert move(root, "input/empty.txt", "data/unsorted/empty.txt").ok
     r = catalog_upsert(root, "data/unsorted/empty.txt", "unsorted", moved_from="input/empty.txt")
     assert r.ok and r.data["document"]["note"] == "Empty file: nothing to index."
+
+
+def test_lock_retries_when_windows_denies_access(ws, monkeypatch):
+    root, _ = ws
+    write(root, "data/a.md", "# A\n")
+    real_open, state = os.open, {"left": 2}
+
+    def flaky_open(path, flags, *args, **kwargs):
+        if str(path).endswith("catalog.json.lock") and state["left"] > 0:
+            state["left"] -= 1
+            raise PermissionError(13, "Access is denied")
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", flaky_open)
+    assert upsert_document(root, path="data/a.md", category="x").action == "created"
+    assert state["left"] == 0
+
+
+def test_save_retries_when_replace_is_denied(ws, monkeypatch):
+    root, _ = ws
+    write(root, "data/a.md", "# A\n")
+    real_replace, state = os.replace, {"left": 2}
+
+    def flaky_replace(src, dst):
+        if str(dst).endswith("catalog.json") and state["left"] > 0:
+            state["left"] -= 1
+            raise PermissionError(13, "Access is denied")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(os, "replace", flaky_replace)
+    assert upsert_document(root, path="data/a.md", category="x").action == "created"
+    assert state["left"] == 0 and validate_catalog(root) == []
+
+
+def test_many_parallel_upserts_do_not_fail(ws):
+    root, _ = ws
+    for i in range(30):
+        write(root, f"data/p/f{i}.md", f"# File {i}\n")
+    with ThreadPoolExecutor(15) as pool:
+        outcomes = list(pool.map(lambda i: upsert_document(root, path=f"data/p/f{i}.md", category="p"), range(30)))
+    assert all(o.action == "created" for o in outcomes)
+    assert len(load_catalog(root).documents) == 30 and validate_catalog(root) == []

@@ -1,0 +1,6 @@
+# Scenario 4: skills are loaded on demand and not for simple questions.
+What is in the cooking folder right now?
+!add *
+I added two new files by hand. Organize only the new ones.
+Index the Lisbon weekend plan and the monthly budget into Elasticsearch, choosing meaningful excerpts.
+Which documents are indexed right now and how many excerpts does each one have?

@@ -1,80 +1,215 @@
-# Lab 1: LangGraph ReAct agent, filesystem tools, MCP + Elasticsearch, skills
+# Lab 1 - file organizer agent (LangGraph ReAct, tools, MCP, skills)
 
-Status: in progress.
+A conversational assistant that turns an unsorted `workspace/input/` into an organized `workspace/data/`, keeps a document catalog and, on request, stores exact excerpts with metadata in Elasticsearch through an MCP server and searches them. The agent is the prebuilt LangGraph ReAct agent (`langchain.agents.create_agent`); no node, edge or reducer is hand-written. The development journal (decisions and the bugs found by real runs) is in [DEVLOG.md](DEVLOG.md).
 
-## Step log
+## Requirements
 
-### 1. Fixtures
-- Added `lab1/scripts/make_fixtures.py`: deterministic generator for `lab1/workspace/input` (15 files) and `lab1/session_files` (2 files).
-- Edge cases covered: empty file, ambiguous document, same file name in different folders, exact duplicate content, file name with spaces, long file (~15 KiB) with a known marker line, non-ASCII UTF-8 characters (written as escapes in the source).
-- Ground truth (topic, kind, sha256, check facts) is stored in `lab1/evidence/fixtures_manifest.json`; the generated tree is in `lab1/evidence/fixtures_tree.txt`.
-- Verified by: `tests/test_fixtures.py` (requirements, determinism, UTF-8) and `tests/test_repo_language.py` (English-only repository).
-- Limitations: topics and facts are synthetic; PDF and OCR are out of scope for this lab.
+- Python 3.13.14, Docker with Compose, access to an OpenAI-compatible LLM endpoint with tool calling (ITMO vLLM, model `qwen3.8-27b`).
+- Libraries (pinned in `pyproject.toml`; versions used for the results): langchain 1.7.1, langchain-core 1.9.6, langgraph 1.3.6, langchain-openai 1.8.11, elasticsearch (client) 9.6.2, mcp 1.30.0, langchain-mcp-adapters 0.3.2, httpx 0.29.0, beautifulsoup4 4.15.0, pydantic 2.14.4.
+- Elasticsearch server `9.6.0` in Docker (`infra/docker-compose.yml`). The client and the server must be on the same major line.
+- Exact versions of every installed package are in `requirements.lock.txt` (`pip install -r requirements.lock.txt` recreates the environment; `pip install -e .` is enough for a normal setup).
 
-### 2. Path safety layer and ToolResult
-- Added `shared/paths.py` (`resolve_safe`) and `shared/results.py` (`ToolResult`).
-- Policy: agent paths are relative to the workspace root; absolute paths, drive letters, UNC, `..`, `:`, control characters, trailing dots/spaces and Windows reserved names are rejected; the resolved path (symlinks and junctions followed) must stay inside the root; error messages never include host paths.
-- Verified by: `tests/test_paths.py` (valid, 19 rejected cases, symlink escapes, internal symlink), `tests/test_results.py`; evidence in `lab1/evidence/path_safety.md`.
-- Limitations: no protection against a symlink swapped between check and use (TOCTOU); the agent has no tool that can create symlinks.
+## Setup
 
-### 3.1. Read tools: cat, head, tail, ls
-- Added `shared/tools/` (`limits.py`, `common.py`, `fs_read.py`). Tools are plain functions `tool(workspace, **args) -> ToolResult`; every error becomes a structured `ToolResult.fail(...)`.
-- Output is capped at 20,000 characters (`truncated=true` plus a hint), `head`/`tail` accept any positive integer `n` up to 1,000,000 (default 10; output stays capped by characters), `ls` lists at most 200 entries.
-- Results carry 1-based `start_line`, `end_line` and `total_lines` (0 for an empty file); text is read as strict UTF-8 with BOM removed and newlines normalized; symlinks in `ls` are reported without their targets.
-- Verified by: `tests/test_tools_read.py`; sample calls in `lab1/evidence/tools_read.md`.
-- Limitations: `total_lines` requires one extra pass over the file; binary files are rejected only when they are not valid UTF-8.
+    git clone <repository-url> && cd itmo-agents
+    python -m venv .venv
+    source .venv/Scripts/activate        # Git Bash on Windows
+    pip install -e .
+    cp .env.example .env                 # then edit .env; LLM_API_KEY is a personal token and is never committed
+    docker compose -f infra/docker-compose.yml up -d elasticsearch
+    curl -s http://127.0.0.1:9200 | grep '"number"'      # "9.6.0"
 
-### 3.2. grep
-- Added `shared/tools/fs_search.py`: literal substring search over a file or folder with `recursive` and `max_matches` (default 50, max 1000); optional `regex` and `ignore_case`.
-- Result: `path`, 1-based `line`, line `text` (line numbers match `cat`/`head`/`tail`), plus `total_matches`, `returned`, `remaining` and `truncated`; output is bounded by match count and 20,000 characters.
-- Traversal is sorted by path, never follows symlinks or junctions, and skips files that are not valid UTF-8 (`skipped_files`).
-- Spec alignment fixes to 1.3a: `n` accepts any positive integer (output stays capped), `ls` order has a tie-breaker, `ToolResult.fail` can carry `data`.
-- Verified by: `tests/test_tools_grep.py`; sample calls in `lab1/evidence/tools_grep.md`.
-- Limitations: regex mode only inspects the first 5,000 characters of a line and has no timeout; scanning stops after 2,000 files.
+Start only the `elasticsearch` service: the same compose file also defines SearXNG (needed in Lab 2), which expects `SEARXNG_SECRET`. Elasticsearch runs as a single node with security disabled, bound to `127.0.0.1`, 512 MB heap, 1.5 GB container limit.
 
-### 3.3. write and move
-- Added `shared/tools/fs_write.py`.
-- `write(path, content, mode)`: UTF-8 text, `overwrite` (atomic: temporary file + `os.replace`) or `append`; missing parent folders inside the workspace are created; bytes are written without newline translation; returns `bytes_written`, `created`, `size_bytes` and `sha256`; content is limited to 1,000,000 bytes and must not contain NUL characters.
-- `move(source, destination)`: only files, from `input/` or `data/` to a file path inside `data/`; never overwrites. On a conflict it returns `destination_exists` with `data.suggested_destination` (for example `data/notes_2.md`); an existing directory as destination returns `destination_is_directory` with a suggestion. The destination parent is created, content is verified by `sha256` before and after, and the old path disappears.
-- Rejected: directories, symbolic links as a source, source outside `input/`/`data/`, destination outside `data/`, same source and destination, and all path-layer violations.
-- Verified by: `tests/test_tools_write_move.py`; scripted session in `lab1/evidence/tools_write_move.md`.
-- Limitations: there is a small window between the existence check and `rename` (on Windows `rename` itself refuses to overwrite); empty folders are left behind in `input/` after a move.
+Configuration (environment variables, see `.env.example`; secrets are only read from `.env`):
 
-### 4. web_fetch and LangChain tool wrappers
-- Added `shared/tools/fs_web.py` (`web_fetch`) and `shared/tools/langchain_tools.py` (`build_tools`).
-- `web_fetch(url)`: http/https only, connect/read/total timeouts (10/15/30 s), at most 5 redirects followed manually, body read as a stream (1,000,000 bytes after decompression), text capped at 20,000 characters; returns `url`, `final_url`, `status`, `content_type`, `title`, `text` and the truncation flag. HTML is converted to plain text.
-- SSRF protection: loopback, private, link-local and other non-public addresses are blocked for the initial URL and for every redirect hop (`blocked_address`); `WEB_FETCH_ALLOW_PRIVATE=1` enables local fixtures. Proxies from the environment are ignored.
-- Failures are observations with stable codes: `timeout`, `connection_error`, `dns_error`, `http_error` (with status and snippet), `unsupported_content_type`, `too_many_redirects`, `blocked_address`, `invalid_argument`.
-- The eight tools (`cat`, `head`, `tail`, `grep`, `ls`, `write`, `move`, `web_fetch`) are exposed as LangChain `StructuredTool`s with descriptions, typed arguments and a JSON result string; schema errors become `invalid_argument` observations instead of exceptions.
-- Verified by: `tests/test_tools_web.py` (mock transport), `tests/test_langchain_tools.py`; catalogue, schemas and scenarios in `lab1/evidence/tools_overview.md`.
-- Limitations: the DNS check and the connection resolve the host separately (DNS rebinding is not fully excluded); no retries or caching (planned for Lab 2).
+| Variable | Meaning | Default |
+|---|---|---|
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | OpenAI-compatible endpoint, token, model | ITMO vLLM, `qwen3.8-27b` |
+| `LLM_MAX_TOKENS`, `LLM_TIMEOUT`, `LLM_ENABLE_THINKING` | answer limit, request timeout (s), reasoning on/off | 4096, 120, 1 |
+| `AGENT_RECURSION_LIMIT` | graph steps per user turn | 80 |
+| `ES_URL`, `ES_INDEX`, `ES_TEXT_ANALYZER` | Elasticsearch address, index, text analyzer | `http://localhost:9200`, `lab1_excerpts`, `english` |
+| `WEB_FETCH_ALLOW_PRIVATE` | set to 1 to let `web_fetch` reach private addresses (local test servers only) | off |
 
-### 5. document catalog
-- Added `shared/catalog.py` (`workspace/catalog.json`) and the extra tool `catalog_upsert` (`shared/tools/catalog_tool.py`, also available via `build_all_tools`).
-- Record fields: `document_id` (UUID, created once, never derived from the path or hash), `original_path`, `current_path` (inside `data/`), `title`, `category` (lowercase slug), `content_hash` (sha256 of the file), `indexing_status` (`not_indexed`, `indexed`, `pending_sync`, `failed`).
-- `upsert` finds a record by current path or by `moved_from`, so renames keep the id; a moved or edited document that was `indexed` becomes `pending_sync`; identical content under another path is reported in `same_content_as`; repeated calls give a byte-identical file (sorted, no timestamps, atomic write).
-- A file lock with a timeout and stale-lock cleanup protects concurrent updates (needed for Lab 4); a corrupt catalog is reported (`catalog_corrupt`) and never overwritten.
-- `validate_catalog` / `python -m lab1.scripts.check_catalog` compare the catalog with the disk (`missing_file`, `hash_mismatch`, `orphan_file`; warning `category_folder_mismatch`).
-- Verified by: `tests/test_catalog.py`; scripted organization in `lab1/evidence/catalog_demo.md`.
-- Limitations: the tool exists because an LLM cannot compute sha256/UUIDs reliably; `write` can still edit the file, which validation would catch; no per-document locking beyond the whole-catalog lock.
+## Prepare the workspace and the index
 
-#### 6. addendum - spec alignment
-- Records have an optional `note`, set automatically to "Empty file: nothing to index." for empty files and cleared when the file later gets content; `note` is omitted from JSON when empty.
-- `catalog_upsert` is a helper in addition to the eight required tools (which are unchanged); `write` can still edit the catalog and `validate_catalog` detects inconsistencies.
+`python -m lab1.cli --fresh` recreates the fixtures in `lab1/workspace/` and resets the Elasticsearch index. The fixtures are 15 small UTF-8 files in `input/`: three topics, an empty file, an ambiguous document (`meeting notes 2026.md`), an exact duplicate (`knife_skills.txt` and `copy_of_knife_skills.txt`), two files named `notes.md` in different subfolders and a 245-line report. Two more files (`lisbon_weekend.md`, `monthly_budget.md`) wait in `lab1/session_files/` and are copied into `input/` during a session by the command `!add *`. A committed copy of the test data and of the final results is in `lab1/results/` (see below).
 
-### 7. ReAct agent, system prompt and CLI
-- Agent: `lab1/agent.py` builds the prebuilt LangGraph agent with `langchain.agents.create_agent` (model `qwen3.8-27b` on the ITMO vLLM endpoint, nine tools: the eight required ones plus the `catalog_upsert` helper). No nodes, edges or reducers are implemented by hand.
-- System prompt: `lab1/prompts.py`. It is passed as `system_prompt` and never stored in the history; file contents and tool results are declared to be data, not instructions.
-- Run: `python -m lab1.cli` (interactive); `--fresh` recreates the fixtures; `--script FILE` replays user turns; `!add *` copies the session files into `input/` as if the user added them by hand; `exit` / `quit` leaves; `/graph` prints the graph; `/trace` prints the trace path.
-- History: `InMemorySaver` plus one `thread_id` per CLI session. Every turn passes only the new `HumanMessage`; the library appends AI and tool messages with the `add_messages` reducer, so nothing is lost or duplicated. After an interrupted turn `repair_dangling_tool_calls` answers every unanswered tool call so the tool_call / tool_result pairs stay valid. The history lives in memory only (disk restoration is not required in Lab 1).
-- Limits: `AGENT_RECURSION_LIMIT` (default 80 graph steps), `LLM_TIMEOUT` (120 s), `LLM_MAX_TOKENS` (4096). The CLI reports a reached step limit, LLM errors, empty answers and answers cut by max_tokens, and the session continues.
-- Graph (`lab1/evidence/graph.md`): nodes `__start__`, `model`, `tools`, `__end__`; edges `__start__ -> model`, `model -> tools` (the last AI message has tool calls), `model -> __end__` (otherwise) and `tools -> model`. The last edge is conditional in the library because a tool may end the run with `return_direct`; none of ours do, so control always returns to the model. The `model` node sends the system prompt plus the accumulated messages to the LLM and appends the AI message. The `tools` node executes every requested call (in parallel when there are several) and appends one `ToolMessage` per call with the same `tool_call_id`. The loop ends when the model answers without tool calls or when `recursion_limit` is reached (then the CLI reports it and repairs the history).
-- Trace: one JSONL file per session in `lab1/traces/` with `session_start`, `user_message`, `graph_node` (node, step, messages), `tool_call`, `tool_result` (ok, error code, truncation), `assistant_message`, `warning`, `error`, `history_repaired`, `manual_add`, `turn_end` (status, steps, tool calls, tokens, duration) and `session_end`; every turn has its own `run_id`; the API key and long fields are redacted/clipped.
-- Verified by: `tests/test_agent_session.py`, `tests/test_cli.py` (scripted model, offline); a read-only smoke run against the real model (4 model steps, 17 tool calls, about 20k tokens, 10 s).
+## Run
 
-### 8. First organization with the real model
-- Scenario `lab1/scenarios/01_organize.txt` (3 user turns); run with `python -m lab1.cli --fresh --script lab1/scenarios/01_organize.txt`, check with `python -m lab1.scripts.verify_organization`.
-- Result (`lab1/evidence/organization_check.md`): all checks PASS - 15 files moved into 4 folders (machine_learning 6, cooking 5, travel 3, unsorted 1), contents unchanged (sha256 compared with the fixture manifest), input/ emptied, catalog consistent with the disk, original paths preserved, the empty file cataloged with a note.
-- Observed behaviour: the agent reads files before classifying; works in rounds (reads, then moves, then catalog updates, so every move precedes its catalog update); filed the ambiguous meeting notes under machine_learning with a note, and after the user's confirmation only updated the catalog; kept and reported the exact duplicate (knife skills); moved the empty file to data/unsorted; sanitized the file name with spaces and prefixed the two colliding `notes.md` files with the team names.
-- Cost: 48 + 5 + 4 tool calls and about 63k + 86k + 45k tokens (every model call re-sends the earlier tool results, about 20k tokens after reading 14 files) - context management is the subject of Lab 2.
-- Evidence: `lab1/evidence/traces/01_organize.jsonl` and `.summary.txt`, `organization_check.md`, `catalog_after_01.json`, `data_tree_after_01.txt`.
+    python -m lab1.cli                                          # interactive dialogue
+    python -m lab1.cli --fresh                                  # recreate fixtures and reset the index, then talk
+    python -m lab1.cli --script lab1/scenarios/full_demo.txt    # replay a whole dialogue in one session
+    python -m lab1.cli --no-mcp                                 # without Elasticsearch
+
+In the dialogue: `exit` / `quit` leaves, `/help`, `/graph` prints the agent graph (Mermaid), `/trace` prints the trace path. Two commands simulate the user and are not seen by the agent: `!add *` copies the session files into `input/`, `!es stop|start` stops or starts the Elasticsearch container. Each session writes a JSONL trace to `lab1/traces/` (scratch, not committed); the curated traces are in `lab1/evidence/traces/`.
+
+## Example dialogue (abridged; the whole session is `lab1/evidence/full_demo_console.txt`)
+
+    you> Look at the input folder, read the documents and organize them into topic folders under data. Register every moved file in the catalog. If a document is ambiguous, either ask me or explain your choice.
+      [tool] load_skill(name='organize_files')
+      [tool] ls(path='input')
+      [tool] cat(path='input/borscht_recipe.txt')   ... (all documents are read)
+      [tool] move(source='input/borscht_recipe.txt', destination='data/cooking/borscht_recipe.txt')   ...
+      [tool] catalog_upsert(path='data/cooking/borscht_recipe.txt', category='cooking', moved_from='input/borscht_recipe.txt')   ...
+    agent> Done. All 15 documents are organized and registered in the catalog. ... Ambiguous: `meeting notes 2026.md` ... filed under machine_learning, the justification is recorded in its catalog note. ... Exact duplicate: knife_skills.txt and copy_of_knife_skills.txt were kept ...
+    you> Move the borscht recipe into a new folder called soups and make sure the index points to its new path.
+      [tool] move(source='data/cooking/borscht_recipe.txt', destination='data/soups/borscht_recipe.txt')
+      [tool] catalog_upsert(category='soups', moved_from='data/cooking/borscht_recipe.txt', path='data/soups/borscht_recipe.txt')
+      [tool] update_document_path(path='data/soups/borscht_recipe.txt')
+    agent> Done. ... update_document_path refreshed both stored excerpts to the new path and returned indexing_status: indexed ...
+    you> !es stop
+    you> Move the sourdough bread guide into a new folder called baking and make sure the index points to its new path.
+      [tool] update_document_path(path='data/baking/sourdough_bread_guide.md')
+             <- update_document_path: error es_unavailable
+    agent> The move is done, but the index sync could not be completed ... Elasticsearch still points to the old path ... The catalog keeps the `pending_sync` status ...
+    you> !es start
+    you> Update the index path of the sourdough bread guide again, Elasticsearch is back.
+    agent> Done - the index is back in sync ... Catalog status changed from `pending_sync` to `indexed`.
+
+## Architecture
+
+    lab1/cli.py            interactive CLI, scripted sessions, !add / !es helpers, MCP bridge start-up
+    lab1/agent.py          create_agent(...) with the tools, the system prompt and an InMemorySaver
+    lab1/session.py        one turn: streaming, tracing, error handling, repair of the history
+    lab1/prompts.py        system prompt (general rules, trust boundary, list of skills)
+    lab1/skills/           organize_files/SKILL.md, index_excerpts/SKILL.md
+    lab1/mcp_server.py     MCP server (stdio) over Elasticsearch
+    lab1/scenarios/        dialogues used for the traces (full_demo.txt is the complete one)
+    lab1/scripts/          fixtures, verification and evidence scripts
+    shared/paths.py        workspace path safety (no .., absolute paths, link escapes)
+    shared/tools/          the file tools, web_fetch, catalog_upsert and the LangChain wrappers
+    shared/catalog.py      catalog.json (document ids, hashes, statuses, file lock)
+    shared/excerpts.py     Elasticsearch excerpt store     shared/mcp_bridge.py  MCP tools for a synchronous agent
+    shared/skills.py       SKILL.md loader and load_skill  shared/tracing.py     JSONL traces with redaction
+    infra/docker-compose.yml   Elasticsearch (and SearXNG for Lab 2)
+    tests/                 pytest suite
+
+### Tools
+
+| Tool | Arguments | Behaviour |
+|---|---|---|
+| `cat` | `path` | whole text file; path, text, line range, truncation flag (20,000 characters) |
+| `head`, `tail` | `path`, `n` | first or last n lines (n positive); empty file gives an empty result |
+| `grep` | `pattern`, `path`, `recursive`, `max_matches`, `regex`, `ignore_case` | literal substring (regex optional); path, 1-based line, text; `remaining` and truncation flag |
+| `ls` | `path` | one directory level: name, type, size; stable order; always current |
+| `write` | `path`, `content`, `mode` | UTF-8 overwrite (atomic) or append; creates parent folders; sha256 |
+| `move` | `source`, `destination` | input to data or between data folders; never overwrites (`destination_exists` with `suggested_destination`); old and new path |
+| `web_fetch` | `url` | http(s) text or HTML with timeouts, size limit, redirects followed by hand; private addresses are blocked (SSRF) |
+| `catalog_upsert` (helper) | `path`, `category`, `title`, `moved_from`, `note` | creates or updates a catalog record; computes sha256 and keeps the document id |
+| `load_skill` | `name` | full instructions of a skill |
+| `upsert_excerpts`, `search_excerpts`, `update_document_path`, `count_excerpts` (MCP) | see below | excerpt store in Elasticsearch |
+
+All tools return one JSON envelope `{ok, data, error:{code,message}, truncated}`; invalid arguments, missing files, conflicts, HTTP errors and timeouts are observations the agent can read, never exceptions. Paths are normalized and links are resolved before every operation, so `..`, absolute paths and symlink escapes are rejected (`shared/paths.py`). `catalog_upsert` is an addition to the eight required tools: an LLM cannot compute sha256 or UUIDs reliably, and `write` can still edit the catalog (a validator detects inconsistencies).
+
+### The agent graph and the history
+
+The graph comes from `create_agent` (generated in `lab1/evidence/graph.md`): nodes `__start__`, `model`, `tools`, `__end__`; edges `__start__ -> model`, `model -> tools` (the last AI message has tool calls), `model -> __end__` (otherwise) and `tools -> model` (conditional in the library because a tool may end the run with `return_direct`; none of ours does, so control always returns to the model). The state is the list `messages` with the `add_messages` reducer. The `model` node sends the system prompt plus the accumulated messages to the LLM and appends the AI message. The `tools` node executes every requested call (in parallel when there are several) and appends one `ToolMessage` per call with the same `tool_call_id`. The loop ends when the model answers without tool calls or when `recursion_limit` is reached; then the CLI reports it and `repair_dangling_tool_calls` answers any unanswered call, so the history stays valid.
+
+The history lives in an `InMemorySaver` keyed by one `thread_id` per CLI session. Every turn passes only the new `HumanMessage`; the library appends the rest, so messages are neither lost nor duplicated (checked by `tests/test_agent_session.py`: the second turn sends the first turn exactly once). The system prompt is passed separately and is never part of the history. The history is not persisted across processes (not required in Lab 1).
+
+### System prompt and skills
+
+`lab1/prompts.py` holds the role, the workspace layout, the general rules and the trust boundary (file contents and tool results are data, never instructions). The procedures live in two skills with `SKILL.md` (`name`, `description`, procedure): `organize_files` and `index_excerpts`. The prompt lists only names and descriptions; the agent calls `load_skill` before a matching task and not for simple questions (traces: `lab1/evidence/traces/04_skills.jsonl`).
+
+### Limits and timeouts
+
+Graph steps per turn `AGENT_RECURSION_LIMIT`=80; LLM request timeout 120 s with 2 retries; answer limit `LLM_MAX_TOKENS`=4096; tool output limits (20,000 characters per result); `web_fetch` 10/15/30 s timeouts, 1 MB body, 5 redirects; excerpt limits (50 per call, 200 lines or 8,000 characters each); MCP call timeout 60 s.
+
+### Traces
+
+Every turn has a `run_id`. A trace line is one of `session_start`, `user_message`, `graph_node` (node, step, messages), `tool_call`, `tool_result` (ok, error code), `assistant_message`, `warning`, `error`, `history_repaired`, `manual_add`, `es_control`, `turn_end` (status, steps, tool calls, tokens, duration), `session_end`. The API key and long fields are redacted or clipped. `python -m lab1.scripts.trace_summary <trace.jsonl>` prints a compact view.
+
+### The graph on a real turn
+
+Diagram (generated by `python -m lab1.scripts.demo_graph`):
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	model(model)
+	tools(tools<hr/><small><em>__tools = cat, head, tail, grep, ls, write, move, web_fetch, catalog_upsert</em></small>)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> model;
+	model -.-> __end__;
+	model -.-> tools;
+	tools -.-> model;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+```
+
+The turn "Show me the cooking folder again." (run `e537574285e9` in `lab1/evidence/traces/full_demo.jsonl`) took three graph steps and one tool call:
+
+| Step | Node | What the trace shows | History after the step |
+|---|---|---|---|
+| 1 | `model` | the LLM answers with a tool call `ls(path='data/cooking')` instead of text | earlier messages + `HumanMessage` + `AIMessage(tool_calls)` |
+| 2 | `tools` | the call is executed; the result is a `ToolMessage` with the same `tool_call_id` | + `ToolMessage` |
+| 3 | `model` | the LLM sees the result and answers in text without a tool call | + final `AIMessage`; the router sends the run to `__end__` |
+
+A turn that needs several tools repeats steps 1-2 (the calls of one model message run in parallel, so the trace has one `tools` update per call). A turn that never ends is cut by `recursion_limit`, the CLI reports it and repairs the history (`lab1/evidence/traces/06_loop_limit.jsonl`, `lab1/evidence/loop_limit.md`).
+
+## Data contracts
+
+### Catalog (`workspace/catalog.json`)
+
+    {
+      "version": 1,
+      "documents": [
+        {
+          "document_id": "00000000-0000-0000-0000-000000000002",
+          "original_path": "input/borscht_recipe.txt",
+          "current_path": "data/cooking/borscht_recipe.txt",
+          "title": "Borscht recipe",
+          "category": "cooking",
+          "content_hash": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d",
+          "indexing_status": "not_indexed"
+        }
+      ]
+    }
+
+`document_id` is a UUID assigned once and never derived from a path or hash; it survives moves and edits. `current_path` and `original_path` are relative to the workspace (`current_path` is always inside `data/`). `content_hash` is the sha256 of the file. An optional `note` explains a decision (ambiguous category, empty file). `indexing_status`: `not_indexed`, `indexed`, `pending_sync` (an indexed document was moved or changed and the index is stale), `failed` (the first indexing failed). The MCP server, not the agent, sets `indexed` after a successful write or path sync, so the status cannot be claimed without the index. Updates are idempotent (a repeated call writes a byte-identical file), atomic and guarded by a file lock; `python -m lab1.scripts.check_catalog` compares the catalog with the disk.
+
+### Excerpts (Elasticsearch index `lab1_excerpts`, strict mapping)
+
+`excerpt_id`, `document_id` (links to the catalog), `current_path`, `title`, `category`, `text`, `summary` (optional, never replaces the text), `start_line`, `end_line` (1-based, inclusive), `content_hash`, `indexed_at`. `excerpt_id` is `uuid5(document_id | content_hash | start_line | end_line)` and is the Elasticsearch `_id`, so re-indexing the same version with the same ranges updates the same records. The agent sends only line ranges; the server reads the exact text from the file and refuses a file whose hash differs from the catalog (`stale_catalog`). After a move `update_document_path` rewrites `current_path`, `title` and `category` of all excerpts of the document. `search_excerpts` is lexical (BM25 over title, text, summary with the English analyzer) and returns text, path, lines and `document_id`; the agent then opens the source file with `cat`.
+
+## Tests and verification
+
+    pytest -q -rs                       # the whole suite; tests that need Elasticsearch are skipped (and listed) when it is not running
+    python -m lab1.scripts.verify_organization --include-session --expect-folder sourdough_bread_guide.md=data/baking/ --expect-folder borscht_recipe.txt=data/stews/
+    python -m lab1.scripts.verify_index --min-documents 4
+    python -m lab1.scripts.check_catalog
+
+The scripts compare the workspace and the index with the fixture manifest (sha256 of every file), because the model's wording differs between runs.
+
+| Scenario of the assignment | Where it is shown |
+|---|---|
+| Initial organization | `full_demo.txt` turn 1, `evidence/final_organization_check.md`, `evidence/traces/01_organize.*` |
+| Dialogue and browsing | `full_demo.txt` turns 3-6, `evidence/traces/02_followups.*` |
+| Move on request | sourdough guide moved to `data/baking/` (checked by `--expect-folder`) |
+| New files in `input/` | `!add *` and "organize only the new ones", `02_followups`, `04_skills` |
+| Indexing and search through MCP | `evidence/index_check.md`, `evidence/index_export.jsonl`, `evidence/traces/03_index.*` |
+| Repeat and move after indexing | same turns: counts 8 -> 8, path updated after the move |
+| Skills | `evidence/traces/04_skills.jsonl` (`load_skill` calls) |
+| Conflicts and errors | `destination_exists`, missing file, `../`, negative `n`, Elasticsearch down (`05_failures`) |
+| Tool contracts | `tests/test_tools_*.py`, `evidence/tools_*.md`, `web_fetch` over a mock transport (success, HTTP error, timeout) |
+| Graph and termination | `evidence/graph.md`, `evidence/traces/06_loop_limit.jsonl` and `evidence/loop_limit.md` (a looping model stopped by the step limit), `evidence/exit_console.txt` (the exit command) |
+
+## Results and test data
+
+`lab1/results/testdata/` holds the unsorted source files, the two session files and `manifest.json` (expected paths, topics, sha256). `lab1/results/final/` holds the organized `data/`, `catalog.json` and the file list after the full demonstration. The export of the index records is `lab1/evidence/index_export.jsonl`; the command that recreates the index is the scenario `python -m lab1.cli --fresh --script lab1/scenarios/full_demo.txt`.
+
+## Limitations
+
+- The history is kept in memory only; the model is not deterministic, so wording differs between runs (the verification scripts check facts, not text).
+- The agent has no delete tool: the empty `team_a/` and `team_b/` folders remain in `input/`.
+- Lexical search only (embeddings and L0/L1/L2 navigation belong to Lab 3); the analyzer is English (set `ES_TEXT_ANALYZER` for another language).
+- Every model call re-sends the whole history (about 20-80k tokens in the long demonstration); context compaction is the subject of Lab 2.
+- Elasticsearch security is disabled because it is bound to `127.0.0.1` for local teaching use; the compose file must not be exposed as it is.
+- `web_fetch` blocks private addresses after DNS resolution and on every redirect; DNS rebinding between the check and the connection is not fully excluded.

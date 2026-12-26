@@ -1,0 +1,5 @@
+# Scenario 6: service commands and the exit command (no model calls).
+/help
+/trace
+exit
+this line is never read

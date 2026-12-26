@@ -1,0 +1,130 @@
+trace: 03_index.jsonl
+
+== run 25550a13e57a: Look at the input folder, read the documents and organize them into topic folders under data. Register ever...
+  model #1: 1 tool call(s)
+    ls(path=input) -> ok
+  model #2: 2 tool call(s)
+    ls(path=input/team_a) -> ok
+    ls(path=input/team_b) -> ok
+  model #3: 13 tool call(s)
+    cat(path=input/attention_is_all_you_need_summa...) -> ok
+    cat(path=input/borscht_recipe.txt) -> ok
+    cat(path=input/copy_of_knife_skills.txt) -> ok
+    cat(path=input/gradient_descent_basics.txt) -> ok
+    cat(path=input/meeting notes 2026.md) -> ok
+    cat(path=input/overfitting_and_regularization.md) -> ok
+    cat(path=input/packing_checklist.md) -> ok
+    cat(path=input/sourdough_bread_guide.md) -> ok
+    cat(path=input/transsib_diary.txt) -> ok
+    cat(path=input/trip_to_kyoto_plan.md) -> ok
+    cat(path=input/team_a/notes.md) -> ok
+    cat(path=input/team_b/notes.md) -> ok
+    head(path=input/long_report.md, n=60) -> ok
+  model #4: 1 tool call(s)
+    tail(path=input/long_report.md, n=15) -> ok
+  model #5: 15 tool call(s)
+    move(source=input/attention_is_all_you_need_summa..., destination=data/machine_learning/attention_is_al...) -> ok
+    move(source=input/gradient_descent_basics.txt, destination=data/machine_learning/gradient_descen...) -> ok
+    move(source=input/overfitting_and_regularization.md, destination=data/machine_learning/overfitting_and...) -> ok
+    move(source=input/long_report.md, destination=data/machine_learning/long_report.md) -> ok
+    move(source=input/team_a/notes.md, destination=data/machine_learning/team_a_notes.md) -> ok
+    move(source=input/borscht_recipe.txt, destination=data/cooking/borscht_recipe.txt) -> ok
+    move(source=input/knife_skills.txt, destination=data/cooking/knife_skills.txt) -> ok
+    move(source=input/copy_of_knife_skills.txt, destination=data/cooking/copy_of_knife_skills.txt) -> ok
+    move(source=input/sourdough_bread_guide.md, destination=data/cooking/sourdough_bread_guide.md) -> ok
+    move(source=input/team_b/notes.md, destination=data/cooking/team_b_notes.md) -> ok
+    move(source=input/packing_checklist.md, destination=data/travel/packing_checklist.md) -> ok
+    move(source=input/transsib_diary.txt, destination=data/travel/transsib_diary.txt) -> ok
+    move(source=input/trip_to_kyoto_plan.md, destination=data/travel/trip_to_kyoto_plan.md) -> ok
+    move(source=input/meeting notes 2026.md, destination=data/machine_learning/meeting_notes_2...) -> ok
+    move(source=input/empty.txt, destination=data/unsorted/empty.txt) -> ok
+  model #6: 15 tool call(s)
+    catalog_upsert(path=data/machine_learning/attention_is_al..., category=machine_learning, moved_from=input/attention_is_all_you_need_summa...) -> ok
+    catalog_upsert(path=data/machine_learning/gradient_descen..., category=machine_learning, moved_from=input/gradient_descent_basics.txt) -> ok
+    catalog_upsert(path=data/machine_learning/overfitting_and..., category=machine_learning, moved_from=input/overfitting_and_regularization.md) -> ok
+    catalog_upsert(path=data/machine_learning/long_report.md, category=machine_learning, moved_from=input/long_report.md) -> ok
+    catalog_upsert(path=data/machine_learning/team_a_notes.md, category=machine_learning, moved_from=input/team_a/notes.md) -> ok
+    catalog_upsert(path=data/machine_learning/meeting_notes_2..., category=machine_learning, moved_from=input/meeting notes 2026.md, note=Ambiguous (ML vs cooking); filed unde...) -> ok
+    catalog_upsert(path=data/cooking/borscht_recipe.txt, category=cooking, moved_from=input/borscht_recipe.txt) -> ok
+    catalog_upsert(path=data/cooking/knife_skills.txt, category=cooking, moved_from=input/knife_skills.txt) -> ok
+    catalog_upsert(path=data/cooking/copy_of_knife_skills.txt, category=cooking, moved_from=input/copy_of_knife_skills.txt) -> ok
+    catalog_upsert(path=data/cooking/sourdough_bread_guide.md, category=cooking, moved_from=input/sourdough_bread_guide.md) -> ok
+    catalog_upsert(path=data/cooking/team_b_notes.md, category=cooking, moved_from=input/team_b/notes.md) -> ok
+    catalog_upsert(path=data/travel/packing_checklist.md, category=travel, moved_from=input/packing_checklist.md) -> ok
+    catalog_upsert(path=data/travel/transsib_diary.txt, category=travel, moved_from=input/transsib_diary.txt) -> ok
+    catalog_upsert(path=data/travel/trip_to_kyoto_plan.md, category=travel, moved_from=input/trip_to_kyoto_plan.md) -> ok
+    catalog_upsert(path=data/unsorted/empty.txt, category=unsorted, moved_from=input/empty.txt, note=Empty file; nothing to index.) -> ok
+  model #7: 1 tool call(s)
+    ls(path=input) -> ok
+  model #8: final answer (1518 chars)
+  => completed: 48 tool calls, 78137 tokens, 33.173s
+
+== run 0f3f6e7b180f: For the weekly meeting notes: the recommender project is a machine learning project, so file them under mac...
+  model #1: 2 tool call(s)
+    ls(path=input) -> ok
+    ls(path=data) -> ok
+  model #2: final answer (813 chars)
+  => completed: 2 tool calls, 34411 tokens, 8.044s
+
+== run 5446089d35c8: Show me what is in each data folder, with a one-line description of every document.
+  model #1: 4 tool call(s)
+    ls(path=data/machine_learning) -> ok
+    ls(path=data/cooking) -> ok
+    ls(path=data/travel) -> ok
+    ls(path=data/unsorted) -> ok
+  model #2: final answer (1719 chars)
+  => completed: 4 tool calls, 35722 tokens, 6.51s
+
+== run 18b7b923827c: Index useful excerpts of three documents into Elasticsearch: the borscht recipe, the sourdough bread guide ...
+  model #1: 3 tool call(s)
+    cat(path=data/cooking/borscht_recipe.txt) -> ok
+    cat(path=data/cooking/sourdough_bread_guide.md) -> ok
+    cat(path=data/cooking/knife_skills.txt) -> ok
+  model #2: 3 tool call(s)
+    upsert_excerpts(path=data/cooking/borscht_recipe.txt, excerpts=[{'start_line': 1, 'end_line': 3, 'su...) -> ok
+    upsert_excerpts(path=data/cooking/sourdough_bread_guide.md, excerpts=[{'start_line': 1, 'end_line': 3, 'su...) -> ok
+    upsert_excerpts(path=data/cooking/knife_skills.txt, excerpts=[{'start_line': 1, 'end_line': 3, 'su...) -> ok
+  model #3: final answer (1147 chars)
+  => completed: 6 tool calls, 60160 tokens, 19.584s
+
+== run 98953cb0d7cc: Search Elasticsearch for what we have about feeding a starter and open the source file around the best match.
+  model #1: 1 tool call(s)
+    search_excerpts(query=feeding a starter, limit=5) -> ok
+  model #2: 1 tool call(s)
+    cat(path=data/cooking/sourdough_bread_guide.md) -> ok
+  model #3: final answer (840 chars)
+  => completed: 2 tool calls, 64527 tokens, 5.734s
+
+== run d1660aafb0bd: Index the same three documents again with the same ranges and tell me whether the number of stored excerpts...
+  model #1: 4 tool call(s)
+    count_excerpts(path=data/cooking/borscht_recipe.txt) -> ok
+    count_excerpts(path=data/cooking/sourdough_bread_guide.md) -> ok
+    count_excerpts(path=data/cooking/knife_skills.txt) -> ok
+    count_excerpts() -> ok
+  model #2: 3 tool call(s)
+    upsert_excerpts(excerpts=[{'end_line': 3, 'start_line': 1, 'su..., path=data/cooking/borscht_recipe.txt) -> ok
+    upsert_excerpts(excerpts=[{'end_line': 3, 'start_line': 1, 'su..., path=data/cooking/sourdough_bread_guide.md) -> ok
+    upsert_excerpts(excerpts=[{'end_line': 3, 'start_line': 1, 'su..., path=data/cooking/knife_skills.txt) -> ok
+  model #3: 4 tool call(s)
+    count_excerpts(path=data/cooking/borscht_recipe.txt) -> ok
+    count_excerpts(path=data/cooking/sourdough_bread_guide.md) -> ok
+    count_excerpts(path=data/cooking/knife_skills.txt) -> ok
+    count_excerpts() -> ok
+  model #4: final answer (405 chars)
+  => completed: 11 tool calls, 93589 tokens, 9.888s
+
+== run 04f894dd5239: Move the borscht recipe into a new folder called soups and make sure the index points to its new path.
+  model #1: 1 tool call(s)
+    move(source=data/cooking/borscht_recipe.txt, destination=data/soups/borscht_recipe.txt) -> ok
+  model #2: 1 tool call(s)
+    catalog_upsert(category=soups, moved_from=data/cooking/borscht_recipe.txt, path=data/soups/borscht_recipe.txt) -> ok
+  model #3: 1 tool call(s)
+    update_document_path(path=data/soups/borscht_recipe.txt) -> ok
+  model #4: final answer (520 chars)
+  => completed: 3 tool calls, 99372 tokens, 6.219s
+
+== run 49abb1c4f99f: Search Elasticsearch for borscht again and tell me which path the search returns now.
+  model #1: 1 tool call(s)
+    search_excerpts(query=borscht, limit=5) -> ok
+  model #2: final answer (355 chars)
+  => completed: 1 tool calls, 51281 tokens, 2.787s

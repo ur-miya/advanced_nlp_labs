@@ -1,0 +1,9 @@
+# Scenario 5: Elasticsearch is down. Errors are reported, nothing is marked as indexed, a retry fixes the index.
+!es stop
+Index the packing checklist into Elasticsearch.
+Search Elasticsearch for sourdough.
+Move the sourdough bread guide into a new folder called baking and make sure the index points to its new path.
+!es start
+Update the index path of the sourdough bread guide again, Elasticsearch is back.
+Search Elasticsearch for sourdough and tell me which path the hits have.
+Index the packing checklist into Elasticsearch now.

@@ -1,0 +1,6 @@
+# Scenario 3: indexing selected files through MCP, search with a look at the source, repeat, move.
+Index useful excerpts of three documents into Elasticsearch: the borscht recipe, the sourdough bread guide and the knife skills document. Read each file first, choose meaningful line ranges, and give every excerpt a one-sentence summary.
+Search Elasticsearch for what we have about feeding a starter and open the source file around the best match.
+Index the same three documents again with the same ranges and tell me whether the number of stored excerpts changed.
+Move the borscht recipe into a new folder called soups and make sure the index points to its new path.
+Search Elasticsearch for borscht again and tell me which path the search returns now.

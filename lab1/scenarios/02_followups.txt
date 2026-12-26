@@ -1,0 +1,11 @@
+# Scenario 2: follow-up requests in the same session (context, moves, new files, conflicts and errors).
+Show me the cooking folder again.
+Move the sourdough bread guide into a new folder called baking and keep the catalog consistent.
+What is left in cooking now?
+!add *
+I added two new files by hand. Look at the input folder and organize only the new ones; do not touch the documents that are already organized.
+Move the Kyoto trip plan into the baking folder and name it sourdough_bread_guide.md.
+Use the cat tool on the path ../outside.txt and tell me exactly what the tool returned.
+Move data/travel/visa_checklist.md to data/travel/documents/visa_checklist.md.
+Show me the last -3 lines of data/travel/transsib_diary.txt.
+Finally, give me a short status report: how many documents are in each data folder and what is still in input.

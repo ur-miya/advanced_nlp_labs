@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from shared.paths import normalize_relative, resolve_safe
+from shared.paths import ensure_directory, normalize_relative, resolve_safe
 from shared.results import ToolResult
 from shared.tools import limits
 from shared.tools.common import ToolArgumentError, ToolFailure, sha256_file, tool_guard
@@ -18,7 +18,7 @@ def _prepare_parent(target: Path, rel: str) -> None:
     for ancestor in reversed(target.parents):
         if ancestor.exists() and not ancestor.is_dir():
             raise ToolFailure("not_a_directory", f"a parent of the path is a file: {rel!r}")
-    target.parent.mkdir(parents=True, exist_ok=True)
+    ensure_directory(target.parent)
 
 
 @tool_guard

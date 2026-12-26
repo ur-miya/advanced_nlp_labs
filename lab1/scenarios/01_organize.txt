@@ -2,4 +2,3 @@
 Look at the input folder, read the documents and organize them into topic folders under data. Register every moved file in the catalog. If a document is ambiguous, either ask me or explain your choice.
 For the weekly meeting notes: the recommender project is a machine learning project, so file them under machine learning. Please finish anything that is still pending.
 Show me what is in each data folder, with a one-line description of every document.
-exit

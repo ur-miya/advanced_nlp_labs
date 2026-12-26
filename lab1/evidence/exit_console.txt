@@ -1,0 +1,10 @@
+File organizer ready (workspace: D:\Anna\ITMO\nlp\itmo-agents\lab1\workspace). Type 'exit' to quit, /help for commands.
+Trace: D:\Anna\ITMO\nlp\itmo-agents\lab1\traces\20261226-154406-b06762.jsonl
+you> /help
+Commands: exit | quit  - leave; /graph - print the agent graph (Mermaid); /trace - print the trace path;
+          !add <files|*> - copy files from the session folder into input/ (simulates adding files by hand);
+          !es stop|start - stop or start the Elasticsearch container (to demonstrate failures).
+you> /trace
+D:\Anna\ITMO\nlp\itmo-agents\lab1\traces\20261226-154406-b06762.jsonl
+you> exit
+Bye.

@@ -1,0 +1,26 @@
+# Full demonstration of Lab 1: one session, all scenarios.
+Look at the input folder, read the documents and organize them into topic folders under data. Register every moved file in the catalog. If a document is ambiguous, either ask me or explain your choice.
+For the weekly meeting notes: the recommender project is a machine learning project, so file them under machine learning. Please finish anything that is still pending.
+Show me what is in each data folder, with a one-line description of every document.
+Show me the cooking folder again.
+Move the sourdough bread guide into a new folder called baking and keep the catalog consistent.
+What is left in cooking now?
+!add *
+I added two new files by hand. Look at the input folder and organize only the new ones; do not touch the documents that are already organized.
+Move the Kyoto trip plan into the baking folder and name it sourdough_bread_guide.md.
+Use the cat tool on the path ../outside.txt and tell me exactly what the tool returned.
+Move data/travel/visa_checklist.md to data/travel/documents/visa_checklist.md.
+Show me the last -3 lines of data/travel/transsib_diary.txt.
+Index useful excerpts of three documents into Elasticsearch: the borscht recipe, the sourdough bread guide and the knife skills document. Read each file first, choose meaningful line ranges, and give every excerpt a one-sentence summary.
+Search Elasticsearch for what we have about feeding a starter and open the source file around the best match.
+Index the same three documents again with the same ranges and tell me whether the number of stored excerpts changed.
+Move the borscht recipe into a new folder called soups and make sure the index points to its new path.
+Search Elasticsearch for borscht again and tell me which path the search returns now.
+!es stop
+Index the Lisbon weekend plan into Elasticsearch.
+Move the borscht recipe into a new folder called stews and make sure the index points to its new path.
+!es start
+Update the index path of the borscht recipe again, Elasticsearch is back.
+Search Elasticsearch for borscht and tell me which path the hits have.
+Index the Lisbon weekend plan into Elasticsearch now.
+Give me a short status report: how many documents are in each data folder, which of them are indexed, and what is still in input.

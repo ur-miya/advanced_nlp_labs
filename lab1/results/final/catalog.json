@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "document_id": "8a2be434-8265-430f-b9c2-3487bbe5374d",
+      "original_path": "input/sourdough_bread_guide.md",
+      "current_path": "data/baking/sourdough_bread_guide.md",
+      "title": "Sourdough bread guide",
+      "category": "baking",
+      "content_hash": "91f11ff9e1c9c28fbe24021feb3b0a37b2dc30b8534c0047b9f8990c76678fdf",
+      "indexing_status": "indexed"
+    },
+    {
+      "document_id": "22431ab1-9ada-4b2b-91d2-63e0f1d15789",
+      "original_path": "input/copy_of_knife_skills.txt",
+      "current_path": "data/cooking/copy_of_knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "category": "cooking",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "5369f754-f7d8-4b37-b100-9b334f016dd4",
+      "original_path": "input/knife_skills.txt",
+      "current_path": "data/cooking/knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "category": "cooking",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "indexing_status": "indexed"
+    },
+    {
+      "document_id": "7434b2b7-38ce-4566-8f1d-25ef7fa66ce5",
+      "original_path": "input/team_b/notes.md",
+      "current_path": "data/cooking/team_b_notes.md",
+      "title": "Team B notes",
+      "category": "cooking",
+      "content_hash": "6644706ee77a31afbed0e2cf61ba844685e009b87053b2a6077143816bc75649",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "dde8bca2-a813-4719-baba-2eb6eba11f19",
+      "original_path": "input/attention_is_all_you_need_summary.md",
+      "current_path": "data/machine_learning/attention_is_all_you_need_summary.md",
+      "title": "Attention Is All You Need: summary",
+      "category": "machine_learning",
+      "content_hash": "3a04dcf6cb490153be5d97c265f1578373e4c5599a3e78c94de8b6216f14422e",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "4ac94933-0c81-43bb-8299-486ff3681ed3",
+      "original_path": "input/gradient_descent_basics.txt",
+      "current_path": "data/machine_learning/gradient_descent_basics.txt",
+      "title": "Gradient descent — basics",
+      "category": "machine_learning",
+      "content_hash": "b6272b43abf04f30f5e5a6623d8104a925368086b41f8219d1440a61f9d44503",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "ee439270-dead-4ef9-b7de-c77c1e8b4756",
+      "original_path": "input/long_report.md",
+      "current_path": "data/machine_learning/long_report.md",
+      "title": "Distributed training report",
+      "category": "machine_learning",
+      "content_hash": "085991572006842026cc8c2ed8d28bd570b9702d91e553d45c2d8d1254e6bd29",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "d6397017-d884-4cfc-a088-a8add1679cf6",
+      "original_path": "input/meeting notes 2026.md",
+      "current_path": "data/machine_learning/meeting notes 2026.md",
+      "title": "Weekly sync, 14 December",
+      "category": "machine_learning",
+      "content_hash": "c4b97cb26b824b195c8d036055397ec1f25dfbaba3e8a23659fa3c94eb80971c",
+      "indexing_status": "not_indexed",
+      "note": "Confirmed by user: the recipe-recommender project is a machine learning project, so these meeting notes are filed under machine_learning."
+    },
+    {
+      "document_id": "ce11fd34-ead2-4273-9c7f-2cf2a8c05ed9",
+      "original_path": "input/overfitting_and_regularization.md",
+      "current_path": "data/machine_learning/overfitting_and_regularization.md",
+      "title": "Overfitting and regularization",
+      "category": "machine_learning",
+      "content_hash": "479a3773315bcdf950850223431b60778bdeba36dff13632dbf3f21d4a8d8c9a",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "6171eaea-f6f2-4ac8-ac05-febcd71ad23b",
+      "original_path": "input/team_a/notes.md",
+      "current_path": "data/machine_learning/team_a_notes.md",
+      "title": "Team A notes",
+      "category": "machine_learning",
+      "content_hash": "225e36d617b88ec1c9b0600da825d130b3a2cee2492622bb76d8e9252eee9a53",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "3c3c12b0-3c57-4355-b927-8e3ca1822846",
+      "original_path": "input/monthly_budget.md",
+      "current_path": "data/personal_finance/monthly_budget.md",
+      "title": "Monthly budget",
+      "category": "personal_finance",
+      "content_hash": "3eea420b3a8317ae2d386dfcbc2e86125970d9b35ad036748e14a299c4aa62f4",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "dd23ae38-e6b6-4c40-b154-15a715ea161b",
+      "original_path": "input/borscht_recipe.txt",
+      "current_path": "data/stews/borscht_recipe.txt",
+      "title": "Borscht recipe",
+      "category": "stews",
+      "content_hash": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d",
+      "indexing_status": "indexed"
+    },
+    {
+      "document_id": "4da3731c-8713-406d-ba14-bbe7cfbed6a3",
+      "original_path": "input/lisbon_weekend.md",
+      "current_path": "data/travel/lisbon_weekend.md",
+      "title": "Lisbon weekend",
+      "category": "travel",
+      "content_hash": "619107bb229ad848d44e7296d933c191f88a3ff921bb20e18f1a12f1be5214e2",
+      "indexing_status": "indexed"
+    },
+    {
+      "document_id": "0b73f7ff-8841-477a-a142-c3145b5b1af7",
+      "original_path": "input/packing_checklist.md",
+      "current_path": "data/travel/packing_checklist.md",
+      "title": "Packing checklist",
+      "category": "travel",
+      "content_hash": "9aa150db8e5e2fb8fe56e196681df2be746ae1b0cb6be1ec5b197d56cf8b17f5",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "44df1d64-8700-4c61-9977-bec0aa83b711",
+      "original_path": "input/transsib_diary.txt",
+      "current_path": "data/travel/transsib_diary.txt",
+      "title": "Trans-Siberian diary",
+      "category": "travel",
+      "content_hash": "af3f5a5eee99e1f0f10a803497c90c49958ea851d678ae16e72009a6023ddc3a",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "ebdaf83d-38a2-4c7d-8a4b-14c50f1ebddc",
+      "original_path": "input/trip_to_kyoto_plan.md",
+      "current_path": "data/travel/trip_to_kyoto_plan.md",
+      "title": "Trip to Kyōto: plan",
+      "category": "travel",
+      "content_hash": "7e24d01444a0a7a1521190b6935b156d6ea2961666408f90091c54e6b82d051e",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "4dcc2dce-41f9-47fd-8c57-ab2fca935529",
+      "original_path": "input/empty.txt",
+      "current_path": "data/unsorted/empty.txt",
+      "title": "empty",
+      "category": "unsorted",
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexing_status": "not_indexed",
+      "note": "Empty file: nothing to index."
+    }
+  ]
+}
