@@ -5,7 +5,7 @@ A conversational assistant that turns an unsorted `workspace/input/` into an org
 ## Requirements
 
 - Python 3.13.14, Docker with Compose, access to an OpenAI-compatible LLM endpoint with tool calling (ITMO vLLM, model `qwen3.8-27b`).
-- Libraries (pinned in `pyproject.toml`; versions used for the results): langchain 1.7.1, langchain-core 1.9.6, langgraph 1.3.6, langchain-openai 1.8.11, elasticsearch (client) 9.6.2, mcp 1.30.0, langchain-mcp-adapters 0.3.2, httpx 0.29.0, beautifulsoup4 4.15.0, pydantic 2.14.4.
+- Libraries (version ranges in `pyproject.toml`; the exact versions used for the results): langchain 1.7.1, langchain-core 1.9.6, langgraph 1.3.6, langchain-openai 1.8.11, elasticsearch (client) 9.6.2, mcp 1.30.0, langchain-mcp-adapters 0.3.2, httpx 0.29.0, beautifulsoup4 4.15.0, pydantic 2.14.4.
 - Elasticsearch server `9.6.0` in Docker (`infra/docker-compose.yml`). The client and the server must be on the same major line.
 - Exact versions of every installed package are in `requirements.lock.txt` (`pip install -r requirements.lock.txt` recreates the environment; `pip install -e .` is enough for a normal setup).
 
@@ -14,7 +14,7 @@ A conversational assistant that turns an unsorted `workspace/input/` into an org
     git clone <repository-url> && cd itmo-agents
     python -m venv .venv
     source .venv/Scripts/activate        # Git Bash on Windows
-    pip install -e .
+    pip install -e .                     # Lab 1 needs no embedding model; Lab 3 adds: pip install -e ".[embeddings]"
     cp .env.example .env                 # then edit .env; LLM_API_KEY is a personal token and is never committed
     docker compose -f infra/docker-compose.yml up -d elasticsearch
     curl -s http://127.0.0.1:9200 | grep '"number"'      # "9.6.0"

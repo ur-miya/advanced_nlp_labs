@@ -2,7 +2,10 @@ import os
 
 from dotenv import load_dotenv
 from elasticsearch import Elasticsearch
-from sentence_transformers import SentenceTransformer
+try:
+    from sentence_transformers import SentenceTransformer
+except ImportError:
+    raise SystemExit('This check needs the embedding extra: pip install -e ".[embeddings]"')
 
 load_dotenv()
 ES_URL = os.getenv("ES_URL", "http://localhost:9200")
