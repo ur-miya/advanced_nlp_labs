@@ -42,7 +42,7 @@ Server usage has priority over the local estimate: when the history contains an 
 
 ## Context compaction
 
-`CompactionMiddleware` (`shared/harness/compaction.py`) runs before EVERY model call and asks the token budget what to do. Above the compaction threshold it replaces the completed part of the history with one context message: the original task, copied verbatim, plus a structured summary (Goal, Constraints, Decisions, Facts with sources, Progress, Open questions). Only complete fragments are compressed: a cut never lands on a tool result, so a tool call and its results stay together, and the last unit is always kept. The removed messages are written in full to `compaction_NNN.jsonl` and registered as artifacts of the task.
+`CompactionMiddleware` (`shared/harness/compaction.py`) runs before EVERY model call and asks the token budget what to do. It is an `AgentMiddleware` with a `before_model` hook of `langchain.agents.create_agent` (`lab2/agent.py`), so the library ReAct loop is not rewritten. Above the compaction threshold it replaces the completed part of the history with one context message: the original task, copied verbatim, plus a structured summary (Goal, Constraints, Decisions, Facts with sources, Progress, Open questions). Only complete fragments are compressed: a cut never lands on a tool result, so a tool call and its results stay together, and the last unit is always kept. The removed messages are written in full to `compaction_NNN.jsonl` and registered as artifacts of the task.
 
 The summary is built by a model call that is itself limited: excerpts are rendered as text with their file, pages and lines, split into chunks that fit the prompt limit, and every call passes the same budget guard with compaction disabled, so compaction cannot recurse. The size is checked again after the compaction; if the prompt still does not fit, or there is no safe cut, the agent stops with `paused` and a reason (`context_does_not_fit_after_compaction`, `no_safe_cutoff`, `fixed_overhead_exceeds_limit`) instead of continuing or reporting `completed`. Every compaction is traced with the sizes before and after, and the kept tail loses its stale usage so that old numbers cannot anchor later checks.
 
@@ -58,13 +58,15 @@ The fixed part of every prompt (system prompt, four tool schemas, the pinned tas
 
 `save_evidence(claim, source, start, end, quote)` (`shared/harness/evidence.py`) stores a checked fact in `TaskState.evidence`. A file source is accepted only when the lines `start`-`end` of that `document_id` lie inside a range this task has already read (`processed_ranges`), and a web source only when its URL is in the queue with the status `done`. Everything else is rejected with `range_not_read`, `source_not_read`, `source_not_in_queue`, `invalid_range`, `empty_source` or `claim_too_long`. The locator keeps the lines, the first 12 characters of the file hash and the quote (`lines 69-69 sha256:498c0a5e9739 "quote"`); the same fact is stored once, so a repeat after a restart changes nothing. Scenario A requires at least five items and checks that each one points to lines that were read (`lab2/evidence/scenario_a_report.md`: 6 items). The page number is not validated; it stays in the claim or the quote.
 
+Scenario B uses the same tool with a URL as the source: the page must be in the URL queue with the status `done`. The scenario checks that at least 5 items are saved and that each of them comes from a page that was read (8 items in the last run, `lab2/evidence/scenario_b_report.md`). The guardrail layer skips the path check for the `source` of `save_evidence` only when it is an `http(s)` URL; every other path argument is still checked as before.
+
 ## Compaction guard
 
 After every compaction the hook compares the new prompt with the prompt limit. A prompt that is still at least 75% of the limit counts as an ineffective compaction; three in a row pause the task with `compaction_ineffective`, and any effective compaction resets the count. The count lives in the process, so after a restart it starts again. Without the guard a run at a working limit of 6,144 tokens made 29 compactions and was stopped by the model-call budget (61 calls); with it the same run stops after 4 compactions and 10 model calls (`lab2/evidence/compaction_ineffective_6144_report.md`, `tests/test_compaction_ineffective.py`).
 
 ## Tool output control
 
-`ToolOutputMiddleware` (`shared/harness/artifacts.py`) wraps every tool call, so it applies to file, web and MCP tools alike. A result up to the per-result limit (70% of the prompt limit in characters, 3,404 for a working limit of 6,144) passes unchanged. A larger result, or one that no longer fits in the budget of the current step (140% of the prompt limit in characters, shared by parallel calls and reset before every model call), is stored whole as an artifact and the context receives a small result instead: a preview, the full size, the artifact id, the next offset, the way to read more and the metadata of the original result (file, lines, pages). The agent reads the rest with `read_artifact(artifact_id, offset, length)`; that tool is bounded by the same limit and is never replaced by an artifact itself. The MCP case is shown with a real MCP server over stdio through `McpBridge`: a 28,276-character result becomes a 3,000-character stub, a fact on line 300 is found through seven `read_artifact` calls, and two results of 2,300 characters in one step are limited by the step budget (`python -m lab2.scripts.demo_mcp_output`, `lab2/evidence/mcp_output_limit.md`, `tests/test_mcp_output_limit.py`). The Lab 2 run scripts do not start the Elasticsearch MCP server of Lab 1 (the Lab 1 CLI still does); the bridge and the limiter are shared.
+`ToolOutputMiddleware` (`shared/harness/artifacts.py`) wraps every tool call, so it applies to file, web and MCP tools alike. A result up to the per-result limit (70% of the prompt limit in characters, 3,404 for a working limit of 6,144) passes unchanged. A larger result, or one that no longer fits in the budget of the current step (140% of the prompt limit in characters, shared by parallel calls and reset before every model call), is stored whole as an artifact and the context receives a small result instead: a preview, the full size, the artifact id, the next offset, the way to read more and the metadata of the original result (file, lines, pages). The agent reads the rest with `read_artifact(artifact_id, offset, length)`; that tool is bounded by the same limit and is never replaced by an artifact itself. The MCP case is shown with a real MCP server over stdio through `McpBridge`: a 28,276-character result becomes a 3,000-character stub, a fact on line 300 is found through seven `read_artifact` calls, and two results of 2,300 characters in one step are limited by the step budget (`python -m lab2.scripts.demo_mcp_output`, `lab2/evidence/mcp_output_limit.md`, `tests/test_mcp_output_limit.py`). Only scenario C (`run_excerpts`) starts the Elasticsearch MCP server of Lab 1 (the Lab 1 CLI always does); the other Lab 2 run scripts do not. The bridge and the limiter are shared.
 
 Artifacts are files named by the hash of their text (`art_` plus 16 hex digits), so storing the same text twice gives the same artifact; the id is validated, so it cannot point outside the artifact folder. The artifacts are listed in the task state, therefore a new process can read them by id. `python -m lab2.scripts.demo_artifacts` shows it with two real processes: the first stores a 16,879-character tool result and the context gets 3,606 characters; the second finds a fact at offset 8,869 through two `read_artifact` calls (`lab2/evidence/artifacts_restart.md`).
 
@@ -72,7 +74,7 @@ Artifacts are files named by the hash of their text (`art_` plus 16 hex digits),
 
 `GuardrailMiddleware` (`shared/harness/guardrails.py`) sits between the output limiter and the compaction middleware and enforces, before the model or a tool is called:
 
-- **Task root.** Every path argument (`path`, `source`, `destination`) is resolved against the workspace before the tool runs: absolute paths, `..`, drive letters and links leading outside are blocked and traced as `guardrail_blocked`. Writing is allowed only under `out/`, so the documents are read-only for the agent. Instructions found inside a document change nothing: the checks apply to what the model asks for, not to what it was told.
+- **Task root.** Every path argument (`path`, `source`, `destination`; the `source` of `save_evidence` is exempt when it is an `http(s)` URL) is resolved against the workspace before the tool runs: absolute paths, `..`, drive letters and links leading outside are blocked and traced as `guardrail_blocked`. Writing is allowed only under `out/`, so the documents are read-only for the agent. Instructions found inside a document change nothing: the checks apply to what the model asks for, not to what it was told.
 - **Budgets.** Limits on model calls, tool calls and total tokens are checked before every model call. For tokens the estimate of the prompt plus the answer reserve must fit into what is left; what has been spent comes from the usage reported by the server and is kept in the task state, so a resumed task continues with its spent budget. A step that crosses the tool-call limit is blocked as a whole.
 - **Web budget.** `web_search` and `web_fetch` have separate limits. Every attempt, including a retry, counts as a request; a result may report more requests (redirects) or a cache hit, which uses no budget and is counted separately. A request slot is reserved under a lock before every attempt, so parallel calls cannot both take the last slot, and a retry that has no budget left returns the real error of the previous attempt.
 - **Timeouts and retries.** A tool runs in a worker with a deadline and returns `tool_timeout` when it is exceeded. Only read-only tools are retried, only for transient error codes (`timeout`, `connection_error`, `http_5xx`, `rate_limited`, `tool_timeout`), with a delay that doubles after every attempt.
@@ -96,6 +98,8 @@ The agent can research a topic without being given URLs (`shared/tools/web_resea
 
 Scenario B (`python -m lab2.scripts.run_web_research`, task in `lab2/scenarios/b_web_research.task.md`) gives only a topic, a web budget of 5 searches and 40 HTTP requests, and checks the queue, the citations and the review; `--small-budget` (2 searches, 3 HTTP requests) checks that an exhausted budget pauses the task as incomplete while the queries and the queue are kept. Reports: `lab2/evidence/scenario_b_report.md` and `lab2/evidence/scenario_b_small_budget_report.md`, traces in `lab2/evidence/traces/`.
 
+A `web_fetch` for a URL that `web_search` did not return is refused with `not_in_results` and no network request. The refusal lists up to three pending URLs of the queue, and from the third refusal in a row it says not to guess URLs. Without that hint a run of scenario B repeated such calls 57 times and stopped at the step limit; scenario B now runs at the working limit 8192 like scenario A.
+
 ## Restart and resume
 
 A task keeps everything it needs to continue in files, not in the process: the graph checkpoints (`checkpoints.sqlite`), the task state (`harness.sqlite`: status, summary, artifacts, processed ranges, URL queue, queries, resource usage), the action log of non-idempotent tool calls, the artifacts and the page cache on disk, and the trace (append only). A resumed process rebuilds the agent from these files.
@@ -108,6 +112,77 @@ A task keeps everything it needs to continue in files, not in the process: the g
 
 `python -m lab2.scripts.run_kill_resume` runs scenario A as a separate process, kills it with an immediate termination at four points (right after the second compaction; a tool call requested but not returned; a tool result emitted before its checkpoint; a model call in flight), resumes it in a new process and checks the status, the lock, the summary, the usage, the compaction numbers, the single write and the final result of scenario A. Report: `lab2/evidence/kill_resume.md` (44 of 44 checks PASS), per-run reports `lab2/evidence/kill_<point>_report.md`.
 
+## Baseline comparison
+
+The baseline is the Lab 1 agent (`lab1.agent.build_agent`) with no harness: no compaction, budgets, guardrails or output limiter. In scenario A it has the Lab 1 tools; in scenario B it also has bare `web_search` and `web_fetch` (no queue, no budget). The model, the answer limit (1,024 tokens), thinking (off) and the task text are the same as in the harness runs. The harness works at the reproducible working limit 8,192 tokens; the actual window of the model is 262,144. Reports: `lab2/evidence/baseline_scenario_a_run1.md` to `run3.md`, `lab2/evidence/baseline_scenario_b.md`; tables are generated by `python -m lab2.scripts.compare_baseline` into `lab2/evidence/baseline_comparison.md`.
+
+### Scenario A: large document
+
+| Metric | Harness | Baseline run 1 | Baseline run 2 | Baseline run 3 |
+|---|---|---|---|---|
+| Outcome | completed | finished | finished | finished |
+| Model calls | 22 | 14 | 13 | 13 |
+| Tool calls | 33 | 25 | 24 | 24 |
+| Peak input tokens of one model call | 5483 | 21223 | 8364 | 8364 |
+| Input tokens, sum | 87983 | 114093 | 69749 | 69749 |
+| Output tokens, sum | 5761 | 2166 | 2045 | 2044 |
+| Wall seconds | 45.0 | 20.4 | 17.2 | 17.2 |
+| Control facts found | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+| Page citations | 8 | 14 | 14 | 14 |
+| Largest tool result, characters | limited by the harness | 25941 | 1132 | 1132 |
+| Compactions | 4 | 0 | 0 | 0 |
+| Evidence items saved | 6 | no such tool | no such tool | no such tool |
+
+### Scenario B: web research
+
+| Metric | Harness | Baseline |
+|---|---|---|
+| Outcome | completed | finished |
+| Model calls | 52 | 7 |
+| Tool calls | 47 | 14 |
+| Web searches | 5 | 3 |
+| Pages read | 9 | 6 |
+| Read pages cited in the review | 5 | 6 |
+| Peak input tokens of one model call | 5497 | 21048 |
+| Input tokens, sum | 208203 | 89113 |
+| Output tokens, sum | 17953 | 1642 |
+| Wall seconds | 419.3 | 68.2 |
+| Compactions | 8 | 0 |
+| Evidence items saved | 8 | no such tool |
+| Checks passed | 16 of 16 | not applicable |
+
+What the numbers show:
+- Both modes finished, and both found all six control facts in scenario A; in scenario B the baseline cited all 6 pages it read, the harness cited 5 of the 9 it read.
+- The harness keeps every model call below its working limit (peak 5,483 in A and 5,497 in B). The baseline reaches 8,364 to 21,223 tokens, which fits the real window of 262,144 tokens, so it needed no compaction here.
+- The baseline is faster and uses fewer calls: 13 to 14 model calls against 22 in A, and 7 against 52 in B (68 s against 419 s). Its input tokens in A are 69,749 to 114,093 against 87,983 of the harness; in B 89,113 against 208,203.
+
+Limits of this comparison:
+- Scenario A has three baseline runs, and runs 2 and 3 are identical in every counter, so they are close to one sample; scenario B has one run per mode. The agent is not deterministic, so no run-to-run statistics are claimed.
+- The tool sets differ: the harness uses the Lab 2 range tools, the baseline uses the Lab 1 tools, and `fetch_page` itself cuts a page at about 20,000 characters, so the baseline does not see whole large pages either.
+- Only the listed checks were measured; the quality of the overviews was not graded.
+- The table does not measure what the baseline cannot do at all: a saved state, a resume after a process stop, token and web budgets, the root guardrail, evidence with locators and durable artifacts. Those are shown in the sections above and in `lab2/evidence/kill_resume.md`.
+
+## Lab 1 components under the harness
+
+Scenario C (`python -m lab2.scripts.run_excerpts --working-limit 16384`, task in `lab2/scenarios/c_excerpts.task.md`) runs the harness agent with the components of Lab 1: the catalog tool `catalog_upsert`, the Elasticsearch MCP server `lab1.mcp_server` through `McpBridge` (`upsert_excerpts`, `search_excerpts`, `count_excerpts`, `update_document_path`) and skills. The agent gets the Lab 2 tools (`ls`, `write`, `read_range`, `search_fulltext`) plus these through `tools_override` of `build_task_agent`, so the output limiter, the guardrails and the compaction hook apply to them as to every other tool. The Lab 1 CLI (`python -m lab1.cli`) is unchanged.
+
+The documents are copied to `lab2/workspace_c/data/station/` (the Lab 1 format needs `data/` and a catalog; the folder is not tracked by git). The excerpts go to a separate index `lab2_excerpts`, so the Lab 1 index stays untouched. The skill `lab2/skills/index_excerpts/SKILL.md` has the same name and procedure as the Lab 1 skill, but reads with `read_range` and `search_fulltext` instead of `cat` and `head`, which the Lab 2 agent does not have. An excerpt is a line range of a cataloged document with a one-sentence summary; the MCP server copies the text and returns `document_id`, `current_path`, `start_line` and `end_line`, so every excerpt points back to the source lines.
+
+Result (`lab2/evidence/scenario_c_report.md`, trace `lab2/evidence/traces/scenario_c.jsonl`): 26 of 26 checks PASS. The agent loaded the skill, registered three documents, stored 7 excerpts of 27 lines (one for each of the six items; item 6 has two places) and read 135 of the 14,048 handbook lines. Search finds each excerpt at the expected lines with the expected value, and re-indexing the same ranges keeps the count at 7. The run took 21 model calls, 37 tool calls, 3 compactions and 54 s; the peak prompt was 11,945 tokens at a limit of 15,360, and one tool output was limited. The report of the agent has 89 words.
+
+Limits of this scenario:
+- The working limit is 16,384, not 8,192 as in A and B. At 8,192 the run stopped with `compaction_ineffective` after 3 compactions and 9 model calls and no Lab 1 tool was reached: about twelve tools with long MCP descriptions make the fixed part of the prompt much larger than the 2,500 tokens measured for four tools.
+- The first run at 16,384 wrote a long report (305 words, with a table and a verification section) and so broke the limit of the task; the task text was made explicit and the word limit was not relaxed.
+- One run of a non-deterministic agent; kill and resume were checked for scenario A only, and `update_document_path` is not exercised here.
+
+## Reuse in Lab 3
+
+The harness lives in `shared/`, so a later lab can import it without the Lab 2 scenarios: `shared/harness/state.py` and `store.py` (task contract and SQLite store), `checkpointing.py` and `lock.py` (checkpoints and the process lock), `budget.py` and `compaction.py` (token budget and the compaction hook), `artifacts.py` (output limiter and artifacts), `guardrails.py` (root, budgets, timeouts, retries, stop from outside), `evidence.py`, `research.py` and `runner.py`, the tools in `shared/tools/` (range reading, web search and fetch) and `shared/tracing.py`. Lab 2 itself only adds the agent assembly (`lab2/agent.py`), the prompts, the scenarios and the control CLI.
+
 ## Tests
 
-    pytest tests/test_harness_state.py tests/test_lab2_fixtures.py tests/test_tools_range.py tests/test_harness_ledger.py tests/test_harness_budget.pytests/test_harness_compaction.py tests/test_harness_compaction_agent.py tests/test_harness_artifacts.py tests/test_harness_guardrails.py tests/test_harness_runner_guards.py tests/test_harness_research.py tests/test_research_tools.py tests/test_guardrails_web_reservation.py tests/test_harness_resume.py -q
+The whole suite of the repository, Lab 1 and Lab 2 together, runs with:
+
+    pytest tests -q
+
+The Lab 2 tests are `tests/test_harness_*.py`, `tests/test_lab2_fixtures.py`, `tests/test_tools_range.py`, `tests/test_research_tools.py`, `tests/test_guardrails_web_reservation.py`, `tests/test_compaction_ineffective.py` `tests/test_mcp_output_limit.py` and `tests/test_excerpts_parsing.py`.

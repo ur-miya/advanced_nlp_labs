@@ -117,6 +117,10 @@ def main(argv: list[str] | None = None) -> int:
         check("task completed", final.status.value == "completed", f"{final.status.value}: {final.status_reason}")
         check("C2 at least 3 different queries", len(set(final.queries)) >= 3, f"{len(final.queries)} queries")
         check("C3 at least 5 pages read", len(done) >= 5, f"{len(done)} pages read, {research.counts(final)['error']} failed")
+        check("evidence saved in the task state (at least 5 items)", len(final.evidence) >= 5, f"{len(final.evidence)} items")
+        check("every evidence item comes from a page that was read",
+              bool(final.evidence) and all(research.normalize_url(e.source) in done for e in final.evidence),
+              f"{sum(research.normalize_url(e.source) not in done for e in final.evidence)} items from unread pages")
         check("review written", bool(text))
         check("C4 at least 5 read pages cited", len(cited & done) >= 5, f"{len(cited & done)} cited and read")
         check("no invented URLs in the review", cited <= queued, f"{len(cited - queued)} unknown URLs")

@@ -216,3 +216,14 @@ def test_cache_hits_do_not_use_the_budget_and_retries_do(tmp_path):
     handler, calls = flaky(["timeout", "timeout", None])
     mw.wrap_tool_call(request("web_fetch", {"url": "http://y"}, "f2"), handler)
     assert len(calls) == 3 and holder.state.usage.http_requests == 3
+
+
+def test_save_evidence_may_name_a_web_page_but_other_paths_stay_checked(tmp_path):
+    made = make(tmp_path)
+    middleware = made[0] if isinstance(made, tuple) else made
+    page = {"claim": "x", "source": "https://arxiv.org/abs/2506.00054"}
+    assert middleware._check_paths("save_evidence", page) is None
+    assert middleware._check_paths("save_evidence", {"claim": "x", "source": "notes.txt"}) is None
+    assert middleware._check_paths("save_evidence", {"claim": "x", "source": "../outside.txt"})[0] == "path_outside_task_root"
+    assert middleware._check_paths("save_evidence", {"claim": "x", "source": "C:/outside.txt"})[0] == "path_outside_task_root"
+    assert middleware._check_paths("copy", {"source": "https://arxiv.org/abs/2506.00054"})[0] == "path_outside_task_root"

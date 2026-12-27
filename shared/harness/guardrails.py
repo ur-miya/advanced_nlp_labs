@@ -150,6 +150,8 @@ class GuardrailMiddleware(AgentMiddleware):
             value = args.get(key)
             if not isinstance(value, str):
                 continue
+            if name == "save_evidence" and key == "source" and value.strip().lower().startswith(("http://", "https://")):
+                continue
             try:
                 safe = resolve_safe(self.workspace, value, must_exist=False, allow_root=True)
             except Exception as exc:  # noqa: BLE001 - any rejection of the path layer is a block

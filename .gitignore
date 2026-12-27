@@ -40,3 +40,5 @@ lab1/traces/
 # lab2 generated fixtures and runtime state (regenerate: python -m lab2.scripts.make_fixtures --reset)
 lab2/workspace/
 lab2/state/
+
+lab2/workspace_c/
