@@ -138,23 +138,24 @@ The baseline is the Lab 1 agent (`lab1.agent.build_agent`) with no harness: no c
 | Metric | Harness | Baseline |
 |---|---|---|
 | Outcome | completed | finished |
-| Model calls | 52 | 7 |
-| Tool calls | 47 | 14 |
-| Web searches | 5 | 3 |
-| Pages read | 9 | 6 |
+| Model calls | 16 | 6 |
+| Tool calls | 18 | 10 |
+| Web searches | 4 | 3 |
+| Pages read | 5 | 6 |
 | Read pages cited in the review | 5 | 6 |
-| Peak input tokens of one model call | 5497 | 21048 |
-| Input tokens, sum | 208203 | 89113 |
-| Output tokens, sum | 17953 | 1642 |
-| Wall seconds | 419.3 | 68.2 |
-| Compactions | 8 | 0 |
-| Evidence items saved | 8 | no such tool |
-| Checks passed | 16 of 16 | not applicable |
+| Peak input tokens of one model call | 5217 | 31073 |
+| Input tokens, sum | 58815 | 112126 |
+| Output tokens, sum | 6859 | 1480 |
+| Wall seconds | 63.6 | 21.4 |
+| Compactions | 4 | 0 |
+| Evidence items saved | 5 | no such tool |
+| Checks passed | 18 of 18 | not applicable |
 
 What the numbers show:
-- Both modes finished, and both found all six control facts in scenario A; in scenario B the baseline cited all 6 pages it read, the harness cited 5 of the 9 it read.
-- The harness keeps every model call below its working limit (peak 5,483 in A and 5,497 in B). The baseline reaches 8,364 to 21,223 tokens, which fits the real window of 262,144 tokens, so it needed no compaction here.
-- The baseline is faster and uses fewer calls: 13 to 14 model calls against 22 in A, and 7 against 52 in B (68 s against 419 s). Its input tokens in A are 69,749 to 114,093 against 87,983 of the harness; in B 89,113 against 208,203.
+- Both modes finished. In A both found all six control facts; in B the harness cited the 5 pages it read and the baseline the 6 it read, and both reviews compare limitations and name what is unverified (check C8, counted by the same rule for both).
+- The harness keeps every call below its working limit (peak 5,483 in A and 5,217 in B). The baseline reaches 8,364 to 21,223 tokens in A and 31,073 in B, which fits the real window of 262,144 tokens, so it needed no compaction here; its largest tool result in B was 20,992 characters.
+- The baseline uses fewer calls and less time: 13 to 14 model calls against 22 in A (17 to 20 s against 45 s), and 6 against 16 in B (21 s against 64 s).
+- Input tokens go both ways. In A the harness (87,983) is between the baseline runs (69,749 to 114,093). In B the harness used fewer (58,815 against 112,126), because the baseline sends the pages it has read again with every later call, while the harness compacts four times; its output tokens are higher (6,859 against 1,480) because of the summaries.
 
 Limits of this comparison:
 - Scenario A has three baseline runs, and runs 2 and 3 are identical in every counter, so they are close to one sample; scenario B has one run per mode. The agent is not deterministic, so no run-to-run statistics are claimed.
@@ -174,6 +175,29 @@ Limits of this scenario:
 - The working limit is 16,384, not 8,192 as in A and B. At 8,192 the run stopped with `compaction_ineffective` after 3 compactions and 9 model calls and no Lab 1 tool was reached: about twelve tools with long MCP descriptions make the fixed part of the prompt much larger than the 2,500 tokens measured for four tools.
 - The first run at 16,384 wrote a long report (305 words, with a table and a verification section) and so broke the limit of the task; the task text was made explicit and the word limit was not relaxed.
 - One run of a non-deterministic agent; kill and resume were checked for scenario A only, and `update_document_path` is not exercised here.
+
+## Requirements and evidence
+
+Every file is in `lab2/evidence/`; traces are in `lab2/evidence/traces/`.
+
+| Requirement of the assignment | Evidence |
+|---|---|
+| 500-page document, range and full-text reading, facts at the beginning, middle and end | `control_facts.md`, `fixtures_manifest.json`, `selective_reading.md` |
+| Task state, statuses and the CLI (status, pause, resume, cancel) | `state_schema.md`, `cli_status.txt` |
+| Actual model window, working limit and token counting | `agent_overhead.md`, `token_budget.md`, `token_calibration.md`, `traces/budget_demo.jsonl` |
+| Automatic compaction hook, at least two compactions in one long run | `scenario_a_report.md`, `traces/scenario_a.jsonl`, `compaction_tests.txt` |
+| Compaction that cannot help: the task pauses with a reason | `compaction_ineffective_6144_report.md`, `compaction_pause.md`, `traces/compaction_ineffective_6144.jsonl` |
+| Large tool result: bounded excerpt, full output kept, read after restart | `artifacts_restart.md`, `mcp_output_limit.md` |
+| Independent web research from a topic only, at least five real pages | `scenario_b_report.md`, `traces/scenario_b.jsonl` |
+| Low web budget: queue, query history and accounting stay correct | `scenario_b_small_budget_report.md`, `traces/scenario_b_small_budget.jsonl` |
+| Directory boundary, budgets, timeouts and retries | `guardrails.md` |
+| Stop and resume in a new process, no repeated effects | `kill_resume.md`, `kill_after_second_compaction_report.md`, `kill_model_call_in_flight_report.md`, `kill_tool_call_pending_report.md`, `kill_tool_result_before_checkpoint_report.md` |
+| Idempotency of operations (no second artifact, excerpt or fetch) | no separate evidence file; see the guardrails section above |
+| Cancellation stops new steps and keeps the progress | `guardrails.md`, `cli_status.txt` |
+| Catalog, Elasticsearch MCP and skills of Lab 1 under the harness | `scenario_c_report.md`, `traces/scenario_c.jsonl` |
+| Baseline against the harness on the same input | `baseline_comparison.md`, `baseline_scenario_a_run1.md`, `baseline_scenario_a_run2.md`, `baseline_scenario_a_run3.md`, `baseline_scenario_b.md` |
+
+Kill and resume were not repeated for scenario C, and each scenario has one run of the harness (scenario A has three baseline runs). Scenarios A and B run at a working limit of 8,192 tokens and scenario C at 16,384, because its twelve tools make the fixed part of the prompt larger.
 
 ## Reuse in Lab 3
 

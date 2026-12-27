@@ -20,15 +20,15 @@
 | Metric | Harness | Baseline |
 |---|---|---|
 | Outcome | completed | finished |
-| Model calls | 52 | 7 |
-| Tool calls | 47 | 14 |
-| Web searches | 5 | 3 |
-| Pages read | 9 | 6 |
+| Model calls | 16 | 6 |
+| Tool calls | 18 | 10 |
+| Web searches | 4 | 3 |
+| Pages read | 5 | 6 |
 | Read pages cited in the review | 5 | 6 |
-| Peak input tokens of one model call | 5497 | 21048 |
-| Input tokens, sum | 208203 | 89113 |
-| Output tokens, sum | 17953 | 1642 |
-| Wall seconds | 419.3 | 68.2 |
-| Compactions | 8 | 0 |
-| Evidence items saved | 8 | no such tool |
-| Checks passed | 16 of 16 | not applicable |
+| Peak input tokens of one model call | 5217 | 31073 |
+| Input tokens, sum | 58815 | 112126 |
+| Output tokens, sum | 6859 | 1480 |
+| Wall seconds | 63.6 | 21.4 |
+| Compactions | 4 | 0 |
+| Evidence items saved | 5 | no such tool |
+| Checks passed | 18 of 18 | not applicable |

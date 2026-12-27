@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 PAGES = 50
-TOPIC = "retrieval augmented generation"
+TOPIC = "state storage for LLM agents"
 SPECIAL_PATHS = ["/redirect", "/redirect-loop", "/missing", "/flaky", "/slow", "/binary", "/same-as-3", "/big"]
 
 

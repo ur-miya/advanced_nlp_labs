@@ -126,6 +126,11 @@ def main(argv: list[str] | None = None) -> int:
         check("no invented URLs in the review", cited <= queued, f"{len(cited - queued)} unknown URLs")
         check("C5 150-400 words with both sections", 150 <= words <= 400 and "sources read" in text.lower()
               and "open questions" in text.lower(), f"{words} words")
+        low = text.lower()
+        open_part = low.split("open questions", 1)[1] if "open questions" in low else ""
+        check("C8 limitations of the approaches are compared", "limitation" in low)
+        check("C8 Open questions names what is unverified", len(open_part.split()) >= 8 and any(p in open_part for p in ("unverified", "not verified", "could not be verified", "unconfirmed")),
+              f"{len(open_part.split())} words in Open questions")
         check("C1 English only", bool(text) and not re.search(r"[\u0400-\u04ff]", text))
         most = max((i.attempts for i in final.url_queue), default=0)
         check("C7 no URL fetched twice over the network", most <= cfg.retry_attempts,
