@@ -192,7 +192,7 @@ Every file is in `lab2/evidence/`; traces are in `lab2/evidence/traces/`.
 | Low web budget: queue, query history and accounting stay correct | `scenario_b_small_budget_report.md`, `traces/scenario_b_small_budget.jsonl` |
 | Directory boundary, budgets, timeouts and retries | `guardrails.md` |
 | Stop and resume in a new process, no repeated effects | `kill_resume.md`, `kill_after_second_compaction_report.md`, `kill_model_call_in_flight_report.md`, `kill_tool_call_pending_report.md`, `kill_tool_result_before_checkpoint_report.md` |
-| Idempotency of operations (no second artifact, excerpt or fetch) | no separate evidence file; see the guardrails section above |
+| Idempotency of operations (no second artifact, excerpt or fetch) | `kill_resume.md` (a write is not repeated when the action log holds the call), `guardrails.md` (a cache hit costs no HTTP request), `scenario_c_report.md` (re-indexing the same ranges keeps the count), tests `test_the_same_call_is_not_executed_twice_after_a_resume` in `tests/test_harness_guardrails.py` and `test_store_is_idempotent_and_reads_by_offset` in `tests/test_harness_artifacts.py` |
 | Cancellation stops new steps and keeps the progress | `guardrails.md`, `cli_status.txt` |
 | Catalog, Elasticsearch MCP and skills of Lab 1 under the harness | `scenario_c_report.md`, `traces/scenario_c.jsonl` |
 | Baseline against the harness on the same input | `baseline_comparison.md`, `baseline_scenario_a_run1.md`, `baseline_scenario_a_run2.md`, `baseline_scenario_a_run3.md`, `baseline_scenario_b.md` |
