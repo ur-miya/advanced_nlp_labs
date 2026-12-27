@@ -40,6 +40,8 @@ def build_research_tools(*, cache: PageCache, update_state: Callable[[Callable[[
                          transport: Any = None, fallback: Callable[[str, int], list[dict]] | None = None,
                          max_attempts: int = 2, only_queued: bool = False
                          ) -> list[StructuredTool]:
+    refused = [0]
+
     def _search(query: str, max_results: int = 6) -> str:
         max_results = max(1, min(max_results, MAX_SEARCH_RESULTS))
         kwargs: dict[str, Any] = {"searxng_url": searxng_url, "client": client}
@@ -69,8 +71,14 @@ def build_research_tools(*, cache: PageCache, update_state: Callable[[Callable[[
         key = research.normalize_url(url)
         item = next((i for i in get_state().url_queue if research.normalize_url(i.url) == key), None)
         if only_queued and item is None:
-            return ToolResult.fail("not_in_results", "this URL was not returned by web_search; fetch only URLs from search results",
-                                   {"url": url, "http_requests": 0}).to_json()
+            refused[0] += 1
+            pending = [p.url for p in get_state().url_queue if p.status.value == "pending"][:3]
+            advice = ("Next pages to read: " + ", ".join(pending)) if pending else "Run web_search with a different query to find more pages."
+            if refused[0] >= 3:
+                advice = f"You were refused {refused[0]} times in a row for URLs that are not search results; do not guess URLs. " + advice
+            return ToolResult.fail("not_in_results", "this URL was not returned by web_search; fetch only URLs from search results. " + advice,
+                                   {"url": url, "http_requests": 0, "pending_urls": pending}).to_json()
+        refused[0] = 0
         if item is not None and item.status.value == "error":
             code = item.error.split(":", 1)[0]
             if code not in RETRYABLE_CODES or item.attempts >= max_attempts:

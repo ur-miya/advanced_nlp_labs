@@ -37,7 +37,7 @@ URL_RE = re.compile(r"https?://[^\s\]\)>\"'<,]+")
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--working-limit", type=int, default=6144)
+    parser.add_argument("--working-limit", type=int, default=8192)
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--thinking", action="store_true")
     parser.add_argument("--small-budget", action="store_true")

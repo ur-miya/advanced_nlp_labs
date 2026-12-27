@@ -190,3 +190,22 @@ def test_only_urls_from_search_results_can_be_fetched(server, tmp_path):
     assert guessed["error"]["code"] == "not_in_results" and guessed["data"]["http_requests"] == 0
     assert "/page/40" not in server.hits and len(box.state.url_queue) == 3
     assert call(tools["web_fetch"], url=server.base_url + "/page/2")["ok"] is True
+
+
+def test_a_refused_url_comes_with_pending_urls_and_escalates(server, tmp_path):
+    box = Box()
+    built = build_research_tools(cache=PageCache(tmp_path / "cache"), update_state=box.update, get_state=box.get,
+                                 searxng_url=server.base_url, only_queued=True)
+    tools = {t.name: t for t in built}
+    call(tools["web_search"], query="rag", max_results=3)
+    first = call(tools["web_fetch"], url=server.base_url + "/page/40")
+    pending = first["data"]["pending_urls"]
+    assert len(pending) == 3 and all(url in first["error"]["message"] for url in pending)
+    assert "do not guess URLs" not in first["error"]["message"]
+    call(tools["web_fetch"], url=server.base_url + "/page/41")
+    third = call(tools["web_fetch"], url=server.base_url + "/page/42")
+    assert "do not guess URLs" in third["error"]["message"] and "refused 3 times" in third["error"]["message"]
+    assert call(tools["web_fetch"], url=pending[0])["ok"] is True
+    again = call(tools["web_fetch"], url=server.base_url + "/page/43")
+    assert "do not guess URLs" not in again["error"]["message"]
+    assert not any(p in server.hits for p in ("/page/40", "/page/41", "/page/42", "/page/43"))
