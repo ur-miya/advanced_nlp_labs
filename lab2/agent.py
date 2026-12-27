@@ -12,6 +12,7 @@ from shared.config import Settings
 from shared.harness.artifacts import ArtifactStore, ToolOutputMiddleware, build_artifact_tools
 from shared.harness.budget import DEFAULT_CALIBRATION, BudgetConfig, BudgetTracker, TokenCounter
 from shared.harness.compaction import CompactionMiddleware, LLMSummarizer
+from shared.harness.evidence import build_evidence_tool
 from shared.harness.guardrails import ActionLog, GuardrailConfig, GuardrailMiddleware
 from shared.llm import build_chat_model
 from shared.tracing import TraceWriter
@@ -29,6 +30,7 @@ def build_task_agent(settings: Settings, workspace: Path | str, *, working_limit
                      add_usage: Callable[[dict], None] | None = None,
                      action_log: ActionLog | None = None,
                      tools_override: Sequence[Any] | None = None,
+                     update_state: Callable[[Callable[[Any], Any]], Any] | None = None,
                      system_prompt: str = SYSTEM_PROMPT):
     cfg = BudgetConfig.from_settings(settings, working_limit=working_limit)
     tracker = BudgetTracker(cfg, TokenCounter(), tracer=tracer, initial_calibration=DEFAULT_CALIBRATION)
@@ -39,6 +41,8 @@ def build_task_agent(settings: Settings, workspace: Path | str, *, working_limit
             tools += build_artifact_tools(artifact_store, max_result_chars)
     else:
         tools = build_lab2_tools(workspace, artifact_store, max_result_chars)
+    if get_state is not None and update_state is not None:
+        tools = [*tools, build_evidence_tool(get_state, update_state)]
     output_middleware = []
     if artifact_store is not None:
         output_middleware.append(ToolOutputMiddleware(

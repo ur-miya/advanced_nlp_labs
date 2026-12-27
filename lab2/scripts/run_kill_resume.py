@@ -137,7 +137,7 @@ def run_point(point: str, args: argparse.Namespace) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--points", default=",".join(POINTS))
-    parser.add_argument("--working-limit", type=int, default=6144)
+    parser.add_argument("--working-limit", type=int, default=8192)
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
     rows = [run_point(p.strip(), args) for p in args.points.split(",") if p.strip()]

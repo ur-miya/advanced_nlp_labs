@@ -72,7 +72,8 @@ def main(argv: list[str] | None = None) -> int:
         on_compaction=make_compaction_callback(store, tid), artifact_store=ArtifactStore(state_dir / "artifacts"),
         on_artifact=make_artifact_callback(store, tid), guardrail_config=cfg, get_state=make_state_getter(store, tid),
         add_usage=make_usage_adder(store, tid), action_log=ActionLog(state_dir / "actions.sqlite"),
-        tools_override=tools, system_prompt=RESEARCH_PROMPT)
+        tools_override=tools, system_prompt=RESEARCH_PROMPT,
+        update_state=make_state_updater(store, tid))
     review_path = out_dir / "review.md"
 
     def completion() -> str | None:

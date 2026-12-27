@@ -48,11 +48,19 @@ The summary is built by a model call that is itself limited: excerpts are render
 
 `shared/harness/runner.py` runs one task against the agent and keeps the stored task state in step: usage, steps, tool calls, read ranges, summary, artifacts and the final status.
 
-    python -m lab2.scripts.run_large_document --working-limit 6144   # real model, writes lab2/evidence/scenario_a_report.md
+    python -m lab2.scripts.run_large_document --working-limit 8192   # real model, writes lab2/evidence/scenario_a_report.md
     python -m lab2.scripts.demo_pause                                # pause with a reason, no model call
     python -m lab2.scripts.measure_agent_overhead                    # fixed prompt part, chooses the working limit
 
-The fixed part of every prompt (system prompt, four tool schemas, the pinned task and the summary) is about 2,500 tokens (`lab2/evidence/agent_overhead.md`), so a working limit of 4,096 leaves no room for history. The scenario is run with 6,144 tokens, an answer limit of 1,024 tokens and thinking switched off, which keeps the answer limit predictable.
+The fixed part of every prompt (system prompt, four tool schemas, the pinned task and the summary) is about 2,500 tokens (`lab2/evidence/agent_overhead.md`), so a working limit of 4,096 leaves no room for history. The scenario is run with 8,192 tokens, an answer limit of 1,024 tokens and thinking switched off, which keeps the answer limit predictable. The real window of the model is 262,144 tokens, so 8,192 is a lower reproducible working limit. The 2,500 tokens were measured with four tools; `save_evidence` adds its schema and one rule of the system prompt. At 6,144 tokens the fixed part, a full summary and the kept tail leave too little room after that: every step ended in a compaction that freed almost nothing, and the harness stops such a run with `compaction_ineffective` (`lab2/evidence/compaction_ineffective_6144_report.md`).
+
+## Evidence
+
+`save_evidence(claim, source, start, end, quote)` (`shared/harness/evidence.py`) stores a checked fact in `TaskState.evidence`. A file source is accepted only when the lines `start`-`end` of that `document_id` lie inside a range this task has already read (`processed_ranges`), and a web source only when its URL is in the queue with the status `done`. Everything else is rejected with `range_not_read`, `source_not_read`, `source_not_in_queue`, `invalid_range`, `empty_source` or `claim_too_long`. The locator keeps the lines, the first 12 characters of the file hash and the quote (`lines 69-69 sha256:498c0a5e9739 "quote"`); the same fact is stored once, so a repeat after a restart changes nothing. Scenario A requires at least five items and checks that each one points to lines that were read (`lab2/evidence/scenario_a_report.md`: 6 items). The page number is not validated; it stays in the claim or the quote.
+
+## Compaction guard
+
+After every compaction the hook compares the new prompt with the prompt limit. A prompt that is still at least 75% of the limit counts as an ineffective compaction; three in a row pause the task with `compaction_ineffective`, and any effective compaction resets the count. The count lives in the process, so after a restart it starts again. Without the guard a run at a working limit of 6,144 tokens made 29 compactions and was stopped by the model-call budget (61 calls); with it the same run stops after 4 compactions and 10 model calls (`lab2/evidence/compaction_ineffective_6144_report.md`, `tests/test_compaction_ineffective.py`).
 
 ## Tool output control
 

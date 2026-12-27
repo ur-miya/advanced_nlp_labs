@@ -11,16 +11,16 @@ the second compaction has just been recorded
 | the process was killed at the chosen point | PASS | after_second_compaction: the second compaction has just been recorded |
 | status after the kill is still running (nothing recorded the crash) | PASS | running |
 | the lock was released by the operating system | PASS | free 0.2 s after the kill |
-| summary survived the kill | PASS | 2093 characters |
+| summary survived the kill | PASS | 2311 characters |
 | the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['model'] |
 | no second user message | PASS | 1 user messages |
-| usage was kept and kept growing | PASS | before {input_tokens=11888, output_tokens=1854, model_calls=5, tool_calls=12, steps=27}; after {input_tokens=57895, output_tokens=8533, model_calls=21, tool_calls=26, steps=78} |
-| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4, 5, 6, 7, 8] |
+| usage was kept and kept growing | PASS | before {input_tokens=32078, output_tokens=2468, model_calls=9, tool_calls=17, steps=48}; after {input_tokens=81567, output_tokens=5593, model_calls=21, tool_calls=31, steps=99} |
+| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4] |
 | every write call is recorded exactly once | PASS | 1 log rows, 1 distinct write calls |
 | task completed after the resume | PASS | completed: final_answer |
 | all scenario A checks passed in the resumed process | PASS | exit code 0 |
 
-Facts: tool results seen twice: 0; compactions in total: 8; report: lab2/evidence/kill_after_second_compaction_report.md
+Facts: tool results seen twice: 0; compactions in total: 4; report: lab2/evidence/kill_after_second_compaction_report.md
 
 ## Kill point: tool_call_pending
 
@@ -31,16 +31,16 @@ the model asked for a tool and the tool has not returned yet
 | the process was killed at the chosen point | PASS | tool_call_pending: the model asked for a tool and the tool has not returned yet |
 | status after the kill is still running (nothing recorded the crash) | PASS | running |
 | the lock was released by the operating system | PASS | free 0.2 s after the kill |
-| summary survived the kill | PASS | 1968 characters |
+| summary survived the kill | PASS | 1930 characters |
 | the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['tools', 'tools'] |
 | no second user message | PASS | 1 user messages |
-| usage was kept and kept growing | PASS | before {input_tokens=9917, output_tokens=1262, model_calls=4, tool_calls=12, steps=22}; after {input_tokens=57895, output_tokens=8533, model_calls=21, tool_calls=26, steps=78} |
-| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4, 5, 6, 7, 8] |
+| usage was kept and kept growing | PASS | before {input_tokens=23415, output_tokens=1543, model_calls=7, tool_calls=14, steps=35}; after {input_tokens=81569, output_tokens=5599, model_calls=21, tool_calls=31, steps=101} |
+| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4] |
 | every write call is recorded exactly once | PASS | 1 log rows, 1 distinct write calls |
 | task completed after the resume | PASS | completed: final_answer |
 | all scenario A checks passed in the resumed process | PASS | exit code 0 |
 
-Facts: tool results seen twice: 0; compactions in total: 8; report: lab2/evidence/kill_tool_call_pending_report.md
+Facts: tool results seen twice: 1; compactions in total: 4; report: lab2/evidence/kill_tool_call_pending_report.md
 
 ## Kill point: tool_result_before_checkpoint
 
@@ -51,16 +51,16 @@ a tool result has just been emitted; the checkpoint of that step is not written 
 | the process was killed at the chosen point | PASS | tool_result_before_checkpoint: a tool result has just been emitted; the checkpoint of that step is not written yet |
 | status after the kill is still running (nothing recorded the crash) | PASS | running |
 | the lock was released by the operating system | PASS | free 0.2 s after the kill |
-| summary survived the kill | PASS | 1968 characters |
-| the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['tools'] |
+| summary survived the kill | PASS | 1930 characters |
+| the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['tools', 'tools'] |
 | no second user message | PASS | 1 user messages |
-| usage was kept and kept growing | PASS | before {input_tokens=9917, output_tokens=1262, model_calls=4, tool_calls=12, steps=23}; after {input_tokens=57895, output_tokens=8533, model_calls=21, tool_calls=26, steps=80} |
-| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4, 5, 6, 7, 8] |
+| usage was kept and kept growing | PASS | before {input_tokens=23415, output_tokens=1543, model_calls=7, tool_calls=14, steps=36}; after {input_tokens=81567, output_tokens=5595, model_calls=21, tool_calls=31, steps=101} |
+| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4] |
 | every write call is recorded exactly once | PASS | 1 log rows, 1 distinct write calls |
 | task completed after the resume | PASS | completed: final_answer |
 | all scenario A checks passed in the resumed process | PASS | exit code 0 |
 
-Facts: tool results seen twice: 1; compactions in total: 8; report: lab2/evidence/kill_tool_result_before_checkpoint_report.md
+Facts: tool results seen twice: 1; compactions in total: 4; report: lab2/evidence/kill_tool_result_before_checkpoint_report.md
 
 ## Kill point: model_call_in_flight
 
@@ -71,16 +71,16 @@ the budget check before a model call has just run; the call is in flight
 | the process was killed at the chosen point | PASS | model_call_in_flight: the budget check before a model call has just run; the call is in flight |
 | status after the kill is still running (nothing recorded the crash) | PASS | running |
 | the lock was released by the operating system | PASS | free 0.2 s after the kill |
-| summary survived the kill | PASS | 1968 characters |
-| the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['CompactionMiddleware.before_model'] |
+| summary survived the kill | PASS | 1930 characters |
+| the resumed process continued the same task | PASS | resume mode: checkpoint, pending nodes: ['model'] |
 | no second user message | PASS | 1 user messages |
-| usage was kept and kept growing | PASS | before {input_tokens=9917, output_tokens=1262, model_calls=4, tool_calls=12, steps=26}; after {input_tokens=57895, output_tokens=8533, model_calls=21, tool_calls=26, steps=78} |
-| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4, 5, 6, 7, 8] |
+| usage was kept and kept growing | PASS | before {input_tokens=23415, output_tokens=1543, model_calls=7, tool_calls=14, steps=41}; after {input_tokens=81567, output_tokens=5595, model_calls=21, tool_calls=31, steps=99} |
+| compaction numbers are unique and ascending | PASS | [1, 2, 3, 4] |
 | every write call is recorded exactly once | PASS | 1 log rows, 1 distinct write calls |
 | task completed after the resume | PASS | completed: final_answer |
 | all scenario A checks passed in the resumed process | PASS | exit code 0 |
 
-Facts: tool results seen twice: 0; compactions in total: 8; report: lab2/evidence/kill_model_call_in_flight_report.md
+Facts: tool results seen twice: 0; compactions in total: 4; report: lab2/evidence/kill_model_call_in_flight_report.md
 
 ## Crash windows and possible repeats
 

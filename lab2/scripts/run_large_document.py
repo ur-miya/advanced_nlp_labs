@@ -20,6 +20,7 @@ from shared.harness.runner import (
     make_compaction_callback,
     make_pause_callback,
     make_state_getter,
+    make_state_updater,
     make_usage_adder,
     make_usage_hook,
     run_task,
@@ -80,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         artifact_store=ArtifactStore(state_dir / "artifacts"), on_artifact=make_artifact_callback(store, task.task_id),
         guardrail_config=GuardrailConfig(max_total_tokens=300_000, reserve_output_tokens=args.max_tokens),
         get_state=make_state_getter(store, task.task_id), add_usage=make_usage_adder(store, task.task_id),
+        update_state=make_state_updater(store, task.task_id),
         action_log=ActionLog(state_dir / "actions.sqlite"),
         on_pause=make_pause_callback(store, task.task_id),
         on_compaction=make_compaction_callback(store, task.task_id))
@@ -136,6 +138,17 @@ def main(argv: list[str] | None = None) -> int:
     for name, needles in REQUIRED.items():
         check(f"fact: {name}", all(n.lower() in text.lower() for n in needles))
     check("C1 English only", bool(text) and not re.search(r"[\u0400-\u04ff]", text))
+    def _evidence_lines(item):
+        found = re.search(r"lines (\d+)-(\d+)", item.locator)
+        return (int(found.group(1)), int(found.group(2))) if found else None
+
+    check("evidence saved in the task state (at least 5 items)", len(final.evidence) >= 5, f"{len(final.evidence)} items")
+    check("every evidence item points to lines that were read",
+          bool(final.evidence) and all(
+              (span := _evidence_lines(e)) is not None
+              and any(r.document_id == e.source and r.start <= span[0] and span[1] <= r.end
+                      for r in final.processed_ranges)
+              for e in final.evidence))
     cites = re.findall(r"\(\s*[^()]*,\s*pages?\s+\d+\s*\)", text, flags=re.IGNORECASE)
     check("C2 page cited for facts", len(cites) >= 6, f"{len(cites)} citations")
     check("C3 only bounded ranges were read", bool(spans) and max(spans) <= MAX_RANGE and lines_read < 0.5 * big["lines"],

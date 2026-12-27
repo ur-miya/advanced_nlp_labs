@@ -291,7 +291,8 @@ class CompactionMiddleware(AgentMiddleware):
                  keep_tail_tokens: int | None = None,
                  on_pause: Callable[[str], None] | None = None,
                  on_compaction: Callable[[dict], None] | None = None,
-                 tracer: TraceWriter | None = None) -> None:
+                 tracer: TraceWriter | None = None,
+                 ineffective_fraction: float = 0.75, max_ineffective: int = 3) -> None:
         super().__init__()
         self.tracker = tracker
         self.summarizer = summarizer
@@ -303,6 +304,9 @@ class CompactionMiddleware(AgentMiddleware):
                                  else int(tracker.config.prompt_limit * 0.3))
         self.on_pause = on_pause
         self.on_compaction = on_compaction
+        self.ineffective_fraction = ineffective_fraction
+        self.max_ineffective = max_ineffective
+        self._ineffective = 0
         self.tracer = tracer
         self.run_id: str | None = None
 
@@ -377,6 +381,12 @@ class CompactionMiddleware(AgentMiddleware):
         after = self._check(new_messages, can_compact=False)
         info["tokens_before"] = before
         info["tokens_after"] = after.breakdown.prompt_tokens
+        if info["tokens_after"] >= self.ineffective_fraction * self.tracker.config.prompt_limit:
+            self._ineffective += 1
+            self._trace("compaction_ineffective", count=self._ineffective, tokens_after=info["tokens_after"],
+                        prompt_limit=self.tracker.config.prompt_limit)
+        else:
+            self._ineffective = 0
         self._trace(
             "compaction", compaction_index=info["number"], tokens_before=before,
             tokens_after=info["tokens_after"], removed_messages=info["removed"], kept_messages=info["kept"],
@@ -390,4 +400,6 @@ class CompactionMiddleware(AgentMiddleware):
         update = [RemoveMessage(id=REMOVE_ALL_MESSAGES), *new_messages]
         if after.action == "refuse":
             return self._pause("context_does_not_fit_after_compaction", update)
+        if self._ineffective >= self.max_ineffective:
+            return self._pause("compaction_ineffective", update)
         return {"messages": update}
