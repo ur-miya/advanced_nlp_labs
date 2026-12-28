@@ -1,0 +1,62 @@
+Lab 3 main agent (session 9c960e13). Commands: exit | /tasks (subagent tasks) | !wait [seconds] (wait for running subagents) | /trace
+you> Use the L2 grep search for the exact string ERR-4721 and tell me where it occurs.
+agent> The exact string **ERR-4721** occurs in exactly one place in the corpus:
+
+- **File:** `agents/checkpointing.md`
+- **Document:** dc6d08fa-6bb6-4730-9a11-19fab1629752
+- **Fragment:** 19add624959403c87ddc4bc6a7ff31ca1ccd6a52
+- **Line 36:** "Error ERR-4721 means the checkpoint writer could not take the task lock within thirty seconds."
+
+No other matches exist in the corpus.
+[turn f85d899e completed tokens=17445+200 calls=2/1]
+you> Use the L2 full-text search for the words checkpoint writer task lock and tell me the best hit.
+agent> The best full-text hit (score 10.38) is:
+
+- **File:** `agents/checkpointing.md`, section "4. Failure modes"
+- **Document:** dc6d08fa-6bb6-4730-9a11-19fab1629752
+- **Fragment:** 19add624959403c87ddc4bc6a7ff31ca1ccd6a52 (lines 32–40)
+- **Text:** "Error ERR-4721 means the checkpoint writer could not take the task lock within thirty seconds."
+
+The next-best hits (score ~7.3) are from `operations/runbooks/runbook_07_checkpoint_lock.md`, which is a runbook about the same checkpoint-lock topic.
+[turn 190d8e73 completed tokens=21038+238 calls=2/1]
+you> Use the L2 vector search for the question: why does adding shards change how many vectors a nearest-neighbour query examines? Name the document.
+agent> The best vector hit (score 0.933) is in **`elasticsearch/dense_vector_knn.md`** (document 7ea9d2c5-411d-4c91-a8ce-d33fc77f6e7b), section "2. Design", fragment a14004336b4ad0222c70bd88b63eb6bc30f1699a, lines 14–22.
+
+The relevant line (line 17) explains it:
+
+> "Each shard returns its own nearest candidates and the coordinating node merges them, so more shards means more vectors examined for the same query."
+
+In other words, a kNN query runs independently on every shard, each shard returns its own top candidates, and the coordinating node merges the results — so adding shards multiplies the number of vectors examined.
+[turn 66882641 completed tokens=43577+344 calls=3/2]
+you> Use the L1 grep search for the string Checkpointing and list the documents whose title or table of contents contains it.
+agent> The L1 grep for "Checkpointing" (case-insensitive) matches 6 documents:
+
+| Document | Path | Where it matches |
+|---|---|---|
+| dc6d08fa-6bb6-4730-9a11-19fab1629752 | `agents/checkpointing.md` | **Title** ("Checkpointing and resume") and summary |
+| 0433c7e6-05c9-48ca-9bd3-f992d014fa0a | `agents/context_compaction.md` | Summary |
+| 0b75438f-5775-4f0e-9d39-a9f2f49ae4d9 | `agents/guardrails.md` | Summary |
+| c856b72b-0a23-4427-8fbc-deab78bd8930 | `agents/react_loop.md` | Summary |
+| 75dbe787-aaf4-4efb-b2aa-76788825e83d | `agents/subagents.md` | Summary |
+| b7d77a6b-7b6f-4fe9-add8-6fe8e33fe03f | `agents/tool_calling.md` | Summary |
+
+Only `agents/checkpointing.md` has it in its **title**; the other five mention "checkpointing" in their L1 summaries as a related mechanism. No table-of-contents (section) matches were returned.
+[turn 54d42ea1 completed tokens=33698+410 calls=2/1]
+you> Use the L1 full-text search for subagents and delegation and name the best matching document.
+agent> The best matching document is **`agents/subagents.md`** (document 75dbe787-aaf4-4efb-b2aa-76788825e83d), titled **"Subagents and delegation"** — with a score of 24.35, far ahead of the next hit (2.29). Its summary: "a subagent runs in its own context and returns a short report instead of its whole history, and child task budgets are drawn from the parent allowance defined by policy BUD-17."
+[turn 06432358 completed tokens=36833+173 calls=2/1]
+you> Use the L1 vector search for a document about limiting how much an agent may spend, then open its structure with L1 navigation.
+agent> The best L1 vector match (score 1.83) is **`agents/guardrails.md`** — "Guardrails and budgets" (document 0b75438f-5775-4f0e-9d39-a9f2f49ae4d9). Its structure:
+
+| Section | Lines | Fragment |
+|---|---|---|
+| Preamble | 1–3 | ec632f7a0a704a43f45288ecd3190bc91f8ee8b2 |
+| 1. Overview | 5–12 | 6bb3cc9fe2eadfc8cf8f7f67ce10a04de557f3cc |
+| 2. Design | 14–21 | a73210cfb7de90e8940ec26bd75f7e21e5a87421 |
+| 3. Configuration | 23–30 | c60ec9a7a6cb680f101f1494963894d1c9b58bff |
+| 4. Failure modes | 32–40 | f38720e5339f1200c0ec4de41ae35ddb5b82807a |
+| 5. Operations | 42–49 | 2d8dcf7b1356557aed86e91d23edb1d2d8a8c039 |
+| 6. Limits and defaults | 51–58 | 62ae205fdf298924eb4e55d06ba1d420d06dbfef |
+
+The document describes guardrails that stop an agent run when it exceeds its step, token or time allowance and record the reason — including the failure mode ERR-4712 (step budget exhausted) in section 4.
+[turn d50aa42c completed tokens=62138+596 calls=3/2]

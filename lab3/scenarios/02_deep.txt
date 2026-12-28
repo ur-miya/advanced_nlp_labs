@@ -1,0 +1,6 @@
+# Non-blocking deep search: the main agent keeps answering while the subagent works
+Investigate how checkpointing and context compaction work in this corpus, compare their limits and cite evidence.
+While that runs: which policy defines the budget of child tasks, and how many tokens does it allow?
+/tasks
+!wait 900
+Show me the result of the investigation and summarize the evidence it found.

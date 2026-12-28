@@ -1,0 +1,5 @@
+# Exhaustive traversal of a finite scope
+Read every runbook in the operations folder and list all runbooks that still depend on LEGACY-MARKER-7F3, with sources.
+/tasks
+!wait 900
+Show me the result and tell me how much of the scope was covered.

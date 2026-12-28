@@ -1,0 +1,42 @@
+== agents: 6 documents
+task_id=a47eba1dc7d24ab09912526534e15044
+completed final_answer tokens=wall_seconds=28.712578400038183 input_tokens=66086 output_tokens=2137 model_calls=7 tool_calls=22 steps=50 web_searches=0 http_requests=0 cache_hits=0
+checked 6 documents, problems: 0 -> lab3\evidence\ingest_agents.md
+== baking: 1 documents
+task_id=29b808e8fcd841418fee57e698379797
+completed final_answer tokens=wall_seconds=5.009505799971521 input_tokens=22684 output_tokens=450 model_calls=5 tool_calls=6 steps=26 web_searches=0 http_requests=0 cache_hits=0
+checked 1 documents, problems: 0 -> lab3\evidence\ingest_baking.md
+== cooking: 3 documents
+task_id=b2b3c41a56054a3b91b157db8c1a83b9
+completed final_answer tokens=wall_seconds=10.292641000356525 input_tokens=37406 output_tokens=1045 model_calls=7 tool_calls=13 steps=41 web_searches=0 http_requests=0 cache_hits=0
+checked 3 documents, problems: 0 -> lab3\evidence\ingest_cooking.md
+== elasticsearch: 6 documents
+task_id=fdda385dc0104328b12e7c70750d2aa9
+completed final_answer tokens=wall_seconds=19.8812605002895 input_tokens=66139 output_tokens=2075 model_calls=7 tool_calls=22 steps=50 web_searches=0 http_requests=0 cache_hits=0
+checked 6 documents, problems: 0 -> lab3\evidence\ingest_elasticsearch.md
+== machine_learning: 6 documents
+task_id=17cfd11ca8ba48cc960ce86d40086db0
+completed final_answer tokens=wall_seconds=21.055202999617904 input_tokens=100347 output_tokens=2128 model_calls=9 tool_calls=23 steps=59 web_searches=0 http_requests=0 cache_hits=0
+checked 6 documents, problems: 0 -> lab3\evidence\ingest_machine_learning.md
+== operations: 12 documents
+task_id=5838120fe50f453f99051c6d69236468
+completed final_answer tokens=wall_seconds=51.95249910000712 input_tokens=312509 output_tokens=5152 model_calls=25 tool_calls=40 steps=136 web_searches=0 http_requests=0 cache_hits=0
+checked 12 documents, problems: 0 -> lab3\evidence\ingest_operations.md
+== personal_finance: 1 documents
+task_id=1caf50ab0f04480e9786d531f5ada2b8
+completed final_answer tokens=wall_seconds=4.786832899786532 input_tokens=22411 output_tokens=420 model_calls=5 tool_calls=6 steps=26 web_searches=0 http_requests=0 cache_hits=0
+checked 1 documents, problems: 0 -> lab3\evidence\ingest_personal_finance.md
+== retrieval: 6 documents
+task_id=6e932c97a5e442f98cee0aa7b1f3c6d4
+completed final_answer tokens=wall_seconds=20.90236489987001 input_tokens=65791 output_tokens=2205 model_calls=7 tool_calls=22 steps=50 web_searches=0 http_requests=0 cache_hits=0
+checked 6 documents, problems: 0 -> lab3\evidence\ingest_retrieval.md
+== security: 6 documents
+task_id=76f39851db1f452b988db8d704ad803c
+completed final_answer tokens=wall_seconds=18.47773199994117 input_tokens=57619 output_tokens=1928 model_calls=6 tool_calls=21 steps=45 web_searches=0 http_requests=0 cache_hits=0
+checked 6 documents, problems: 0 -> lab3\evidence\ingest_security.md
+== stews: 1 documents
+task_id=448e08ef58f8429295e678f3ffcfd8fd
+completed final_answer tokens=wall_seconds=5.4123917003162205 input_tokens=22669 output_tokens=424 model_calls=5 tool_calls=6 steps=26 web_searches=0 http_requests=0 cache_hits=0
+checked 1 documents, problems: 0 -> lab3\evidence\ingest_stews.md
+== travel: already indexed, skipped
+checked 4 documents, problems: 0 -> lab3\evidence\ingest_travel.md

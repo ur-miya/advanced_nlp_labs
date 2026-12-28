@@ -1,0 +1,56 @@
+Lab 3 main agent (session 770b1fbc). Commands: exit | /tasks (subagent tasks) | !wait [seconds] (wait for running subagents) | /trace
+you> Investigate how checkpointing and context compaction work in this corpus, compare their limits and cite evidence.
+agent> I've started a deep-search subagent to investigate this.
+
+- **Task ID:** `064c8e3ec7a848fcab9e339969324c9e`
+- **Scope:** Find all documents describing checkpointing (snapshots, resume, persistence) and context compaction (summarization, truncation, token limits), extract how each works and its documented limits, then compare them side by side with L2 evidence citations.
+
+The work runs in the background. I'll check its status and report the findings once it's ready. In the meantime, let me know if you have any unrelated questions.
+[turn 930584c5 completed tokens=5603+298 calls=2/1]
+you> While that runs: which policy defines the budget of child tasks, and how many tokens does it allow?
+agent> The policy is **BUD-17**, which caps the total subagent (child task) spend at **48,000 tokens per parent task** [05a5950e-a2a8-422e-b125-d47d7becaf75, 8a6a8af0404c88a53e0c20f373aa0f590b741fa4, lines 45-45].
+
+This is corroborated by the subagents doc, which states that "child task budgets are drawn from the parent allowance defined by policy BUD-17" [75dbe787-aaf4-4efb-b2aa-76788825e83d, b965c6b6b5721c4e0ed7773a6944c0f37c38d725, lines 18-18].
+
+The deep-search task on checkpointing vs. compaction is still running in the background.
+[turn f7d8b7c8 completed tokens=27639+525 calls=4/4]
+you> /tasks
+  064c8e3ec7a848fcab9e339969324c9e  deep       running   result=no  Investigate how checkpointing and context compaction work in
+you> !wait 900
+  064c8e3ec7a848fcab9e339969324c9e  deep       completed result=yes Investigate how checkpointing and context compaction work in
+you> Show me the result of the investigation and summarize the evidence it found.
+agent> The investigation is complete (task `064c8e3ec7a848fcab9e339969324c9e`, 235,828 tokens used, 9 evidence items saved). Here is the summary.
+
+## How each mechanism works
+
+**Checkpointing** — A checkpointer stores the graph state per thread, which lets a stopped run continue from its last completed step [dc6d08fa-6bb6-4730-9a11-19fab1629752, 9eb84863c6f644396dc0deaa441cfc7aee518839, line 10]. Documented failure mode: ERR-4721 means the checkpoint writer could not take the task lock within thirty seconds [dc6d08fa-6bb6-4730-9a11-19fab1629752, 19add624959403c87ddc4bc6a7ff31ca1ccd6a52, line 36].
+
+**Context compaction** — Once the prompt approaches the working limit, old messages are replaced with a summary to keep the context within bounds [0433c7e6-05c9-48ca-9bd3-f992d014fa0a, 49e480b4f2f27ffa8eee97fe03447ed542d6bee2, line 28].
+
+## Documented limits, side by side
+
+| Limit | Checkpointing (agents/checkpointing.md) | Context compaction (agents/context_compaction.md) |
+|---|---|---|
+| Page size | 832 (line 12); 272 (line 40) | 163 (line 21); 13 (line 30); 137 (line 57) |
+| Retry limit | 276 (line 21); 151 (line 30) | 851 (line 12) |
+| Token window | 245 (line 49) | 268 (line 39) |
+| Batch size | not stated | 853 (line 48) |
+| Timeout | 344 s (line 58); 30 s task lock (line 36) | not stated |
+| Max checkpoint size | not documented | n/a |
+| Retention | not documented | n/a |
+| Compaction threshold | n/a | "approaches the working limit" (line 28) — no numeric percentage |
+| What is lost | not documented (state is per-thread, per last completed step) | old messages are replaced by a summary (line 28) |
+
+Citations for the per-section defaults: checkpointing [dc6d08fa-6bb6-4730-9a11-19fab1629752, 9eb84863c6f644396dc0deaa441cfc7aee518839, line 12; 0fd62ed040de79829098f6d7fa82e5c0525cd54f, line 21; 7fcbb3d0fafea2cd46f4270640a8fdc7a3b0d998, line 30; 19add624959403c87ddc4bc6a7ff31ca1ccd6a52, line 40; 511a173214680c3c1c475c2079e481b5502f34bc, line 49; ec5adbf9d76816ee845ba45d8745064dfe30ea71, line 58]; compaction [0433c7e6-05c9-48ca-9bd3-f992d014fa0a, b720077bb8d3afb0910b53e15f3287b767b744d2, line 12; cafdc17e74d9067d71def07832efb87116632203, line 21; 49e480b4f2f27ffa8eee97fe03447ed542d6bee2, line 30; 2445ff52a014561cda8ef5a49398cecae90aee93, line 39; dc6b6bfca68d79180a62eba32fd242b1128fbd25, line 48; f9aef21131dbe9239602eab8cd5f95b560c97e02, line 57].
+
+## Key contrast
+
+Checkpointing's limits concern **persistence mechanics** (page sizes, retry limits, a 344 s timeout, a 30 s task-lock timeout, a 245-token window), while compaction's limits concern **context size** (a 268-token window, page sizes, a batch size, and a qualitative "approaches the working limit" trigger).
+
+## Open questions (not documented in the corpus)
+
+- No document states a maximum checkpoint size or a checkpoint retention period.
+- No document gives a numeric compaction threshold percentage — only the qualitative "approaches the working limit" wording.
+
+Note: the per-section default values (page size, retry limit, etc.) are stated independently in each section of the two documents and are not cross-referenced, so they should be read as per-section defaults rather than a single global configuration.
+[turn e30eaa91 completed tokens=31032+1527 calls=3/2]

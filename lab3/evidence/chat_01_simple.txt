@@ -1,0 +1,36 @@
+Lab 3 main agent (session 9c960e13). Commands: exit | /tasks (subagent tasks) | !wait [seconds] (wait for running subagents) | /trace
+you> Which topic folders does the corpus have and how many documents are in each?
+agent> The corpus has 11 topic folders (52 documents total):
+
+| Folder | Documents |
+|---|---|
+| operations/runbooks | 12 |
+| agents | 6 |
+| elasticsearch | 6 |
+| machine_learning | 6 |
+| retrieval | 6 |
+| security | 6 |
+| travel | 4 |
+| cooking | 3 |
+| baking | 1 |
+| personal_finance | 1 |
+| stews | 1 |
+[turn f996fadb completed tokens=5567+128 calls=2/1]
+you> What does error ERR-4721 mean? Cite the source.
+agent> Error **ERR-4721** means the checkpoint writer could not take the task lock within thirty seconds.
+
+Source: [dc6d08fa-6bb6-4730-9a11-19fab1629752, 19add624959403c87ddc4bc6a7ff31ca1ccd6a52, lines 36-36] (`agents/checkpointing.md`)
+[turn 7c41d9b4 completed tokens=10428+246 calls=3/2]
+you> And what does ERR-4712 mean?
+agent> Error **ERR-4712** means the step budget was exhausted before the plan finished.
+
+Source: [0b75438f-5775-4f0e-9d39-a9f2f49ae4d9, f38720e5339f1200c0ec4de41ae35ddb5b82807a, lines 36-36] (`agents/guardrails.md`)
+[turn aa958cb8 completed tokens=13332+251 calls=3/2]
+you> What is the capital of Australia according to this corpus?
+agent> The corpus does not contain any information about Australia or its capital. I searched for "Australia" and "capital" (including a semantic search) and found no relevant text — the travel folder only covers a Kyoto trip. So this question cannot be answered from the corpus.
+[turn ca74b586 completed tokens=23693+216 calls=4/3]
+you> Which of the two errors we just discussed is about budgets, and in which document is it described?
+agent> **ERR-4712** is the one about budgets — it means the *step budget* was exhausted before the plan finished. It is described in `agents/guardrails.md` [0b75438f-5775-4f0e-9d39-a9f2f49ae4d9, f38720e5339f1200c0ec4de41ae35ddb5b82807a, lines 36-36].
+
+(For contrast, ERR-4721 is about a lock timeout, not a budget.)
+[turn 37e70ada completed tokens=8367+141 calls=1/0]

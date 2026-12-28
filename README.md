@@ -60,3 +60,18 @@ python -m lab2.scripts.compare_baseline                        # baseline agains
 ```
 
 See [lab2/README.md](lab2/README.md) for the design, the measured results, the table of requirements with evidence and the limits of the checks; the development journal is [lab2/DEVLOG.md](lab2/DEVLOG.md).
+
+
+## Hybrid navigational search (Lab 3)
+
+Lab 3 extends the Lab 1 organizer and the Lab 2 harness into three levels in Elasticsearch: L0 (catalog), L1 (document structure and summary) and L2 (all source fragments with line ranges). The ingestion agent builds them; the main agent answers questions and delegates to a deep-search and an exhaustive-search subagent (non-blocking, own implementation). Full-text, grep and vector search exist on L1 and L2; the exhaustive agent uses `scan` only (no top-k, no ranking, no vector filtering). The code is in `lab3/` and `shared/levels/`; the lock pins `elasticsearch==9.6.2` to match the 9.6 server.
+
+```bash
+python -m lab3.scripts.make_corpus --reset                          # deterministic corpus and manifest
+python -m lab3.cli ingest --fresh                                   # agentic ingestion of the corpus
+python -m lab3.cli ingest --new-folder lab3/new_files/observability # add new files (repeat = no duplicates)
+python -m lab3.cli chat --tag s01 --new-session                     # main agent with deep/exhaustive delegation
+python -m lab3.scripts.tasks --tag s01                              # subagent tasks, spending and coverage
+```
+
+See [lab3/README.md](lab3/README.md) for schemas, tools per agent, delegation, pause/resume and the evidence; the development journal is [lab3/DEVLOG.md](lab3/DEVLOG.md).

@@ -42,3 +42,7 @@ lab2/workspace/
 lab2/state/
 
 lab2/workspace_c/
+
+# Lab 3 runtime state (SQLite, locks, raw traces)
+lab3/state/
+lab3/**/*.tmp

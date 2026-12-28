@@ -1,0 +1,43 @@
+Lab 3 main agent (session a6ab1542). Commands: exit | /tasks (subagent tasks) | !wait [seconds] (wait for running subagents) | /trace
+you> Read every runbook in the operations folder and list all runbooks that still depend on LEGACY-MARKER-7F3, with sources.
+agent> I've started an exhaustive search over every runbook in the operations/runbooks folder.
+
+- Task ID: `39ba5c122ed7444ab0b5558be1aa4337`
+- What it does: reads all runbooks in the folder and identifies which ones still depend on or reference `LEGACY-MARKER-7F3`, with exact source references (document_id, fragment_id, line numbers) and quotes.
+
+I'll check the result once it's ready.
+[turn 9b866f9f completed tokens=5601+250 calls=2/1]
+you> /tasks
+  39ba5c122ed7444ab0b5558be1aa4337  exhaustive queued    result=no  Read every runbook in the operations/runbooks folder (all do
+you> !wait 900
+  39ba5c122ed7444ab0b5558be1aa4337  exhaustive completed result=yes Read every runbook in the operations/runbooks folder (all do
+you> Show me the result and tell me how much of the scope was covered.
+agent> The exhaustive search is complete. Here are the results.
+
+## Coverage
+- **12 of 12** runbooks in `operations/runbooks` fully read
+- **84 of 84** fragments read
+- Coverage: **complete** (scope fully covered, no unread documents)
+
+## Runbooks that still depend on LEGACY-MARKER-7F3
+Each contains the line *"This step still depends on LEGACY-MARKER-7F3 and has to be migrated."*
+
+| # | Runbook | Source | Line |
+|---|---------|--------|------|
+| 1 | Runbook 02: node restart | [52d2e1ad-ddaf-4734-a16f-a6fc889c5d46, 29cf681b8359dacba0fb4f707576a54c3d3377ee] | 18 |
+| 2 | Runbook 03: unassigned shards | [941ff090-340b-4d8e-8100-a16e10517bc3, 79df0d35c487a2f5d6133215ee9d06ae4c4d26c2] | 36 |
+| 3 | Runbook 05: heap pressure | [fb06353c-7431-4aa9-b5cc-dffa9bf9578c, 9c3bb3393a0579f84a0215aa340bd8091ac97df4] | 9 |
+| 4 | Runbook 07: checkpoint lock | [30c771a9-77fe-458d-87d5-efb7b94208c0, d0e563d7589f108e6dfb8777efb11b2f767f56d2] | 54 |
+| 5 | Runbook 08: stuck task | [26a45c0a-a66b-4e75-b06a-ccf00d8ab6a2, 814554b07676f89dd881ff3c9f834e80e744e978] | 27 |
+| 6 | Runbook 11: embedding drift | [77d13433-a2f7-40c1-95f9-2fd830a2c205, e6b15f2014bac8db0633e7313144c34e6472bfd2] | 45 |
+| 7 | Runbook 12: index rebuild | [2fed616e-5a3f-4ff1-b6c7-0ac3b44ec977, 98d83e878065d3546241f1cb8bfca11e6e6535b2] | 54 |
+
+## Runbooks that do NOT reference LEGACY-MARKER-7F3
+- Runbook 01: disk watermark
+- Runbook 04: slow queries
+- Runbook 06: snapshot failure
+- Runbook 09: token budget
+- Runbook 10: MCP disconnect
+
+**Summary:** 7 of 12 runbooks still depend on LEGACY-MARKER-7F3; the other 5 are clean.
+[turn d982af3a completed tokens=12131+968 calls=3/2]

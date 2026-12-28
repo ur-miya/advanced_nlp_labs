@@ -1,0 +1,46 @@
+Lab 3 main agent (session a76a5ebe). Commands: exit | /tasks (subagent tasks) | !wait [seconds] (wait for running subagents) | /trace
+you> Start an exhaustive review of the operations/runbooks folder to list all runbooks that depend on LEGACY-MARKER-7F3. Give the subagent a token budget of 30000.
+agent> Started an exhaustive review of `operations/runbooks` to find all runbooks depending on LEGACY-MARKER-7F3.
+
+- Task ID: `1bbf094bd2a841bfbe3439799ba83769`
+- Budget: 30,000 tokens
+- Status: running in the background
+
+I'll check progress and report the results once it's ready.
+[turn 9ecdbd51 completed tokens=5634+241 calls=2/1]
+you> !wait 900
+  1bbf094bd2a841bfbe3439799ba83769  exhaustive paused    result=yes Exhaustively review the operations/runbooks folder. List eve
+you> /tasks
+  1bbf094bd2a841bfbe3439799ba83769  exhaustive paused    result=yes Exhaustively review the operations/runbooks folder. List eve
+you> Resume that task with 400000 extra tokens.
+agent> Resumed task `1bbf094bd2a841bfbe3439799ba83769` with 400,000 extra tokens (total budget now 430,000). It's running again in the background; I'll report the results when it's ready.
+[turn 1adc262d completed tokens=6297+148 calls=2/1]
+you> !wait 900
+  1bbf094bd2a841bfbe3439799ba83769  exhaustive completed result=yes Exhaustively review the operations/runbooks folder. List eve
+you> Show me the final result and the coverage of the scope.
+agent> The task is complete. Here are the results.
+
+## Runbooks depending on LEGACY-MARKER-7F3 (7 of 12)
+
+In every case the dependency is the same sentence: *"This step still depends on LEGACY-MARKER-7F3 and has to be migrated."*
+
+| # | Runbook | document_id | fragment_id | line |
+|---|---------|-------------|-------------|------|
+| 1 | 02: node restart | `52d2e1ad-ddaf-4734-a16f-a6fc889c5d46` | `29cf681b8359dacba0fb4f707576a54c3d3377ee` | 18 |
+| 2 | 03: unassigned shards | `941ff090-340b-4d8e-8100-a16e10517bc3` | `79df0d35c487a2f5d6133215ee9d06ae4c4d26c2` | 36 |
+| 3 | 05: heap pressure | `fb06353c-7431-4aa9-b5cc-dffa9bf9578c` | `9c3bb3393a0579f84a0215aa340bd8091ac97df4` | 9 |
+| 4 | 07: checkpoint lock | `30c771a9-77fe-458d-87d5-efb7b94208c0` | `d0e563d7589f108e6dfb8777efb11b2f767f56d2` | 54 |
+| 5 | 08: stuck task | `26a45c0a-a66b-4e75-b06a-ccf00d8ab6a2` | `814554b07676f89dd881ff3c9f834e80e744e978` | 27 |
+| 6 | 11: embedding drift | `77d13433-a2f7-40c1-95f9-2fd830a2c205` | `e6b15f2014bac8db0633e7313144c34e6472bfd2` | 45 |
+| 7 | 12: index rebuild | `2fed616e-5a3f-4ff1-b6c7-0ac3b44ec977` | `98d83e878065d3546241f1cb8bfca11e6e6535b2` | 54 |
+
+## Coverage of the scope
+
+- **Mode:** scan — a complete L2 grep for the literal string `LEGACY-MARKER-7F3` (case-sensitive), single page, `done=true`.
+- **Documents scanned:** 12 of 12 in `operations/runbooks` (runbook_01 through runbook_12).
+- **Matched:** 7 (runbooks 02, 03, 05, 07, 08, 11, 12).
+- **No match:** runbook_01_disk_watermark, runbook_04_slow_queries, runbook_06_snapshot_failure, runbook_09_token_budget, runbook_10_mcp_disconnect.
+- **Scope status:** covered = true (every document in the folder was searched; no unread documents, no remaining work).
+
+Each match appears exactly once per matching runbook. No open questions.
+[turn b3170865 completed tokens=13039+1033 calls=3/2]

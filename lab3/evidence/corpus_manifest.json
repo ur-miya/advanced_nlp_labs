@@ -1,0 +1,455 @@
+{
+  "seed": 20261228,
+  "documents": [
+    {
+      "path": "agents/checkpointing.md",
+      "title": "Checkpointing and resume",
+      "sha256": "8c15a6cac94a959a588aaaf73fea975c651e8c1be8ef6f9fab93ae40a94d59c4",
+      "bytes": 4411,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "agents/context_compaction.md",
+      "title": "Context compaction",
+      "sha256": "19c5e6051e830ab7c68e5611252cf51380f8a5619a114227d8fb79a019417ae2",
+      "bytes": 4269,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "agents/guardrails.md",
+      "title": "Guardrails and budgets",
+      "sha256": "1b8b55bba3273aa1b0354db91a2698ba0a334f17ce65414452c15a3998f5e4fa",
+      "bytes": 4385,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "agents/react_loop.md",
+      "title": "The ReAct loop",
+      "sha256": "4fa5ab237335a468b985686de9c3f8b135c6f22c4ec469287253feecbb6954f3",
+      "bytes": 4224,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "agents/subagents.md",
+      "title": "Subagents and delegation",
+      "sha256": "097f3b71673798ca59c136f59eded43c3fdb4716c29d1603930460379fbcb752",
+      "bytes": 4418,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "agents/tool_calling.md",
+      "title": "Tool calling and result envelopes",
+      "sha256": "94995ca29455127f8419bb939820cd8a96ee55c2914c5bdd61b38beb5187bf85",
+      "bytes": 4334,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "baking/sourdough_bread_guide.md",
+      "title": "Sourdough bread guide",
+      "sha256": "91f11ff9e1c9c28fbe24021feb3b0a37b2dc30b8534c0047b9f8990c76678fdf",
+      "bytes": 496,
+      "lines": 12,
+      "origin": "lab1"
+    },
+    {
+      "path": "cooking/copy_of_knife_skills.txt",
+      "title": "copy_of_knife_skills",
+      "sha256": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "bytes": 457,
+      "lines": 9,
+      "origin": "lab1"
+    },
+    {
+      "path": "cooking/knife_skills.txt",
+      "title": "knife_skills",
+      "sha256": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24",
+      "bytes": 457,
+      "lines": 9,
+      "origin": "lab1"
+    },
+    {
+      "path": "cooking/team_b_notes.md",
+      "title": "Team B notes",
+      "sha256": "6644706ee77a31afbed0e2cf61ba844685e009b87053b2a6077143816bc75649",
+      "bytes": 280,
+      "lines": 7,
+      "origin": "lab1"
+    },
+    {
+      "path": "elasticsearch/bm25_scoring.md",
+      "title": "BM25 scoring and analyzers",
+      "sha256": "14245921db78edff71717a2d49ae38ee32f9ebf07caaf3a3dc57a5cfd0c19785",
+      "bytes": 4378,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "elasticsearch/bulk_indexing.md",
+      "title": "Bulk indexing",
+      "sha256": "e8952b1cf68d8cec28ab72cf23e5d5d16a3596005019b15285deccff26c32514",
+      "bytes": 4291,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "elasticsearch/dense_vector_knn.md",
+      "title": "Dense vector search",
+      "sha256": "3460e2dbe3169399ba99358fa09e5e1ff8132ba11036b88193b8a2a6f1c6e356",
+      "bytes": 4450,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "elasticsearch/index_mappings.md",
+      "title": "Index mappings in Elasticsearch",
+      "sha256": "246ef5b8a37c515f2a367860594bbc8f1628325883fa9957a709088198b1da70",
+      "bytes": 4353,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "elasticsearch/shard_allocation.md",
+      "title": "Shard allocation",
+      "sha256": "657b2e773e331ef8976783a4728cc77f409afc66c72d4fc0b90412d26fc270bd",
+      "bytes": 4290,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "elasticsearch/snapshot_restore.md",
+      "title": "Snapshots and restore",
+      "sha256": "a963dfd8495fa3832eeac2b2df9e2bb7c35efe297db0f7cfc6f0ccc5ce07daef",
+      "bytes": 4338,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "machine_learning/attention_is_all_you_need_summary.md",
+      "title": "Attention Is All You Need: summary",
+      "sha256": "3a04dcf6cb490153be5d97c265f1578373e4c5599a3e78c94de8b6216f14422e",
+      "bytes": 627,
+      "lines": 11,
+      "origin": "lab1"
+    },
+    {
+      "path": "machine_learning/gradient_descent_basics.txt",
+      "title": "gradient_descent_basics",
+      "sha256": "b6272b43abf04f30f5e5a6623d8104a925368086b41f8219d1440a61f9d44503",
+      "bytes": 509,
+      "lines": 8,
+      "origin": "lab1"
+    },
+    {
+      "path": "machine_learning/long_report.md",
+      "title": "Distributed training report",
+      "sha256": "085991572006842026cc8c2ed8d28bd570b9702d91e553d45c2d8d1254e6bd29",
+      "bytes": 12908,
+      "lines": 245,
+      "origin": "lab1"
+    },
+    {
+      "path": "machine_learning/meeting notes 2026.md",
+      "title": "Weekly sync, 14 December",
+      "sha256": "c4b97cb26b824b195c8d036055397ec1f25dfbaba3e8a23659fa3c94eb80971c",
+      "bytes": 299,
+      "lines": 5,
+      "origin": "lab1"
+    },
+    {
+      "path": "machine_learning/overfitting_and_regularization.md",
+      "title": "Overfitting and regularization",
+      "sha256": "479a3773315bcdf950850223431b60778bdeba36dff13632dbf3f21d4a8d8c9a",
+      "bytes": 473,
+      "lines": 11,
+      "origin": "lab1"
+    },
+    {
+      "path": "machine_learning/team_a_notes.md",
+      "title": "Team A notes",
+      "sha256": "225e36d617b88ec1c9b0600da825d130b3a2cee2492622bb76d8e9252eee9a53",
+      "bytes": 307,
+      "lines": 6,
+      "origin": "lab1"
+    },
+    {
+      "path": "operations/runbooks/runbook_01_disk_watermark.md",
+      "title": "Runbook 01: disk watermark",
+      "sha256": "9945faea4eaff17e434a7b6611b5e7b8e7c92d2a969e9903fad3ca29af03ee4a",
+      "bytes": 3903,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_02_node_restart.md",
+      "title": "Runbook 02: node restart",
+      "sha256": "3923a96b3c235c6cee3d3f42ed1560ba4d5682c39488d0528265e67c0d4a85ac",
+      "bytes": 4029,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_03_shard_unassigned.md",
+      "title": "Runbook 03: unassigned shards",
+      "sha256": "b755987c2aebf35c6789f0d3e1d34fce644cdb70ff011eb7581dae175dabeb24",
+      "bytes": 4043,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_04_slow_queries.md",
+      "title": "Runbook 04: slow queries",
+      "sha256": "e43e2109fdf058d18579ebe3b195380573d3cfd25b3bbc131a22c4d3c17d4ebc",
+      "bytes": 3930,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_05_heap_pressure.md",
+      "title": "Runbook 05: heap pressure",
+      "sha256": "f0d2cacb55a849a4b8121862278930295ad5b73ef2e746a27bbf739a87536ac5",
+      "bytes": 4022,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_06_snapshot_failure.md",
+      "title": "Runbook 06: snapshot failure",
+      "sha256": "903a5cfcc7dad8fc743d2b1520eecad52e1655edb5af941b0a163e5575c82cba",
+      "bytes": 3956,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_07_checkpoint_lock.md",
+      "title": "Runbook 07: checkpoint lock",
+      "sha256": "e592089fd08086ec67430c02e4a885301d2cf326a4f8b594d4895ade76f61cd0",
+      "bytes": 4048,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_08_stuck_task.md",
+      "title": "Runbook 08: stuck task",
+      "sha256": "0d5639cde2564e29b7f7ebd1676ad1f9bc4add619cb32b1bcd861b5fd53c4544",
+      "bytes": 3928,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_09_token_budget.md",
+      "title": "Runbook 09: token budget",
+      "sha256": "966e8ba32db214336bb9b8dd71d65221e54b379195c386e3ad024601aa2d8ab2",
+      "bytes": 3911,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_10_mcp_disconnect.md",
+      "title": "Runbook 10: MCP disconnect",
+      "sha256": "c99c445d3987827f4622497fc07e8f836280a8d2e3baa2b29d15426c52ef79e6",
+      "bytes": 3892,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_11_embedding_drift.md",
+      "title": "Runbook 11: embedding drift",
+      "sha256": "839faeafbd4cdf2ae8dda72b3a80b36b7aeffee02b1811c93b4a6ffa7cfd4e8d",
+      "bytes": 4026,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "operations/runbooks/runbook_12_index_rebuild.md",
+      "title": "Runbook 12: index rebuild",
+      "sha256": "bbf72a6f52cc51f516575141fdc7e3ae9f217c2ef64c8383b12049b38b7bf7db",
+      "bytes": 4034,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "personal_finance/monthly_budget.md",
+      "title": "Monthly budget",
+      "sha256": "3eea420b3a8317ae2d386dfcbc2e86125970d9b35ad036748e14a299c4aa62f4",
+      "bytes": 245,
+      "lines": 5,
+      "origin": "lab1"
+    },
+    {
+      "path": "retrieval/chunking_strategies.md",
+      "title": "Chunking strategies",
+      "sha256": "a4d181b92b6c87c6a0ee13d98461ff39249bb22025f5c9fdf29b7fdd9f953da4",
+      "bytes": 4222,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "retrieval/embeddings_e5.md",
+      "title": "Embeddings with multilingual e5",
+      "sha256": "5725d5868aceeebeecb26c319c3a8d598556028a5db9f05307d8ea7673facbb3",
+      "bytes": 4319,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "retrieval/evaluation_metrics.md",
+      "title": "Retrieval evaluation metrics",
+      "sha256": "786712e4cca21469994de097aabdda6714d9e80112b7b4094b88875394d5367e",
+      "bytes": 4302,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "retrieval/hybrid_ranking.md",
+      "title": "Hybrid ranking",
+      "sha256": "a35abc32be7989e6f693455b8021f3c00817b0a249bb259bfdcba66a8a819c1d",
+      "bytes": 4189,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "retrieval/query_rewriting.md",
+      "title": "Query rewriting",
+      "sha256": "6ee7080fa4469b726205ec6093c0afc2ba0403366cc050e4e9f4455a6aa17936",
+      "bytes": 4188,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "retrieval/reranking.md",
+      "title": "Reranking",
+      "sha256": "0874cd94d5ec7274794fcc99c2f7c4a9da51b1f4bb3afc2e9df02b58d6d84643",
+      "bytes": 4139,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/access_control.md",
+      "title": "Access control",
+      "sha256": "24ac00971558c9aa9b52ce43c0dc8889c7614bc0957cc149218d5c6fb01a1884",
+      "bytes": 3940,
+      "lines": 58,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/audit_logging.md",
+      "title": "Audit logging",
+      "sha256": "ecce0bf662a91633c37fbc321c8f4e0155e4bfc7da924ed88f12c8f76a36f795",
+      "bytes": 3910,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/path_traversal.md",
+      "title": "Path traversal",
+      "sha256": "20b0e5437b6dbc3a1afcea48cefa3d8df1e70f2d6bcf76dc70c2975d6714bde7",
+      "bytes": 3870,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/prompt_injection.md",
+      "title": "Prompt injection",
+      "sha256": "ea1b85af16c5102bae90e5b1ff4b7c762eba57a93f15a6237adcc55c373d64f5",
+      "bytes": 3913,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/sandboxing.md",
+      "title": "Sandboxing",
+      "sha256": "e548b4684546d9f8c46000f2dd00d0adb846ffcc21f304d6c3fe3506193630d6",
+      "bytes": 3841,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "security/secrets_handling.md",
+      "title": "Secrets handling",
+      "sha256": "303bd7dc2bba150207c394c0f4f60cfd93cd3106a906ce550c6af575d28ecf5d",
+      "bytes": 3923,
+      "lines": 57,
+      "origin": "lab3"
+    },
+    {
+      "path": "stews/borscht_recipe.txt",
+      "title": "borscht_recipe",
+      "sha256": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d",
+      "bytes": 543,
+      "lines": 11,
+      "origin": "lab1"
+    },
+    {
+      "path": "travel/lisbon_weekend.md",
+      "title": "Lisbon weekend",
+      "sha256": "619107bb229ad848d44e7296d933c191f88a3ff921bb20e18f1a12f1be5214e2",
+      "bytes": 229,
+      "lines": 5,
+      "origin": "lab1"
+    },
+    {
+      "path": "travel/packing_checklist.md",
+      "title": "Packing checklist",
+      "sha256": "9aa150db8e5e2fb8fe56e196681df2be746ae1b0cb6be1ec5b197d56cf8b17f5",
+      "bytes": 326,
+      "lines": 11,
+      "origin": "lab1"
+    },
+    {
+      "path": "travel/transsib_diary.txt",
+      "title": "transsib_diary",
+      "sha256": "af3f5a5eee99e1f0f10a803497c90c49958ea851d678ae16e72009a6023ddc3a",
+      "bytes": 545,
+      "lines": 8,
+      "origin": "lab1"
+    },
+    {
+      "path": "travel/trip_to_kyoto_plan.md",
+      "title": "Trip to Kyōto: plan",
+      "sha256": "7e24d01444a0a7a1521190b6935b156d6ea2961666408f90091c54e6b82d051e",
+      "bytes": 455,
+      "lines": 12,
+      "origin": "lab1"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "observability/alerting_rules.md",
+      "title": "Alerting rules",
+      "sha256": "dd0e18d2683b2ede753f33d25a078e9d7aea48b04d63537b2f2a319a8907cf29",
+      "bytes": 3667,
+      "lines": 58,
+      "origin": "new_files"
+    },
+    {
+      "path": "observability/log_pipelines.md",
+      "title": "Log pipelines",
+      "sha256": "3886a10b101f3598de63b65017b41a245aad5605c51a83e14df69f7d79005200",
+      "bytes": 3668,
+      "lines": 57,
+      "origin": "new_files"
+    },
+    {
+      "path": "observability/metrics_basics.md",
+      "title": "Metrics basics",
+      "sha256": "e8b96c64a1c1e670ba1695dd1282f74f0be114d15420d7c0b17147bd39b7d3c6",
+      "bytes": 3615,
+      "lines": 57,
+      "origin": "new_files"
+    },
+    {
+      "path": "observability/tracing_spans.md",
+      "title": "Tracing and spans",
+      "sha256": "ff9ce284b5c98104945ab794b8a4afb3ec34cf3c1ea1e5e301a4e28cd991bded",
+      "bytes": 3694,
+      "lines": 57,
+      "origin": "new_files"
+    }
+  ]
+}

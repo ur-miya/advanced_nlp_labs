@@ -1,0 +1,73 @@
+  run1|                              ListToolsRequest
+  run1| task_id=a2aaa76fc98f44298a8cc571414c224e
+  run1|                              CallToolRequest
+KILLED process of task a2aaa76fc98f44298a8cc571414c224e
+AFTER KILL : status=running reason='started' model_calls=5 tool_calls=19 input_tokens=38249 output_tokens=1526
+  run2| pending alerting_rules.md: registered as bb212137-e31a-4847-be90-8c39978c5104 (not_indexed), not copied again
+  run2| pending log_pipelines.md: registered as a51ac845-aec9-4ca3-8532-e8e38d3fd588 (not_indexed), not copied again
+  run2| pending metrics_basics.md: registered as 3d50321f-8404-4d45-a3ea-0aabfac5c1e5 (not_indexed), not copied again
+  run2| pending tracing_spans.md: registered as e8af1da0-820e-46ab-8297-29b6620e7ddd (not_indexed), not copied again
+  run2| task_id=a2aaa76fc98f44298a8cc571414c224e
+  run2| completed final_answer
+  run2| checked 4 documents, problems: 0 -> lab3\evidence\ingest_new_folder.md
+  run2|                              ListToolsRequest                                  
+  run2|                              CallToolRequest                                   
+  run2|                              http://localhost:9200/lab3_l0                     
+  run2|                              [status:200 duration:2.057s]                      
+  run2|                              http://localhost:9200/lab3_l1                     
+  run2|                              [status:200 duration:0.003s]                      
+  run2|                              http://localhost:9200/lab3_l2                     
+  run2|                              [status:200 duration:0.006s]                      
+  run2|                              from                                              
+  run2|                              D:\Anna\ITMO\nlp\itmo-agents\models\              
+  run2|                              e5-small.                                         
+  run2| 
+  run2|                              [status:200 duration:0.008s]                      
+  run2|                              http://localhost:9200/lab3_l0,la                  
+  run2|                              b3_l1,lab3_l2/_refresh                            
+  run2|                              [status:200 duration:0.006s]                      
+  run2|                              CallToolRequest                                   
+  run2|                              http://localhost:9200/lab3_l0                     
+  run2|                              [status:200 duration:0.002s]                      
+  run2|                              http://localhost:9200/lab3_l1                     
+  run2|                              [status:200 duration:0.001s]                      
+  run2|                              http://localhost:9200/lab3_l2                     
+  run2|                              [status:200 duration:0.001s]                      
+  run2|                              [status:200 duration:0.008s]                      
+  run2|                              http://localhost:9200/lab3_l0,la                  
+  run2|                              b3_l1,lab3_l2/_refresh                            
+  run2|                              [status:200 duration:0.007s]                      
+  run2|                              CallToolRequest                                   
+  run2|                              http://localhost:9200/lab3_l0                     
+  run2|                              [status:200 duration:0.002s]                      
+  run2|                              http://localhost:9200/lab3_l1                     
+  run2|                              [status:200 duration:0.002s]                      
+  run2|                              http://localhost:9200/lab3_l2                     
+  run2|                              [status:200 duration:0.001s]                      
+  run2|                              [status:200 duration:0.010s]                      
+  run2|                              http://localhost:9200/lab3_l0,la                  
+  run2|                              b3_l1,lab3_l2/_refresh                            
+  run2|                              [status:200 duration:0.008s]                      
+  run2|                              CallToolRequest                                   
+  run2|                              http://localhost:9200/lab3_l0                     
+  run2|                              [status:200 duration:0.002s]                      
+  run2|                              http://localhost:9200/lab3_l1                     
+  run2|                              [status:200 duration:0.001s]                      
+  run2|                              http://localhost:9200/lab3_l2                     
+  run2|                              [status:200 duration:0.001s]                      
+  run2|                              [status:200 duration:0.010s]                      
+  run2|                              http://localhost:9200/lab3_l0,la                  
+  run2|                              b3_l1,lab3_l2/_refresh                            
+  run2|                              [status:200 duration:0.006s]                      
+  run2|                              CallToolRequest                                   
+  run2|                              http://localhost:9200/lab3_l0/_c                  
+  run2|                              ount [status:200                                  
+  run2|                              duration:0.004s]                                  
+  run2|                              http://localhost:9200/lab3_l1/_c                  
+  run2|                              ount [status:200                                  
+  run2|                              duration:0.004s]                                  
+  run2|                              http://localhost:9200/lab3_l2/_c                  
+  run2|                              ount [status:200                                  
+  run2|                              duration:0.003s]                                  
+RESUME exit code 0
+AFTER RESUME: status=completed reason='final_answer' model_calls=7 tool_calls=21 input_tokens=62405 output_tokens=1774

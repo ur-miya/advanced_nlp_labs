@@ -1,0 +1,7 @@
+# All six search method x level combinations; each turn names the combination explicitly
+Use the L2 grep search for the exact string ERR-4721 and tell me where it occurs.
+Use the L2 full-text search for the words checkpoint writer task lock and tell me the best hit.
+Use the L2 vector search for the question: why does adding shards change how many vectors a nearest-neighbour query examines? Name the document.
+Use the L1 grep search for the string Checkpointing and list the documents whose title or table of contents contains it.
+Use the L1 full-text search for subagents and delegation and name the best matching document.
+Use the L1 vector search for a document about limiting how much an agent may spend, then open its structure with L1 navigation.

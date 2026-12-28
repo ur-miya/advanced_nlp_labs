@@ -1,0 +1,341 @@
+{
+  "documents": 56,
+  "items": [
+    {
+      "document_id": "dc6d08fa-6bb6-4730-9a11-19fab1629752",
+      "path": "agents/checkpointing.md",
+      "title": "Checkpointing and resume",
+      "content_hash": "8c15a6cac94a959a588aaaf73fea975c651e8c1be8ef6f9fab93ae40a94d59c4"
+    },
+    {
+      "document_id": "0433c7e6-05c9-48ca-9bd3-f992d014fa0a",
+      "path": "agents/context_compaction.md",
+      "title": "Context compaction",
+      "content_hash": "19c5e6051e830ab7c68e5611252cf51380f8a5619a114227d8fb79a019417ae2"
+    },
+    {
+      "document_id": "0b75438f-5775-4f0e-9d39-a9f2f49ae4d9",
+      "path": "agents/guardrails.md",
+      "title": "Guardrails and budgets",
+      "content_hash": "1b8b55bba3273aa1b0354db91a2698ba0a334f17ce65414452c15a3998f5e4fa"
+    },
+    {
+      "document_id": "c856b72b-0a23-4427-8fbc-deab78bd8930",
+      "path": "agents/react_loop.md",
+      "title": "The ReAct loop",
+      "content_hash": "4fa5ab237335a468b985686de9c3f8b135c6f22c4ec469287253feecbb6954f3"
+    },
+    {
+      "document_id": "75dbe787-aaf4-4efb-b2aa-76788825e83d",
+      "path": "agents/subagents.md",
+      "title": "Subagents and delegation",
+      "content_hash": "097f3b71673798ca59c136f59eded43c3fdb4716c29d1603930460379fbcb752"
+    },
+    {
+      "document_id": "b7d77a6b-7b6f-4fe9-add8-6fe8e33fe03f",
+      "path": "agents/tool_calling.md",
+      "title": "Tool calling and result envelopes",
+      "content_hash": "94995ca29455127f8419bb939820cd8a96ee55c2914c5bdd61b38beb5187bf85"
+    },
+    {
+      "document_id": "411a858c-35b8-4366-a68a-026244ca20f0",
+      "path": "baking/sourdough_bread_guide.md",
+      "title": "Sourdough bread guide",
+      "content_hash": "91f11ff9e1c9c28fbe24021feb3b0a37b2dc30b8534c0047b9f8990c76678fdf"
+    },
+    {
+      "document_id": "d53ea38c-c651-49a1-b235-46d7c201ccc4",
+      "path": "cooking/copy_of_knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24"
+    },
+    {
+      "document_id": "eb89e58b-923a-47a3-82e3-1dbb71868209",
+      "path": "cooking/knife_skills.txt",
+      "title": "Knife skills for home cooks",
+      "content_hash": "72cc29e2d5ccc760a6c6df43eb0f4635d33c15db5bc56cfd7f07041449d17f24"
+    },
+    {
+      "document_id": "a3d54daa-090f-4db1-a358-209bbd194872",
+      "path": "cooking/team_b_notes.md",
+      "title": "Team B notes",
+      "content_hash": "6644706ee77a31afbed0e2cf61ba844685e009b87053b2a6077143816bc75649"
+    },
+    {
+      "document_id": "966e6e96-539a-46c8-b148-34ed30c9c262",
+      "path": "elasticsearch/bm25_scoring.md",
+      "title": "BM25 scoring and analyzers",
+      "content_hash": "14245921db78edff71717a2d49ae38ee32f9ebf07caaf3a3dc57a5cfd0c19785"
+    },
+    {
+      "document_id": "08385770-763f-48a0-8741-bd710fa2da64",
+      "path": "elasticsearch/bulk_indexing.md",
+      "title": "Bulk indexing",
+      "content_hash": "e8952b1cf68d8cec28ab72cf23e5d5d16a3596005019b15285deccff26c32514"
+    },
+    {
+      "document_id": "7ea9d2c5-411d-4c91-a8ce-d33fc77f6e7b",
+      "path": "elasticsearch/dense_vector_knn.md",
+      "title": "Dense vector search",
+      "content_hash": "3460e2dbe3169399ba99358fa09e5e1ff8132ba11036b88193b8a2a6f1c6e356"
+    },
+    {
+      "document_id": "5476bf48-a026-409e-a4e9-dc47e9c70463",
+      "path": "elasticsearch/index_mappings.md",
+      "title": "Index mappings in Elasticsearch",
+      "content_hash": "246ef5b8a37c515f2a367860594bbc8f1628325883fa9957a709088198b1da70"
+    },
+    {
+      "document_id": "338a7159-40f5-4f48-b06b-1f3195a6e409",
+      "path": "elasticsearch/shard_allocation.md",
+      "title": "Shard allocation",
+      "content_hash": "657b2e773e331ef8976783a4728cc77f409afc66c72d4fc0b90412d26fc270bd"
+    },
+    {
+      "document_id": "b4bd3a92-3f16-494a-b9e0-6522707b3176",
+      "path": "elasticsearch/snapshot_restore.md",
+      "title": "Snapshots and restore",
+      "content_hash": "a963dfd8495fa3832eeac2b2df9e2bb7c35efe297db0f7cfc6f0ccc5ce07daef"
+    },
+    {
+      "document_id": "af39f6e6-21a4-4b4d-aab3-3513bd31984b",
+      "path": "machine_learning/attention_is_all_you_need_summary.md",
+      "title": "Attention Is All You Need: summary",
+      "content_hash": "3a04dcf6cb490153be5d97c265f1578373e4c5599a3e78c94de8b6216f14422e"
+    },
+    {
+      "document_id": "cc490c9d-59de-4e42-a815-f561d6f67827",
+      "path": "machine_learning/gradient_descent_basics.txt",
+      "title": "Gradient descent — basics",
+      "content_hash": "b6272b43abf04f30f5e5a6623d8104a925368086b41f8219d1440a61f9d44503"
+    },
+    {
+      "document_id": "6d6eb191-9471-4190-840c-83f803679c2e",
+      "path": "machine_learning/long_report.md",
+      "title": "Distributed training report",
+      "content_hash": "085991572006842026cc8c2ed8d28bd570b9702d91e553d45c2d8d1254e6bd29"
+    },
+    {
+      "document_id": "c5c80505-4b31-4ca4-b984-54e1b191f9e0",
+      "path": "machine_learning/meeting notes 2026.md",
+      "title": "Weekly sync, 14 December",
+      "content_hash": "c4b97cb26b824b195c8d036055397ec1f25dfbaba3e8a23659fa3c94eb80971c"
+    },
+    {
+      "document_id": "a6a93366-9e94-4b3e-b934-6c8ee34bc1aa",
+      "path": "machine_learning/overfitting_and_regularization.md",
+      "title": "Overfitting and regularization",
+      "content_hash": "479a3773315bcdf950850223431b60778bdeba36dff13632dbf3f21d4a8d8c9a"
+    },
+    {
+      "document_id": "881c607d-e285-4447-9522-b6203a24cb57",
+      "path": "machine_learning/team_a_notes.md",
+      "title": "Team A notes",
+      "content_hash": "225e36d617b88ec1c9b0600da825d130b3a2cee2492622bb76d8e9252eee9a53"
+    },
+    {
+      "document_id": "bb212137-e31a-4847-be90-8c39978c5104",
+      "path": "observability/alerting_rules.md",
+      "title": "Alerting rules",
+      "content_hash": "dd0e18d2683b2ede753f33d25a078e9d7aea48b04d63537b2f2a319a8907cf29"
+    },
+    {
+      "document_id": "a51ac845-aec9-4ca3-8532-e8e38d3fd588",
+      "path": "observability/log_pipelines.md",
+      "title": "Log pipelines",
+      "content_hash": "3886a10b101f3598de63b65017b41a245aad5605c51a83e14df69f7d79005200"
+    },
+    {
+      "document_id": "3d50321f-8404-4d45-a3ea-0aabfac5c1e5",
+      "path": "observability/metrics_basics.md",
+      "title": "Metrics basics",
+      "content_hash": "e8b96c64a1c1e670ba1695dd1282f74f0be114d15420d7c0b17147bd39b7d3c6"
+    },
+    {
+      "document_id": "e8af1da0-820e-46ab-8297-29b6620e7ddd",
+      "path": "observability/tracing_spans.md",
+      "title": "Tracing and spans",
+      "content_hash": "ff9ce284b5c98104945ab794b8a4afb3ec34cf3c1ea1e5e301a4e28cd991bded"
+    },
+    {
+      "document_id": "1aac984f-f712-4bbd-8ade-288c22ab0bb3",
+      "path": "operations/runbooks/runbook_01_disk_watermark.md",
+      "title": "Runbook 01: disk watermark",
+      "content_hash": "9945faea4eaff17e434a7b6611b5e7b8e7c92d2a969e9903fad3ca29af03ee4a"
+    },
+    {
+      "document_id": "52d2e1ad-ddaf-4734-a16f-a6fc889c5d46",
+      "path": "operations/runbooks/runbook_02_node_restart.md",
+      "title": "Runbook 02: node restart",
+      "content_hash": "3923a96b3c235c6cee3d3f42ed1560ba4d5682c39488d0528265e67c0d4a85ac"
+    },
+    {
+      "document_id": "941ff090-340b-4d8e-8100-a16e10517bc3",
+      "path": "operations/runbooks/runbook_03_shard_unassigned.md",
+      "title": "Runbook 03: unassigned shards",
+      "content_hash": "b755987c2aebf35c6789f0d3e1d34fce644cdb70ff011eb7581dae175dabeb24"
+    },
+    {
+      "document_id": "4a4c5d02-9d07-49db-981b-c89461137054",
+      "path": "operations/runbooks/runbook_04_slow_queries.md",
+      "title": "Runbook 04: slow queries",
+      "content_hash": "e43e2109fdf058d18579ebe3b195380573d3cfd25b3bbc131a22c4d3c17d4ebc"
+    },
+    {
+      "document_id": "fb06353c-7431-4aa9-b5cc-dffa9bf9578c",
+      "path": "operations/runbooks/runbook_05_heap_pressure.md",
+      "title": "Runbook 05: heap pressure",
+      "content_hash": "f0d2cacb55a849a4b8121862278930295ad5b73ef2e746a27bbf739a87536ac5"
+    },
+    {
+      "document_id": "b854771f-363a-4a42-b0ce-dca873b7f19f",
+      "path": "operations/runbooks/runbook_06_snapshot_failure.md",
+      "title": "Runbook 06: snapshot failure",
+      "content_hash": "903a5cfcc7dad8fc743d2b1520eecad52e1655edb5af941b0a163e5575c82cba"
+    },
+    {
+      "document_id": "30c771a9-77fe-458d-87d5-efb7b94208c0",
+      "path": "operations/runbooks/runbook_07_checkpoint_lock.md",
+      "title": "Runbook 07: checkpoint lock",
+      "content_hash": "e592089fd08086ec67430c02e4a885301d2cf326a4f8b594d4895ade76f61cd0"
+    },
+    {
+      "document_id": "26a45c0a-a66b-4e75-b06a-ccf00d8ab6a2",
+      "path": "operations/runbooks/runbook_08_stuck_task.md",
+      "title": "Runbook 08: stuck task",
+      "content_hash": "0d5639cde2564e29b7f7ebd1676ad1f9bc4add619cb32b1bcd861b5fd53c4544"
+    },
+    {
+      "document_id": "42bb460c-3109-470a-9984-f163c763105d",
+      "path": "operations/runbooks/runbook_09_token_budget.md",
+      "title": "Runbook 09: token budget",
+      "content_hash": "966e8ba32db214336bb9b8dd71d65221e54b379195c386e3ad024601aa2d8ab2"
+    },
+    {
+      "document_id": "7b5b1731-c735-44bf-8015-e8d1f110251c",
+      "path": "operations/runbooks/runbook_10_mcp_disconnect.md",
+      "title": "Runbook 10: MCP disconnect",
+      "content_hash": "c99c445d3987827f4622497fc07e8f836280a8d2e3baa2b29d15426c52ef79e6"
+    },
+    {
+      "document_id": "77d13433-a2f7-40c1-95f9-2fd830a2c205",
+      "path": "operations/runbooks/runbook_11_embedding_drift.md",
+      "title": "Runbook 11: embedding drift",
+      "content_hash": "839faeafbd4cdf2ae8dda72b3a80b36b7aeffee02b1811c93b4a6ffa7cfd4e8d"
+    },
+    {
+      "document_id": "2fed616e-5a3f-4ff1-b6c7-0ac3b44ec977",
+      "path": "operations/runbooks/runbook_12_index_rebuild.md",
+      "title": "Runbook 12: index rebuild",
+      "content_hash": "bbf72a6f52cc51f516575141fdc7e3ae9f217c2ef64c8383b12049b38b7bf7db"
+    },
+    {
+      "document_id": "ef92bc41-f106-4796-858d-96c635af9e78",
+      "path": "personal_finance/monthly_budget.md",
+      "title": "Monthly budget",
+      "content_hash": "3eea420b3a8317ae2d386dfcbc2e86125970d9b35ad036748e14a299c4aa62f4"
+    },
+    {
+      "document_id": "0491986e-5190-4658-ac55-a4522097049f",
+      "path": "retrieval/chunking_strategies.md",
+      "title": "Chunking strategies",
+      "content_hash": "a4d181b92b6c87c6a0ee13d98461ff39249bb22025f5c9fdf29b7fdd9f953da4"
+    },
+    {
+      "document_id": "6ba315d4-73f6-454c-8f05-9970d726e8ba",
+      "path": "retrieval/embeddings_e5.md",
+      "title": "Embeddings with multilingual e5",
+      "content_hash": "5725d5868aceeebeecb26c319c3a8d598556028a5db9f05307d8ea7673facbb3"
+    },
+    {
+      "document_id": "9470ee96-dc83-4c5c-a17b-c0c926aecbcc",
+      "path": "retrieval/evaluation_metrics.md",
+      "title": "Retrieval evaluation metrics",
+      "content_hash": "786712e4cca21469994de097aabdda6714d9e80112b7b4094b88875394d5367e"
+    },
+    {
+      "document_id": "482f89c3-d2e3-4539-a4cf-6a6a8da74125",
+      "path": "retrieval/hybrid_ranking.md",
+      "title": "Hybrid ranking",
+      "content_hash": "a35abc32be7989e6f693455b8021f3c00817b0a249bb259bfdcba66a8a819c1d"
+    },
+    {
+      "document_id": "71e79085-e19f-4254-a49b-8c6d58a474bd",
+      "path": "retrieval/query_rewriting.md",
+      "title": "Query rewriting",
+      "content_hash": "6ee7080fa4469b726205ec6093c0afc2ba0403366cc050e4e9f4455a6aa17936"
+    },
+    {
+      "document_id": "b1d6a44b-3a37-4d0b-a531-fcf87be3ecef",
+      "path": "retrieval/reranking.md",
+      "title": "Reranking",
+      "content_hash": "0874cd94d5ec7274794fcc99c2f7c4a9da51b1f4bb3afc2e9df02b58d6d84643"
+    },
+    {
+      "document_id": "05a5950e-a2a8-422e-b125-d47d7becaf75",
+      "path": "security/access_control.md",
+      "title": "Access control",
+      "content_hash": "24ac00971558c9aa9b52ce43c0dc8889c7614bc0957cc149218d5c6fb01a1884"
+    },
+    {
+      "document_id": "e2cdd268-66b6-4667-92e2-a2c9c745e40e",
+      "path": "security/audit_logging.md",
+      "title": "Audit logging",
+      "content_hash": "ecce0bf662a91633c37fbc321c8f4e0155e4bfc7da924ed88f12c8f76a36f795"
+    },
+    {
+      "document_id": "72685223-4b74-4270-80b9-d719ad5e4a02",
+      "path": "security/path_traversal.md",
+      "title": "Path traversal",
+      "content_hash": "20b0e5437b6dbc3a1afcea48cefa3d8df1e70f2d6bcf76dc70c2975d6714bde7"
+    },
+    {
+      "document_id": "4e3b2285-989a-45e2-b094-3b66a811c6bc",
+      "path": "security/prompt_injection.md",
+      "title": "Prompt injection",
+      "content_hash": "ea1b85af16c5102bae90e5b1ff4b7c762eba57a93f15a6237adcc55c373d64f5"
+    },
+    {
+      "document_id": "112b481f-d474-4927-ab3d-9a037b53ce5d",
+      "path": "security/sandboxing.md",
+      "title": "Sandboxing",
+      "content_hash": "e548b4684546d9f8c46000f2dd00d0adb846ffcc21f304d6c3fe3506193630d6"
+    },
+    {
+      "document_id": "cdd6e39e-90df-48f6-b965-4acac6f80ed6",
+      "path": "security/secrets_handling.md",
+      "title": "Secrets handling",
+      "content_hash": "303bd7dc2bba150207c394c0f4f60cfd93cd3106a906ce550c6af575d28ecf5d"
+    },
+    {
+      "document_id": "6c45ec14-5e38-419a-a951-f92c7a139a9d",
+      "path": "stews/borscht_recipe.txt",
+      "title": "Borscht recipe",
+      "content_hash": "61b2c5ae360cd395e4ea32f6ce78113673862e7e93f89fb490f1fe05b3e2e22d"
+    },
+    {
+      "document_id": "d93f5a7f-27b2-4ff1-9317-6178cc61811c",
+      "path": "travel/lisbon_weekend.md",
+      "title": "Lisbon weekend",
+      "content_hash": "619107bb229ad848d44e7296d933c191f88a3ff921bb20e18f1a12f1be5214e2"
+    },
+    {
+      "document_id": "0e447716-a552-4aae-a9f8-528d3045f5bb",
+      "path": "travel/packing_checklist.md",
+      "title": "Packing checklist",
+      "content_hash": "9aa150db8e5e2fb8fe56e196681df2be746ae1b0cb6be1ec5b197d56cf8b17f5"
+    },
+    {
+      "document_id": "69488469-bab7-4d48-995c-a46f819e3c66",
+      "path": "travel/transsib_diary.txt",
+      "title": "Trans-Siberian diary",
+      "content_hash": "af3f5a5eee99e1f0f10a803497c90c49958ea851d678ae16e72009a6023ddc3a"
+    },
+    {
+      "document_id": "c62553d5-2b8d-45db-943a-47aacc19e99d",
+      "path": "travel/trip_to_kyoto_plan.md",
+      "title": "Trip to Kyōto: plan",
+      "content_hash": "7e24d01444a0a7a1521190b6935b156d6ea2961666408f90091c54e6b82d051e"
+    }
+  ]
+}

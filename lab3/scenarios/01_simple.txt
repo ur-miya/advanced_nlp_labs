@@ -1,0 +1,6 @@
+# Simple questions answered directly, with a follow-up that relies on the history
+Which topic folders does the corpus have and how many documents are in each?
+What does error ERR-4721 mean? Cite the source.
+And what does ERR-4712 mean?
+What is the capital of Australia according to this corpus?
+Which of the two errors we just discussed is about budgets, and in which document is it described?

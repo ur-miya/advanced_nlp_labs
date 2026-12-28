@@ -1,0 +1,7 @@
+# Pause on a small budget, then resume with extra tokens
+Start an exhaustive review of the operations/runbooks folder to list all runbooks that depend on LEGACY-MARKER-7F3. Give the subagent a token budget of 30000.
+!wait 900
+/tasks
+Resume that task with 400000 extra tokens.
+!wait 900
+Show me the final result and the coverage of the scope.

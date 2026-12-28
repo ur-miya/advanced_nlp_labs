@@ -1,0 +1,101 @@
+{
+  "page_size": 5,
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "exact_code",
+      "question": "What does error ERR-4721 mean?",
+      "expected": [
+        {
+          "path": "agents/checkpointing.md",
+          "line": 36,
+          "text": "Error ERR-4721 means the checkpoint writer could not take the task lock within thirty seconds."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "paraphrase",
+      "question": "Why does the number of shards affect how many vectors a nearest-neighbour query examines?",
+      "expected": [
+        {
+          "path": "elasticsearch/dense_vector_knn.md",
+          "line": 18,
+          "text": "Each shard returns its own nearest candidates and the coordinating node merges them, so more shards means more vectors examined for the same query."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "cross_document",
+      "question": "How many tokens can a whole subagent tree spend, and which policy defines where that budget comes from?",
+      "expected": [
+        {
+          "path": "agents/subagents.md",
+          "line": 18,
+          "text": "Child task budgets are drawn from the parent allowance defined by policy BUD-17."
+        },
+        {
+          "path": "security/access_control.md",
+          "line": 45,
+          "text": "Policy BUD-17 caps the total subagent spend at 48000 tokens per parent task."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "exhaustive",
+      "scope": "operations/runbooks",
+      "question": "List every runbook that still depends on LEGACY-MARKER-7F3.",
+      "expected": [
+        {
+          "path": "operations/runbooks/runbook_02_node_restart.md",
+          "line": 18,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_03_shard_unassigned.md",
+          "line": 36,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_05_heap_pressure.md",
+          "line": 9,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_07_checkpoint_lock.md",
+          "line": 54,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_08_stuck_task.md",
+          "line": 27,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_11_embedding_drift.md",
+          "line": 45,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        },
+        {
+          "path": "operations/runbooks/runbook_12_index_rebuild.md",
+          "line": 54,
+          "text": "This step still depends on LEGACY-MARKER-7F3 and has to be migrated."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "new_folder",
+      "question": "What is the paging threshold for the ingestion lag alert?",
+      "expected": [
+        {
+          "path": "observability/alerting_rules.md",
+          "line": 27,
+          "text": "The paging threshold for the ingestion lag alert is 90 seconds."
+        }
+      ]
+    }
+  ]
+}

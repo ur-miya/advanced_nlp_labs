@@ -1,0 +1,79 @@
+1bbf094b exhaustive completed reason='final_answer'       result=yes tokens=52734 calls=6/17 evidence=7 parent=9ecdbd51
+{
+  "task_id": "1bbf094bd2a841bfbe3439799ba83769",
+  "parent_task_id": "9ecdbd5194034d77915c6d760c6540f7",
+  "kind": "exhaustive",
+  "status": "completed",
+  "status_reason": "final_answer",
+  "conclusions": "The scan is complete and the scope is covered. All findings were already recorded before the interruption. Final answer:\n\n## Findings: runbooks depending on LEGACY-MARKER-7F3\n\n7 runbooks in `operations/runbooks` contain a dependency on LEGACY-MARKER-7F3. In every case the exact line is the same sentence: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n1. **Runbook 02: node restart**\n   - document_id: `52d2e1ad-ddaf-4734-a16f-a6fc889c5d46`\n   - fragment_id: `29cf681b8359dacba0fb4f707576a54c3d3377ee` (section \"2. Design\")\n   - line 18: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n2. **Runbook 03: unassigned shards**\n   - document_id: `941ff090-340b-4d8e-8100-a16e10517bc3`\n   - fragment_id: `79df0d35c487a2f5d6133215ee9d06ae4c4d26c2` (section \"4. Failure modes\")\n   - line 36: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n3. **Runbook 05: heap pressure**\n   - document_id: `fb06353c-7431-4aa9-b5cc-dffa9bf9578c`\n   - fragment_id: `9c3bb3393a0579f84a0215aa340bd8091ac97df4` (section \"1. Overview\")\n   - line 9: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n4. **Runbook 07: checkpoint lock**\n   - document_id: `30c771a9-77fe-458d-87d5-efb7b94208c0`\n   - fragment_id: `d0e563d7589f108e6dfb8777efb11b2f767f56d2` (section \"6. Limits and defaults\")\n   - line 54: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n5. **Runbook 08: stuck task**\n   - document_id: `26a45c0a-a66b-4e75-b06a-ccf00d8ab6a2`\n   - fragment_id: `814554b07676f89dd881ff3c9f834e80e744e978` (section \"3. Configuration\")\n   - line 27: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n6. **Runbook 11: embedding drift**\n   - document_id: `77d13433-a2f7-40c1-95f9-2fd830a2c205`\n   - fragment_id: `e6b15f2014bac8db0633e7313144c34e6472bfd2` (section \"5. Operations\")\n   - line 45: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n7. **Runbook 12: index rebuild**\n   - document_id: `2fed616e-5a3f-4ff1-b6c7-0ac3b44ec977`\n   - fragment_id: `98d83e878065d3546241f1cb8bfca11e6e6535b2` (section \"6. Limits and defaults\")\n   - line 54: \"This step still depends on LEGACY-MARKER-7F3 and has to be migrated.\"\n\n## Coverage\n- Mode: scan (complete L2 grep for the literal string \"LEGACY-MARKER-7F3\", case-sensitive, single page, done=true).\n- Documents scanned: 12 of 12 in `operations/runbooks` (runbook_01 through runbook_12).\n- Runbooks checked in total: 12.\n- Runbooks matched: 7 (runbooks 02, 03, 05, 07, 08, 11, 12).\n- No matches in: runbook_01_disk_watermark, runbook_04_slow_queries, runbook_06_snapshot_failure, runbook_09_token_budget, runbook_10_mcp_disconnect.\n- scope_status: covered = true.\n\n## Open items\n- None. The scan was exhaustive over the frozen scope; each match appears exactly once per matching runbook.",
+  "evidence": [
+    {
+      "claim": "Runbook 11 (embedding drift) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "77d13433-a2f7-40c1-95f9-2fd830a2c205",
+      "locator": "e6b15f2014bac8db0633e7313144c34e6472bfd2:45-45"
+    },
+    {
+      "claim": "Runbook 05 (heap pressure) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "fb06353c-7431-4aa9-b5cc-dffa9bf9578c",
+      "locator": "9c3bb3393a0579f84a0215aa340bd8091ac97df4:9-9"
+    },
+    {
+      "claim": "Runbook 07 (checkpoint lock) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "30c771a9-77fe-458d-87d5-efb7b94208c0",
+      "locator": "d0e563d7589f108e6dfb8777efb11b2f767f56d2:54-54"
+    },
+    {
+      "claim": "Runbook 03 (unassigned shards) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "941ff090-340b-4d8e-8100-a16e10517bc3",
+      "locator": "79df0d35c487a2f5d6133215ee9d06ae4c4d26c2:36-36"
+    },
+    {
+      "claim": "Runbook 08 (stuck task) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "26a45c0a-a66b-4e75-b06a-ccf00d8ab6a2",
+      "locator": "814554b07676f89dd881ff3c9f834e80e744e978:27-27"
+    },
+    {
+      "claim": "Runbook 02 (node restart) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "52d2e1ad-ddaf-4734-a16f-a6fc889c5d46",
+      "locator": "29cf681b8359dacba0fb4f707576a54c3d3377ee:18-18"
+    },
+    {
+      "claim": "Runbook 12 (index rebuild) has a step that depends on LEGACY-MARKER-7F3 and must be migrated.",
+      "source": "2fed616e-5a3f-4ff1-b6c7-0ac3b44ec977",
+      "locator": "98d83e878065d3546241f1cb8bfca11e6e6535b2:54-54"
+    }
+  ],
+  "open_questions": [],
+  "usage": {
+    "wall_seconds": 27.183740799780935,
+    "input_tokens": 49545,
+    "output_tokens": 3189,
+    "model_calls": 6,
+    "tool_calls": 17,
+    "steps": 43,
+    "web_searches": 0,
+    "http_requests": 0,
+    "cache_hits": 0
+  },
+  "coverage": {
+    "folder": "operations/runbooks",
+    "mode": "scan",
+    "documents_total": 12,
+    "documents_fully_read": 0,
+    "fragments_total": 84,
+    "fragments_read": 0,
+    "scans": [
+      {
+        "key": "L2/grep/LEGACY-MARKER-7F3/1/0",
+        "cursor": null,
+        "done": 1,
+        "pages": 1,
+        "docs_scanned": 12
+      }
+    ],
+    "covered": true,
+    "coverage_basis": "scan mode: covered means a complete L2 scan searched every document of the scope; reading fragments is not required",
+    "unread_documents": 0,
+    "remaining": []
+  }
+}
