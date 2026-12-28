@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB3 = ROOT / "lab3"
-LAB1_DATA = ROOT / "lab1" / "workspace" / "data"
+LAB1_DATA = LAB3 / "corpus" / "lab1_data"
 EVIDENCE = LAB3 / "evidence"
 SEED = 20261228
 PAGE_SIZE = 5
@@ -258,6 +258,7 @@ def verify() -> int:
     files = {**{f"d/{p.relative_to(data).as_posix()}": p for p in data.rglob("*") if p.is_file()},
              **{f"n/{p.relative_to(LAB3 / 'new_files').as_posix()}": p
                 for p in (LAB3 / "new_files").rglob("*") if p.is_file()}}
+    files = {k: p for k, p in files.items() if not (k.startswith("d/") and f"n/{k[2:]}" in files)}  # ingested copies of new_files
     texts = {k: p.read_text(encoding="utf-8", errors="replace") for k, p in files.items()}
     for code in ("ERR-4721", "ERR-4712"):
         n = sum(t.count(code) for t in texts.values())

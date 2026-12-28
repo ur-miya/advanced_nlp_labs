@@ -36,3 +36,6 @@
 - Pause and resume (`02b_resume.txt`): budget 30000 -> `paused`; resumed with 400000 more (total 430000) -> `completed`, 52,734 tokens, 6 model calls, 17 tool calls, 7 evidence records.
 - Six method x level combinations are present in the traces (`search_combinations.md`, 6 of 6).
 - `pytest -q`: 488 passed.
+
+- Pagination: earlier traces read the 7 matches in one page (page size 50/100); scenario `05_pagination` asks for pages of 5, the scan took 2 pages and followed the cursor until `done`.
+- Lab 1 documents are now a snapshot in `lab3/corpus/lab1_data/`: `make_fixtures --reset` of Lab 1 creates only `input/`, the organized `data/` tree comes from the LLM agent and is not in git.

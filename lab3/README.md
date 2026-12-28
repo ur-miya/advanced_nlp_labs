@@ -30,10 +30,9 @@ never evidence: conclusions cite L2 document_id, fragment_id and line range.
 
 ## Corpus and manifest
 
-- `python -m lab3.scripts.make_corpus --reset` builds the deterministic corpus (`--verify` checks it against the saved manifest): the Lab 1 documents, technical documents
+- `python -m lab3.scripts.make_corpus --reset` builds the deterministic corpus (`--verify` checks it against the saved manifest): the 17 Lab 1 documents (a snapshot of the organized Lab 1 workspace in `lab3/corpus/lab1_data/`, because Lab 1 builds that tree with an LLM), technical documents
   (agents, elasticsearch, retrieval, security, machine_learning, operations/runbooks) and control facts.
-- Base corpus: 52 documents and 286 L2 fragments in 11 topic folders (agents, baking, cooking, elasticsearch, machine_learning, operations/runbooks, personal_finance, retrieval, security, stews, travel); the exhaustive scope operations/runbooks has 12 runbooks (84 fragments), 7 of them with
-  `LEGACY-MARKER-7F3`. The frozen manifest (document_id, path, title, hash)
+- Base corpus: 52 documents and 286 L2 fragments in 11 topic folders (agents, baking, cooking, elasticsearch, machine_learning, operations/runbooks, personal_finance, retrieval, security, stews, travel); the exhaustive scope operations/runbooks has 12 runbooks (84 fragments), 7 of them with `LEGACY-MARKER-7F3`. The generator requires more matches than the page size 5, so a scan must follow the cursor to a second page. The frozen manifest (document_id, path, title, hash)
   is saved as `lab3/evidence/corpus_manifest.json` (control facts: `control_facts.json`); the catalog manifest with the assigned document_ids is `lab3/evidence/catalog_manifest.json`, produced by `python -m lab3.scripts.export_manifest`); 4 more documents (28 fragments) are in `lab3/new_files/observability/`; after loading them the corpus has 56 documents and 314 fragments.
 - `python -m lab3.scripts.build_index --reset` is the reference loader (`--verify` is the no-LLM check) (writes `evidence/index_check.md`
   for the base corpus). `python -m lab3.scripts.dedupe_catalog` removed four duplicate copies created by a repeated copy.
@@ -92,7 +91,7 @@ is claimed only when the whole scope is covered. Scenario `02b_resume.txt`: budg
     python -m lab3.scripts.check_trace_methods                      # all six method x level combinations in traces
     python -m pytest -q
 
-Scenarios: `01_simple`, `02_deep`, `02b_resume`, `03_exhaustive`, `04_six_methods` (`lab3/scenarios/`).
+Scenarios: `01_simple`, `02_deep`, `02b_resume`, `03_exhaustive`, `04_six_methods`, `05_pagination` (`lab3/scenarios/`; the last one reads the scan in pages of 5 and follows the cursor: `chat_05_pagination.txt`, `trace_05_pagination_subagent.jsonl`).
 Evidence and traces (no secrets): `lab3/evidence/` (`corpus_check.md`, `index_check.md`, chat transcripts,
 subagent traces `trace_*_subagent.jsonl`, task results).
 

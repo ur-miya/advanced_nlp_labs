@@ -1,0 +1,3 @@
+Start an exhaustive review of the operations/runbooks folder to list all runbooks that depend on LEGACY-MARKER-7F3. Read the search results page by page with a page size of 5 and follow the cursor until the scan is done.
+!wait 900
+Show me the final result, how many result pages were read and the coverage of the scope.

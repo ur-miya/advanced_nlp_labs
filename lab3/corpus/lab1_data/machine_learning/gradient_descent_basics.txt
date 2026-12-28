@@ -1,0 +1,8 @@
+Gradient descent — basics
+
+Gradient descent is an iterative method for minimizing a loss function. At every step the parameters move against the gradient: w = w - lr * grad.
+
+Important notes:
+1. A learning rate that is too large makes training diverge; one that is too small makes convergence very slow.
+2. The stochastic variant (SGD) computes the gradient on a mini-batch; the added noise helps escape poor local minima.
+3. Adaptive methods such as Adam tune the step size for every parameter separately.
