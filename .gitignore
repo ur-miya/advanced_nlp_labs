@@ -47,3 +47,6 @@ lab2/workspace_c/
 lab3/state/
 lab3/**/*.tmp
 lab3/workspace/
+
+# Lab 4 runtime state
+lab4/state/

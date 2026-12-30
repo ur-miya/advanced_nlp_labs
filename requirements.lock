@@ -108,3 +108,8 @@ uvicorn==0.58.0
 websockets==17.4
 xxhash==4.1.0
 zstandard==0.26.0
+# lab4: Temporal
+nexus-rpc==1.6.0
+protobuf==7.37.1
+temporalio==1.38.0
+types-protobuf==7.37.0.20261227

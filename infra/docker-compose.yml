@@ -35,5 +35,19 @@ services:
       retries: 30
     restart: "no"
 
+  temporal:
+    #image: temporalio/temporal:latest
+    image: temporalio/temporal@sha256:6a61f3ebaed5f315cec908d140fc2837d2f81ff8bacd006cbbcb9ad7285ed1fa
+    container_name: temporal
+    user: "0"
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.db"]
+    ports:
+      - "127.0.0.1:7233:7233"
+      - "127.0.0.1:8233:8233"
+    volumes:
+      - temporal-data:/data
+    restart: "no"
+
 volumes:
   es-data:
+  temporal-data:
