@@ -1,0 +1,19 @@
+lab3_l0  74
+lab3_l1  74
+lab3_l2 558
+watching D:\Anna\ITMO\nlp\itmo-agents\lab3\workspace\input (interval 2.0s, stable 3.0s)
+workflow ing-7083a2393463070e is already running
+   Status                   WorkflowId                        Type            StartTime   
+  Completed  ing-7083a2393463070e                      IngestWorkflow       49 seconds ago
+  Completed  topics-schedule-run-2026-12-30T19:48:00Z  TopicReportWorkflow  33 minutes ago
+   15  2026-12-30T20:34:05Z  WorkflowTaskStarted       
+   16  2026-12-30T20:34:05Z  WorkflowTaskCompleted     
+   17  2026-12-30T20:34:05Z  WorkflowExecutionCompleted
+
+Results:
+  Status          COMPLETED
+  Result          {"batch_id":"ing-7083a2393463070e","documents":1,"paths":["data/geology/volcano_monitoring.md"],"status":"nothing_to_ingest","task_id":null}
+  ResultEncoding  json/plain
+lab3_l0  74
+lab3_l1  74
+lab3_l2 558

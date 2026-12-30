@@ -1,0 +1,26 @@
+Execution Info:
+  WorkflowId            topics-schedule-run-2026-12-30T19:48:00Z
+  RunId                 dca6b012-e45a-4ee2-aa41-198376559350
+  Type                  TopicReportWorkflow
+  Namespace             default
+  TaskQueue             lab4
+  AssignedBuildId        
+  StartTime             3 minutes ago
+  CloseTime             3 minutes ago
+  ExecutionTime         3 minutes ago
+  SearchAttributes      map[BuildIds:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"KeywordList"} data:"[\"unversioned\",\"unversioned:ff715664b54edc84549de47d58121beb\"]" TemporalScheduledById:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"Keyword"} data:"\"topics-schedule\"" TemporalScheduledStartTime:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"Datetime"} data:"\"2026-12-30T19:48:00Z\""]
+  StateTransitionCount  51
+  HistoryLength         77
+  HistorySize           12676
+  RootWorkflowId        topics-schedule-run-2026-12-30T19:48:00Z
+  RootRunId             dca6b012-e45a-4ee2-aa41-198376559350
+Extended Execution Info:
+  CancelRequested    false
+  LastResetTime      3 minutes ago
+  OriginalStartTime  16 minutes ago
+
+Results:
+  RunTime         17.1s
+  Status          COMPLETED
+  Result          {"covered":64,"drafts":33,"failed_parts":null,"report_document_id":"3875ab3c-228b-4b28-a304-e0f51f6b42a5","report_path":"_reports/topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md","run_key":"topics-schedule-run-2026-12-30T19-48-00Z-145b39","status":"complete","total":64,"workflow_id":"topics-schedule-run-2026-12-30T19:48:00Z"}
+  ResultEncoding  json/plain

@@ -1,0 +1,47 @@
+L0 folder _reports:
+  _reports/history.md  (0ac5ffb3-7a1f-402e-a993-2a1898f7312c)
+  _reports/latest.md  (2984fa68-4226-47cf-adca-f9bcf395a521)
+  _reports/topics_topics-manual-1798574659-48e2fe.md  (4ca92205-2139-43ed-ac2a-b4288f542750)
+  _reports/topics_topics-manual-1798576916-4c5021.md  (9d355ac2-9ca1-4324-b013-1ee170dd7695)
+  _reports/topics_topics-manual-1798658707-47a570.md  (6dc76abf-6463-41d7-9f68-3203dd56d894)
+  _reports/topics_topics-schedule-run-2026-12-30T16-48-00Z-884530.md  (2c06c095-3496-4930-9b5b-9177326bb4a7)
+  _reports/topics_topics-schedule-run-2026-12-30T17-24-00Z-ba143e.md  (0a41e03a-6624-47b1-aadb-eb3ee982b795)
+  _reports/topics_topics-schedule-run-2026-12-30T17-36-00Z-668292.md  (86122ed9-069e-4d8e-b0de-767d14c50148)
+  _reports/topics_topics-schedule-run-2026-12-30T19-36-00Z-25298c.md  (9bf9df3b-98cb-4e16-a66e-7d6d1e9305bb)
+  _reports/topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md  (3875ab3c-228b-4b28-a304-e0f51f6b42a5)
+
+--- _reports/latest.md ---
+# Latest topic report
+
+- Run: `topics-schedule-run-2026-12-30T19-48-00Z-145b39`
+- Corpus frozen at (UTC): 2026-12-30 19:48:02
+- Status: complete
+- Coverage: 64 of 64 documents
+- Report: [topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md](topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md)
+
+--- _reports/topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md (first 25 lines) ---
+# Corpus topic report topics-schedule-run-2026-12-30T19-48-00Z-145b39
+
+- Run: `topics-schedule-run-2026-12-30T19:48:00Z`
+- Corpus frozen at (UTC): 2026-12-30 19:48:02
+- Status: complete
+- Coverage: 64 of 64 documents assigned to topics
+
+## Topics
+
+### 1. Agent execution loop
+
+The core ReAct pattern where a model call chooses an action and a tool call returns an observation, plus the structured tool result envelopes that make failures observations rather than exceptions.
+
+Documents:
+- [agents/react_loop.md](../agents/react_loop.md) (`c856b72b-0a23-4427-8fbc-deab78bd8930`)
+- [agents/tool_calling.md](../agents/tool_calling.md) (`b7d77a6b-7b6f-4fe9-add8-6fe8e33fe03f`)
+
+L2 evidence:
+- [agents/react_loop.md lines 10-10](../agents/react_loop.md) fragment `3ae1c39ed254f1404e559583b75cad974c975062`: "A ReAct agent alternates between a model call that chooses an action and a tool call that returns an observation."
+
+### 2. Context and state management
+
+Mechanisms that keep agent context within bounds and preserve run state: compaction replaces old messages with a summary, and a checkpointer stores graph state per thread so a stopped run can resume.
+
+Documents:

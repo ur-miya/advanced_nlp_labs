@@ -1,0 +1,4 @@
+index   docs.count
+lab3_l0         71
+lab3_l1         71
+lab3_l2        483

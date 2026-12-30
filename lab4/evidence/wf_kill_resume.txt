@@ -1,0 +1,24 @@
+Progress:
+  ID           Time                     Type           
+    1  2026-12-29T18:38:46Z  WorkflowExecutionStarted  
+    2  2026-12-29T18:38:46Z  WorkflowTaskScheduled     
+    3  2026-12-29T18:38:47Z  WorkflowTaskStarted       
+    4  2026-12-29T18:38:47Z  WorkflowTaskCompleted     
+    5  2026-12-29T18:38:47Z  ActivityTaskScheduled     
+    6  2026-12-29T18:41:20Z  ActivityTaskStarted       
+    7  2026-12-29T18:41:47Z  ActivityTaskCompleted     
+    8  2026-12-29T18:41:47Z  WorkflowTaskScheduled     
+    9  2026-12-29T18:41:47Z  WorkflowTaskStarted       
+   10  2026-12-29T18:41:47Z  WorkflowTaskCompleted     
+   11  2026-12-29T18:41:47Z  ActivityTaskScheduled     
+   12  2026-12-29T18:41:47Z  ActivityTaskStarted       
+   13  2026-12-29T18:41:47Z  ActivityTaskCompleted     
+   14  2026-12-29T18:41:47Z  WorkflowTaskScheduled     
+   15  2026-12-29T18:41:47Z  WorkflowTaskStarted       
+   16  2026-12-29T18:41:47Z  WorkflowTaskCompleted     
+   17  2026-12-29T18:41:47Z  WorkflowExecutionCompleted
+
+Results:
+  Status          COMPLETED
+  Result          {"batch_id":"ing-aeed2243cd3345fb","documents":2,"paths":["data/operations/kubernetes_probes.md","data/databases/postgres_indexing_basics.md"],"status":"completed","task_id":"e58eb5e90f2a41debeeeb2c4acd3bdc0"}
+  ResultEncoding  json/plain

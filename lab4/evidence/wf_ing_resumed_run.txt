@@ -1,0 +1,24 @@
+Progress:
+  ID           Time                     Type           
+    1  2026-12-29T18:18:54Z  WorkflowExecutionStarted  
+    2  2026-12-29T18:18:54Z  WorkflowTaskScheduled     
+    3  2026-12-29T18:18:54Z  WorkflowTaskStarted       
+    4  2026-12-29T18:18:54Z  WorkflowTaskCompleted     
+    5  2026-12-29T18:18:54Z  ActivityTaskScheduled     
+    6  2026-12-29T18:18:54Z  ActivityTaskStarted       
+    7  2026-12-29T18:19:23Z  ActivityTaskCompleted     
+    8  2026-12-29T18:19:23Z  WorkflowTaskScheduled     
+    9  2026-12-29T18:19:23Z  WorkflowTaskStarted       
+   10  2026-12-29T18:19:23Z  WorkflowTaskCompleted     
+   11  2026-12-29T18:19:23Z  ActivityTaskScheduled     
+   12  2026-12-29T18:19:23Z  ActivityTaskStarted       
+   13  2026-12-29T18:19:23Z  ActivityTaskCompleted     
+   14  2026-12-29T18:19:23Z  WorkflowTaskScheduled     
+   15  2026-12-29T18:19:23Z  WorkflowTaskStarted       
+   16  2026-12-29T18:19:23Z  WorkflowTaskCompleted     
+   17  2026-12-29T18:19:23Z  WorkflowExecutionCompleted
+
+Results:
+  Status          COMPLETED
+  Result          {"batch_id":"ing-d75b7f62d5f7d7f6","documents":2,"paths":["data/operations/docker_image_layers.md","data/operations/git_branching_strategies.md"],"status":"completed","task_id":"86796b1243c74d5aa824d98b9a415677"}
+  ResultEncoding  json/plain

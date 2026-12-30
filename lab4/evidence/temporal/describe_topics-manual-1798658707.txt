@@ -1,0 +1,25 @@
+Execution Info:
+  WorkflowId            topics-manual-1798658707
+  RunId                 01a2c869-cfb8-72fe-a2db-c8199cbe4bba
+  Type                  TopicReportWorkflow
+  Namespace             default
+  TaskQueue             lab4
+  AssignedBuildId        
+  StartTime             5 minutes ago
+  CloseTime             2 minutes ago
+  ExecutionTime         5 minutes ago
+  SearchAttributes      map[BuildIds:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"KeywordList"} data:"[\"unversioned\",\"unversioned:ff715664b54edc84549de47d58121beb\"]"]
+  StateTransitionCount  72
+  HistoryLength         89
+  HistorySize           13070
+  RootWorkflowId        topics-manual-1798658707
+  RootRunId             01a2c869-cfb8-72fe-a2db-c8199cbe4bba
+Extended Execution Info:
+  CancelRequested    false
+  OriginalStartTime  5 minutes ago
+
+Results:
+  RunTime         3m1.07s
+  Status          COMPLETED
+  Result          {"covered":63,"drafts":32,"failed_parts":null,"report_document_id":"6dc76abf-6463-41d7-9f68-3203dd56d894","report_path":"_reports/topics_topics-manual-1798658707-47a570.md","run_key":"topics-manual-1798658707-47a570","status":"complete","total":63,"workflow_id":"topics-manual-1798658707"}
+  ResultEncoding  json/plain

@@ -1,0 +1,115 @@
+]633;E;{   echo "# before reset: reports in L0 = 10, files in _reports = 10"\x3b   echo "# after reset:  reports in L0 = 10, files in _reports = 10, history.md entries for this run = 1"\x3b   docker exec temporal temporal workflow list --query 'WorkflowId="topics-schedule-run-2026-12-30T19:48:00Z"' --address 127.0.0.1:7233\x3b   docker exec temporal temporal workflow describe --workflow-id "topics-schedule-run-2026-12-30T19:48:00Z" --address 127.0.0.1:7233\x3b   docker exec temporal temporal workflow show --workflow-id "topics-schedule-run-2026-12-30T19:48:00Z" --address 127.0.0.1:7233\x3b } > lab4/evidence/wf_reset_idempotent_publish.txt 2>&1;d20a281e-61ec-420a-98ce-2de6eac317af]633;C# before reset: reports in L0 = 10, files in _reports = 10
+# after reset:  reports in L0 = 10, files in _reports = 10, history.md entries for this run = 1
+   Status                   WorkflowId                        Type            StartTime   
+  Completed  topics-schedule-run-2026-12-30T19:48:00Z  TopicReportWorkflow  2 minutes ago 
+  Completed  topics-schedule-run-2026-12-30T19:48:00Z  TopicReportWorkflow  15 minutes ago
+Execution Info:
+  WorkflowId            topics-schedule-run-2026-12-30T19:48:00Z
+  RunId                 dca6b012-e45a-4ee2-aa41-198376559350
+  Type                  TopicReportWorkflow
+  Namespace             default
+  TaskQueue             lab4
+  AssignedBuildId        
+  StartTime             2 minutes ago
+  CloseTime             2 minutes ago
+  ExecutionTime         2 minutes ago
+  SearchAttributes      map[BuildIds:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"KeywordList"} data:"[\"unversioned\",\"unversioned:ff715664b54edc84549de47d58121beb\"]" TemporalScheduledById:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"Keyword"} data:"\"topics-schedule\"" TemporalScheduledStartTime:metadata:{key:"encoding" value:"json/plain"} metadata:{key:"type" value:"Datetime"} data:"\"2026-12-30T19:48:00Z\""]
+  StateTransitionCount  51
+  HistoryLength         77
+  HistorySize           12676
+  RootWorkflowId        topics-schedule-run-2026-12-30T19:48:00Z
+  RootRunId             dca6b012-e45a-4ee2-aa41-198376559350
+Extended Execution Info:
+  CancelRequested    false
+  LastResetTime      2 minutes ago
+  OriginalStartTime  15 minutes ago
+
+Results:
+  RunTime         17.1s
+  Status          COMPLETED
+  Result          {"covered":64,"drafts":33,"failed_parts":null,"report_document_id":"3875ab3c-228b-4b28-a304-e0f51f6b42a5","report_path":"_reports/topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md","run_key":"topics-schedule-run-2026-12-30T19-48-00Z-145b39","status":"complete","total":64,"workflow_id":"topics-schedule-run-2026-12-30T19:48:00Z"}
+  ResultEncoding  json/plain
+Progress:
+  ID           Time                     Type           
+    1  2026-12-30T19:48:00Z  WorkflowExecutionStarted  
+    2  2026-12-30T19:48:00Z  WorkflowTaskScheduled     
+    3  2026-12-30T19:48:00Z  WorkflowTaskStarted       
+    4  2026-12-30T20:00:53Z  WorkflowTaskFailed        
+    5  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+    6  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+    7  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+    8  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+    9  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   10  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   11  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+   12  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+   13  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+   14  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   15  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   16  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   17  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   18  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+   19  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   20  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   21  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+   22  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+   23  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   24  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   25  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   26  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   27  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+   28  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   29  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   30  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+   31  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+   32  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   33  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   34  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   35  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   36  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+   37  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   38  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   39  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+   40  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+   41  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   42  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   43  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   44  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   45  2026-12-30T20:00:53Z  WorkflowTaskScheduled     
+   46  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   47  2026-12-30T20:00:53Z  ActivityTaskCompleted     
+   48  2026-12-30T20:00:53Z  WorkflowTaskStarted       
+   49  2026-12-30T20:00:53Z  WorkflowTaskCompleted     
+   50  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   51  2026-12-30T20:00:53Z  ActivityTaskScheduled     
+   52  2026-12-30T20:00:53Z  ActivityTaskStarted       
+   53  2026-12-30T20:00:54Z  ActivityTaskCompleted     
+   54  2026-12-30T20:00:54Z  WorkflowTaskScheduled     
+   55  2026-12-30T20:00:54Z  ActivityTaskStarted       
+   56  2026-12-30T20:00:54Z  ActivityTaskCompleted     
+   57  2026-12-30T20:00:54Z  WorkflowTaskStarted       
+   58  2026-12-30T20:00:54Z  WorkflowTaskCompleted     
+   59  2026-12-30T20:00:54Z  ActivityTaskScheduled     
+   60  2026-12-30T20:00:54Z  ActivityTaskStarted       
+   61  2026-12-30T20:00:54Z  ActivityTaskCompleted     
+   62  2026-12-30T20:00:54Z  WorkflowTaskScheduled     
+   63  2026-12-30T20:00:54Z  WorkflowTaskStarted       
+   64  2026-12-30T20:00:54Z  WorkflowTaskCompleted     
+   65  2026-12-30T20:00:54Z  ActivityTaskScheduled     
+   66  2026-12-30T20:00:54Z  ActivityTaskStarted       
+   67  2026-12-30T20:00:54Z  ActivityTaskCompleted     
+   68  2026-12-30T20:00:54Z  WorkflowTaskScheduled     
+   69  2026-12-30T20:00:54Z  WorkflowTaskStarted       
+   70  2026-12-30T20:00:54Z  WorkflowTaskCompleted     
+   71  2026-12-30T20:00:54Z  ActivityTaskScheduled     
+   72  2026-12-30T20:00:54Z  ActivityTaskStarted       
+   73  2026-12-30T20:01:10Z  ActivityTaskCompleted     
+   74  2026-12-30T20:01:10Z  WorkflowTaskScheduled     
+   75  2026-12-30T20:01:10Z  WorkflowTaskStarted       
+   76  2026-12-30T20:01:10Z  WorkflowTaskCompleted     
+   77  2026-12-30T20:01:10Z  WorkflowExecutionCompleted
+
+Results:
+  Status          COMPLETED
+  Result          {"covered":64,"drafts":33,"failed_parts":null,"report_document_id":"3875ab3c-228b-4b28-a304-e0f51f6b42a5","report_path":"_reports/topics_topics-schedule-run-2026-12-30T19-48-00Z-145b39.md","run_key":"topics-schedule-run-2026-12-30T19-48-00Z-145b39","status":"complete","total":64,"workflow_id":"topics-schedule-run-2026-12-30T19:48:00Z"}
+  ResultEncoding  json/plain

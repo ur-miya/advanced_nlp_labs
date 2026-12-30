@@ -1,0 +1,24 @@
+Progress:
+  ID           Time                     Type           
+    1  2026-12-29T17:43:17Z  WorkflowExecutionStarted  
+    2  2026-12-29T17:43:17Z  WorkflowTaskScheduled     
+    3  2026-12-29T17:43:17Z  WorkflowTaskStarted       
+    4  2026-12-29T17:43:17Z  WorkflowTaskCompleted     
+    5  2026-12-29T17:43:17Z  ActivityTaskScheduled     
+    6  2026-12-29T17:43:17Z  ActivityTaskStarted       
+    7  2026-12-29T17:43:22Z  ActivityTaskCompleted     
+    8  2026-12-29T17:43:22Z  WorkflowTaskScheduled     
+    9  2026-12-29T17:43:22Z  WorkflowTaskStarted       
+   10  2026-12-29T17:43:22Z  WorkflowTaskCompleted     
+   11  2026-12-29T17:43:22Z  ActivityTaskScheduled     
+   12  2026-12-29T17:43:22Z  ActivityTaskStarted       
+   13  2026-12-29T17:43:22Z  ActivityTaskCompleted     
+   14  2026-12-29T17:43:22Z  WorkflowTaskScheduled     
+   15  2026-12-29T17:43:22Z  WorkflowTaskStarted       
+   16  2026-12-29T17:43:23Z  WorkflowTaskCompleted     
+   17  2026-12-29T17:43:23Z  WorkflowExecutionCompleted
+
+Results:
+  Status          COMPLETED
+  Result          {"batch_id":"ing-09ba8b4585d79660","documents":4,"paths":["data/observability/alerting_rules.md","data/observability/log_pipelines.md","data/observability/metrics_basics.md","data/observability/tracing_spans.md"],"status":"nothing_to_ingest","task_id":null}
+  ResultEncoding  json/plain
